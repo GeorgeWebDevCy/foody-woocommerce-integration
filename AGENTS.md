@@ -199,3 +199,10 @@ callback/report processing, promotion polling, downloads, Greek, errors/resume,
 and no-JS fallback), 77 behavior checks, 36 WPML checks, 7 SQL progress checks,
 4 maintenance checks and 236 complete Greek translations. Local-only network
 mock and owned UI fixture were removed; merchant credentials were never used.
+
+Live 0.4.0: upgraded from 0.3.1 through the native GitHub updater after verified
+local plugin/state backup. All five admin tabs and authenticated AJAX status
+passed live Playwright checks; assets match the runtime release. Settings remain
+unchanged, sync disabled, interval 60. Homepage HTTP 200. No live API credentials
+or synthetic fixtures installed on the merchant site. Release: v0.4.0.
+Evidence and restoration archive: .local-backups/ajax-progress-20261203T192102Z/.
