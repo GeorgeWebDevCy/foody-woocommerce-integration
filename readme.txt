@@ -4,7 +4,7 @@ Tags: woocommerce, catalog, synchronization, promotions
 Requires at least: 6.5
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 0.3.2
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,13 @@ WordPress auth salt. Database access plus site salts can decrypt them. Changing
 salts requires re-entering secrets. Secrets are never shown back in settings.
 
 == Changelog ==
+
+= 0.4.0 =
+Added authenticated AJAX admin actions, activity indicators and live local-state
+refreshes. Catalog progress tracks settled batches without claiming item success;
+provider waiting stays indeterminate. Preserves input on validation errors,
+blocks duplicate clicks and never automatically replays uncertain mutations.
+Native forms/downloads remain available; English and Greek UI included.
 
 = 0.3.2 =
 Added contextual English/Greek guidance to every admin section and a detailed

@@ -16,6 +16,8 @@ final class Jobs {
             'expected_items' => count( $payload['products'] ?? array() ),
             'environment' => self::environment(), 'selection' => self::selection() ) );
         Logger::record( 'job_created', array( 'job_id' => $id, 'type' => $type, 'state' => 'pending' ) );
+        if ( $run !== '' ) { update_post_meta( $id, '_gn_fwi_run', $run ); }
+        update_post_meta( $id, '_gn_fwi_state', 'pending' );
         self::enqueue( 'gn_fwi_work_job', array( $id ), 3 );
         return $id;
     }
@@ -37,6 +39,7 @@ final class Jobs {
     public static function save( int $id, array $data ): void {
         $old = self::data( $id );
         $data['updated'] = time(); update_post_meta( $id, '_gn_fwi', $data );
+        update_post_meta( $id, '_gn_fwi_state', $data['state'] ?? '' );
         if ( ( $old['state'] ?? '' ) !== ( $data['state'] ?? '' ) || ( $old['attempts'] ?? 0 ) !== ( $data['attempts'] ?? 0 ) ) {
             Logger::record( 'job_state', array( 'job_id' => $id, 'previous' => $old['state'] ?? '', 'state' => $data['state'] ?? '', 'attempts' => $data['attempts'] ?? 0, 'type' => $data['type'] ?? '' ) );
         }

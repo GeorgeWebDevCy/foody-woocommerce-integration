@@ -98,7 +98,7 @@ Follow `C:\Users\georg\.codex\RTK.md`: prefix shell commands with `rtk`; use
 
 ## Current state
 
-3 December 2026: version 0.3.2 implements catalog sync, OAuth, private async jobs,
+3 December 2026: version 0.4.0 implements catalog sync, OAuth, private async jobs,
 authenticated callbacks, allowlisted reports and reviewed strikethrough promos.
 Initial product creation and same-item bundles remain excluded (upstream beta/WIP).
 The live reference was retrieved through HTTPS and parsed locally as OpenAPI
@@ -188,3 +188,14 @@ behavior checks, 36 real WPML checks, 4 real WordPress maintenance checks and
 221 complete Greek translation entries. Before-state backups and local test
 evidence: .local-backups/feature-reference-20261203T204825/. Last verified live
 version remains 0.3.1; repository publication does not imply site deployment.
+
+0.4.0: AJAX actions and local-state live progress are implemented. Keep native
+forms/downloads working, never invent provider percentages or replay uncertain
+mutations. Update PHP, admin JS/CSS, English/Greek guidance and docs together.
+Fresh local backup: .local-backups/ajax-progress-20261203T192102Z/.
+
+Verified 0.4.0 locally: 31 Playwright browser checks (AJAX actions, real synthetic
+callback/report processing, promotion polling, downloads, Greek, errors/resume,
+and no-JS fallback), 77 behavior checks, 36 WPML checks, 7 SQL progress checks,
+4 maintenance checks and 236 complete Greek translations. Local-only network
+mock and owned UI fixture were removed; merchant credentials were never used.

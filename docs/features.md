@@ -1,6 +1,6 @@
 # Foody WooCommerce Integration: complete feature reference
 
-**Documented version: 0.3.2. Reviewed: 3 December 2026. Author: George Nicolaou.**
+**Documented version: 0.4.0. Reviewed: 3 December 2026. Author: George Nicolaou.**
 
 This reference describes the implemented plugin, its defaults, limits and failure
 behavior. It is not a promise that a merchant account or market supports every
@@ -81,6 +81,65 @@ Each tab has a keyboard-operable native **How to use this section** disclosure,
 closed initially. It explains the relevant workflow and consequences of actions,
 with a link to this public GitHub reference. Opening help performs no write or
 API call; following the reference link opens GitHub in a separate tab.
+
+### Live actions and progress
+
+`assets/admin.js` and `assets/admin.css` load only on this plugin's admin pages
+for users with `manage_options`. Native forms are progressively enhanced through
+`wp_ajax_gn_fwi_action`, reusing the normal nonce/capability-checked handler.
+JSON export remains a native POST download. Every other admin action shows an
+indeterminate native progress indicator, disables submit buttons during the
+request and replaces only the plugin wrapper on a confirmed successful response.
+The resulting tab URL and native sidebar highlight follow that response.
+Validation errors return HTTP 400 JSON and preserve form inputs. A failed or
+unparseable network response instructs the administrator to inspect results
+before trying again: mutations are never automatically retried. There is no
+server-wide idempotency key for simultaneous requests from separate browsers.
+Ordinary POST/redirect forms remain usable when JavaScript is unavailable.
+
+`wp_ajax_gn_fwi_status` is logged-in-only, requires `manage_options` and a separate
+`gn_fwi_live` nonce, returns local progress/recent-jobs HTML and sends no-cache
+headers. It does not drive workers or make provider API calls. The client polls
+at 10-second intervals (first check after one second), with no overlapping polls,
+and skips requests while the page is hidden or a form action runs. It pauses
+after 15 minutes or three consecutive failures; a Resume button restarts checks.
+Returning to a visible tab requests an immediate check, subject to that pause.
+Requests already in flight are not canceled when the tab becomes hidden.
+Action requests have a 60-second browser deadline; status requests have 25 seconds.
+Aborting a browser request does not undo server work. Status responses started
+before an action are discarded so they cannot overwrite its newer result.
+
+Polling replaces only the latest-run progress panel and the jobs section when
+present. Settings, promotion drafts and preview forms are not replaced by polls.
+The jobs section is left intact while focus is inside it, so a keyboard user
+can operate its buttons; changes appear after focus leaves and a later check.
+Action completion focuses the response notice or heading. Activity messages use
+a polite live region, and progress elements have localized accessible labels.
+The latest-run panel and job table are not continuously announced as live regions.
+The diagnostic log table and top attention count are not automatically refreshed.
+
+The latest catalog run uses local `gn_fwi_catalog_run` counters and grouped SQL
+counts over private job metadata `_gn_fwi_run` and `_gn_fwi_state`:
+
+- During planning: indeterminate progress plus scanned parent-page count, queued
+  batch count and invalid-price skips. Total eligible products is not known yet.
+- After planning: settled batches / all queued batches. Settled states are
+  `report_reviewed`, `item_errors`, `needs_review`, `failed`, `paused`.
+  Attention counts include every settled state except `report_reviewed`.
+  **Settled is an operational state, not item-level success.**
+- `accepted` and `report_ready` counts explicitly describe waiting for provider
+  results or report processing, whose percentage is unknown. Other queued states
+  remain unsettled. Each pending/retry/accepted/report-ready job has its own
+  indeterminate indicator, including promotion and export jobs.
+- Zero batches shows no eligible batches. Missing metadata in old jobs or partial
+  history retention suppresses the numeric bar rather than inventing a total.
+  Only new jobs receive run/state tracking; no historical migration is performed.
+- Counts cover the entire latest run, while the jobs table still shows only 30
+  recent records. They do not cover every historical run or per-product outcome.
+
+A planning run can remain visibly pending if cron is stopped or configuration
+changes. Polling does not repair it, advance it, or bypass the existing workers'
+configuration checks. Background activity is independent of browser visibility.
 
 ## Every saved setting
 
@@ -519,7 +578,7 @@ physical-store stock are not automatically inferred from WPML.
 | `gn_fwi_preview_<user>` transient | Catalog preview rows,300-second TTL. |
 | `gn_fwi_promo_<user>` transient | Reviewed campaign payload/environment/draft nonce,600-second TTL, consumed on confirm. |
 | `gn_fwi_report_<user>` transient | Raw report text,300-second TTL; escaped administrator display. |
-| Private post type `gn_fwi_job` | Job titles/records, `_gn_fwi` metadata and `_gn_fwi_remote_id` lookup metadata. |
+| Private post type `gn_fwi_job` | Job titles/records, `_gn_fwi` payload/state, `_gn_fwi_remote_id` lookup, `_gn_fwi_run` and `_gn_fwi_state` progress indexes. |
 | Private post type `gn_fwi_log` | Event titles and `_gn_fwi_log` metadata. |
 | `external_updates-foody-woocommerce-integration` / update-plugin transients | Bundled updater state and WordPress update metadata. |
 
@@ -586,6 +645,9 @@ requires review after source changes; it cannot judge prose completeness.
 | [Settings/Lock](../includes/class-settings.php) | All19 defaults/validation, encryption, safe host rule and atomic locks |
 | [Catalog](../includes/class-catalog.php) | Selection, price/stock mapping, preview, recurring schedule, paged planning |
 | [API](../includes/class-api.php) | Paths, OAuth, token cache, quota, bounded transport/report retrieval |
+| [Live UI](../includes/class-live.php) | AJAX registration, authenticated status, grouped run counts and progress HTML |
+| [Admin JavaScript](../assets/admin.js) | Form enhancement, activity, live refresh, failure handling and focus |
+| [Admin styles](../assets/admin.css) | Scoped native progress and panel presentation |
 | [Jobs](../includes/class-jobs.php) | Ledger, fingerprints, queueing, submission retry, promotion polling, callback |
 | [Reports](../includes/class-reports.php) | CSV summary, coverage/classification, retrieval retry |
 | [Logger](../includes/class-logger.php) | Event/context allowlists, queries/export support, cursor-based maintenance |

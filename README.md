@@ -2,7 +2,7 @@
 
 ![Catalog, connected.](assets/banner.png)
 
-![Version 0.3.2](https://img.shields.io/badge/version-0.3.2-193344)
+![Version 0.4.0](https://img.shields.io/badge/version-0.4.0-193344)
 ![WordPress 6.5+](https://img.shields.io/badge/WordPress-6.5%2B-21759b)
 ![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777bb4)
 ![Languages English and Greek](https://img.shields.io/badge/languages-English%20%7C%20Greek-c74f47)
@@ -17,7 +17,7 @@ catalog mapping and commercial configuration must be confirmed with the provider
 This is an independent integration, without affiliation with or endorsement by
 Foody, Delivery Hero, WooCommerce or WPML.
 
-> **Current status:** v0.3.2 implements catalog updates, reviewed strikethrough
+> **Current status:** v0.4.0 implements catalog updates, reviewed strikethrough
 > promotions, private diagnostics, English/Greek UI and optional WPML handling.
 > WordPress/Docker/admin/updater behavior has been tested. Provider sandbox and
 > merchant end-to-end testing remain required. Fresh installs have sync disabled.
@@ -156,7 +156,7 @@ python -m pip install -r tools/requirements-dev.txt
 python tools/build.py
 ```
 
-The current output is `dist/foody-woocommerce-integration-0.3.2.zip`, with a
+The current output is `dist/foody-woocommerce-integration-0.4.0.zip`, with a
 SHA256/file-count manifest beside it. Upload that ZIP through WordPress
 **Plugins → Add Plugin → Upload Plugin**, then activate it with WooCommerce active.
 Do not ZIP the whole workspace: private local inputs are not distribution files.
@@ -211,6 +211,26 @@ and tabs. Access requires `manage_options`.
 Every section includes **How to use this section**, a collapsible English/Greek
 guide. It explains what the buttons do and links to the full feature reference.
 Opening the guide does not change settings or contact the provider.
+
+### Live actions and progress
+
+Admin actions run through authenticated AJAX, with an indeterminate activity
+indicator while the request runs. Settings validation errors preserve your input;
+uncertain network failures are never automatically replayed. Diagnostic JSON
+export stays a normal browser download. Without JavaScript, ordinary POST forms
+remain available.
+
+Jobs and the latest catalog run refresh every **10 seconds** while the page is
+visible. Planning shows pages scanned and batches queued, without a made-up
+percentage. Once planning finishes, a native progress bar counts batches with
+results or requiring attention against all queued batches. **100% settled does
+not mean 100% successful**: failed, paused and review-needed batches remain visible.
+Provider waiting and individual pending jobs use indeterminate indicators.
+
+Live checks read local WordPress state only, pause after 15 minutes or three
+consecutive errors, and offer a Resume button. They do not execute background
+workers or contact Foody. Unsaved settings and campaign forms are not replaced
+by polling. [Exact UI behavior and limits](docs/features.md#live-actions-and-progress).
 
 ## Settings at a glance
 

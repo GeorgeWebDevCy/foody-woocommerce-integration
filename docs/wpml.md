@@ -61,12 +61,29 @@ dependency. These fixture scripts intentionally modify only a disposable local
 test database; export it before changing existing test configuration.
 
 Verified 3 December 2026: WordPress7.0.1, PHP8.2, WooCommerce11.3.1, WPML CMS5.4.2,
-String Translation5.4.0 and WCML5.9.2. Passed 26 real WPML checks, 11 real checks
-with WPML disabled and 71 in-memory checks. Both admin languages, every tab,
+String Translation5.4.0 and WCML5.9.2. The original baseline passed 26 real WPML
+checks, 11 real checks with WPML disabled and 71 in-memory checks. Both admin languages, every tab,
 translated categories, simple/variable products and original-language restoration
 were exercised. Conversion-filter isolation was tested with real WooCommerce
 getter filters; this is not a full WCML checkout/currency-switcher audit or a
 Foody sandbox E2E test. No official WPML compatibility certification is claimed.
+
+The 0.4.0 UI adds localized AJAX messages and native progress labels, with private
+run/state metadata excluded from WPML translation. Run `live.php` for real SQL
+progress checks, and `tests/browser/live.cjs` for browser coverage of actions,
+callbacks/reports, promotion polling, downloads, errors and English/Greek UI.
+The browser test requires Playwright, Chrome, local-admin credentials via
+`GN_FWI_TEST_CREDENTIALS`, a private output folder via `GN_FWI_TEST_OUTPUT`, and
+an installed Playwright module (or `GN_FWI_PLAYWRIGHT` module path).
+
+On the disposable local stack only, temporarily copy `ui-mock.php` into
+`wp-content/mu-plugins/gn-fwi-ui-mock.php`, then run `ui-fixture.php init` using
+WP-CLI before the browser test. The mock intercepts Partner API transport with
+synthetic responses and blocks other external HTTP while the fixture is active.
+It is never packaged or installed on a merchant site. After the test run
+`ui-fixture.php cleanup`, then remove the temporary MU plugin. Export and verify
+the local database before fixture setup. Provider interoperability remains a
+separate test with approved real credentials and account configuration.
 
 References:
 

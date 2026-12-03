@@ -7,6 +7,8 @@
   <custom-fields>
     <custom-field action="ignore">_gn_fwi</custom-field>
     <custom-field action="ignore">_gn_fwi_remote_id</custom-field>
+    <custom-field action="ignore">_gn_fwi_run</custom-field>
+    <custom-field action="ignore">_gn_fwi_state</custom-field>
     <custom-field action="ignore">_gn_fwi_log</custom-field>
   </custom-fields>
 </wpml-config>

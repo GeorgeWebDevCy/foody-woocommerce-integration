@@ -13,6 +13,7 @@ assert f'**Documented version: {version}.' in doc.read_text(encoding='utf-8'), '
 paths = [root / n for n in ('foody-woocommerce-integration.php', 'wpml-config.xml', 'readme.txt', 'README.md',
                            'tools/build.py', 'tools/check-translations.py', 'tools/check-feature-docs.py')]
 paths += sorted((root / 'includes').glob('*.php'))
+paths += [root / 'assets/admin.js', root / 'assets/admin.css']
 digest = lambda p: hashlib.sha256(p.read_bytes().replace(bytes([13, 10]), bytes([10]))).hexdigest()
 snapshot = {'version': version, 'feature_reference_sha256': digest(doc),
             'sources': {p.relative_to(root).as_posix(): digest(p) for p in paths}}

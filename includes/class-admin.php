@@ -19,6 +19,7 @@ final class Admin {
             return isset( self::tabs()[ $tab ] ) && $tab !== 'settings' ? self::PAGE . '&tab=' . $tab : self::PAGE;
         } );
         add_action( 'admin_post_gn_fwi_action', array( $this, 'handle' ) );
+        ( new Live() )->register();
         add_filter( 'plugin_action_links_' . plugin_basename( GN_FWI_FILE ), static function ( $links ) {
             array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=gn-fwi' ) ) . ( '">' . esc_html__( 'Settings', 'foody-woocommerce-integration' ) . '</a>' ) ); return $links;
         } );
@@ -27,6 +28,13 @@ final class Admin {
         set_transient( 'gn_fwi_notice_' . get_current_user_id(), array( 'message' => $message, 'error' => $error ), 120 );
     }
     private function redirect( string $tab = 'settings' ): void {
+        if ( wp_doing_ajax() ) {
+            $notice = get_transient( 'gn_fwi_notice_' . get_current_user_id() );
+            if ( ! empty( $notice['error'] ) ) { delete_transient( 'gn_fwi_notice_' . get_current_user_id() ); wp_send_json_error( array( 'message' => $notice['message'] ), 400 ); }
+            $_GET['tab'] = isset( self::tabs()[ $tab ] ) ? $tab : 'settings';
+            ob_start(); $this->page(); $html = ob_get_clean();
+            wp_send_json_success( array( 'html' => $html, 'tab' => $_GET['tab'], 'url' => admin_url( 'admin.php?page=gn-fwi&tab=' . $_GET['tab'] ) ) );
+        }
         wp_safe_redirect( admin_url( 'admin.php?page=' . self::PAGE . '&tab=' . $tab ) ); exit;
     }
     private function form( string $operation, string $tab = 'settings' ): void {
@@ -134,7 +142,7 @@ final class Admin {
         if ( ! current_user_can( 'manage_options' ) ) { return; }
         $tab = sanitize_key( $_GET['tab'] ?? 'settings' );
         $s = Settings::get();
-        echo ( '<div class="wrap"><h1>' . esc_html__( 'Foody WooCommerce Integration', 'foody-woocommerce-integration' ) . '</h1><p>' . esc_html__( 'Catalog and promotions · Independent integration by George Nicolaou · v', 'foody-woocommerce-integration' ) ) . esc_html( GN_FWI_VERSION ) . '</p>';
+        echo ( '<div class="wrap" id="gn-fwi-admin"><h1 tabindex="-1">' . esc_html__( 'Foody WooCommerce Integration', 'foody-woocommerce-integration' ) . '</h1><p>' . esc_html__( 'Catalog and promotions · Independent integration by George Nicolaou · v', 'foody-woocommerce-integration' ) ) . esc_html( GN_FWI_VERSION ) . '</p>';
         $notice = get_transient( 'gn_fwi_notice_' . get_current_user_id() );
         if ( $notice ) { delete_transient( 'gn_fwi_notice_' . get_current_user_id() ); echo '<div class="notice ' . ( $notice['error'] ? 'notice-error' : 'notice-success' ) . '"><p>' . esc_html( $notice['message'] ) . '</p></div>'; }
         echo '<nav class="nav-tab-wrapper">';
@@ -147,6 +155,8 @@ final class Admin {
         /* translators: %d: number of recent background jobs requiring review. */
         if ( $attention ) { echo '<div class="notice notice-warning"><p>' . esc_html( sprintf( _n( '%d of the latest 30 jobs needs attention.', '%d of the latest 30 jobs need attention.', $attention, 'foody-woocommerce-integration' ), $attention ) ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=gn-fwi&tab=jobs' ) ) . ( '">' . esc_html__( 'Review jobs and reports', 'foody-woocommerce-integration' ) . '</a></p></div>' ); }
         Help::render( $tab );
+        echo '<div id="gn-fwi-progress">'; Live::progress(); echo '</div>';
+        echo '<div id="gn-fwi-feedback" role="status" aria-live="polite"></div>';
         if ( $tab === 'settings' ) {
             echo ( '<h2>' . esc_html__( 'Connection and schedule', 'foody-woocommerce-integration' ) . '</h2><p>' . esc_html__( 'Confirm the production host, market, currency and vendor configuration with Foody. Sandbox is the initial default. Each vendor receives the same selected WooCommerce inventory.', 'foody-woocommerce-integration' ) . '</p>' );
             $this->form( 'save' ); echo '<table class="form-table">';
@@ -210,11 +220,14 @@ final class Admin {
             $this->form( 'promotion_send', 'promotions' ); echo '<input type="hidden" name="draft_nonce" value="' . esc_attr( $draft['nonce'] ) . '">'; submit_button( __( 'Confirm and queue this campaign', 'foody-woocommerce-integration' ) ); echo '</form>';
         }
     }
-    private function jobs(): void {
+    public function jobs(): void {
+        echo '<div id="gn-fwi-jobs">';
         echo ( '<h2>' . esc_html__( 'Recent background jobs', 'foody-woocommerce-integration' ) . '</h2><p>' . esc_html__( 'Pending → accepted → report ready → report reviewed / item errors / needs review. HTTP202 means acceptance, not successful item updates. Catalog reports are processed automatically only from your allowed download hosts. Unknown feedback and incomplete coverage require review. Failed/paused submissions can be explicitly retried; unknown-acceptance retries can create duplicate remote jobs.', 'foody-woocommerce-integration' ) . '</p><table class="widefat striped"><thead><tr><th>' . esc_html__( 'ID / operation', 'foody-woocommerce-integration' ) . '</th><th>' . esc_html__( 'State / updated UTC', 'foody-woocommerce-integration' ) . '</th><th>' . esc_html__( 'Remote job', 'foody-woocommerce-integration' ) . '</th><th>' . esc_html__( 'Details / actions', 'foody-woocommerce-integration' ) . '</th></tr></thead><tbody>' );
         foreach ( Jobs::recent() as $post ) {
             $job = Jobs::data( $post->ID );
-            echo '<tr><td>' . esc_html( $post->ID . ' / ' . ( $job['type'] ?? '' ) . ' / ' . ( $job['vendor'] ?? '' ) ) . '</td><td>' . esc_html( I18n::state( $job['state'] ?? '' ) ) . '<br>' . esc_html( gmdate( 'Y-m-d H:i:s', (int) ( $job['updated'] ?? 0 ) ) ) . '</td><td>' . esc_html( $job['remote_id'] ?? '' ) . '</td><td>';
+            echo '<tr><td>' . esc_html( $post->ID . ' / ' . ( $job['type'] ?? '' ) . ' / ' . ( $job['vendor'] ?? '' ) ) . '</td><td>' . esc_html( I18n::state( $job['state'] ?? '' ) );
+            if ( in_array( $job['state'] ?? '', array( 'pending', 'retry', 'accepted', 'report_ready' ), true ) ) { echo '<progress aria-label="' . esc_attr( I18n::state( $job['state'] ) ) . '"></progress>'; }
+            echo '<br>' . esc_html( gmdate( 'Y-m-d H:i:s', (int) ( $job['updated'] ?? 0 ) ) ) . '</td><td>' . esc_html( $job['remote_id'] ?? '' ) . '</td><td>';
             if ( in_array( $job['state'] ?? '', array( 'failed', 'item_errors', 'needs_review' ), true ) ) { echo ( '<strong>' . esc_html__( 'Attention required.', 'foody-woocommerce-integration' ) . '</strong> ' ); }
             echo esc_html( I18n::message( $job['message'] ?? '' ) );
             if ( ! empty( $job['summary'] ) ) { echo '<pre>' . esc_html( wp_json_encode( $job['summary'], JSON_PRETTY_PRINT ) ) . '</pre>'; }
@@ -228,6 +241,7 @@ final class Admin {
         $report = get_transient( 'gn_fwi_report_' . get_current_user_id() );
         if ( is_string( $report ) ) { echo ( '<h3>' . esc_html__( 'Item-level report (plain text)', 'foody-woocommerce-integration' ) . '</h3><textarea readonly class="large-text code" rows="18">' ) . esc_textarea( $report ) . '</textarea>'; }
         echo ( '<p>' . esc_html__( 'Background processing depends on WP-Cron / Action Scheduler. Configure a real server cron for reliable unattended processing. Hourly catalog updates do not delay webhook receipt or token renewal.', 'foody-woocommerce-integration' ) . '</p>' );
+        echo '</div>';
     }
     private function logs(): void {
         echo ( '<h2>' . esc_html__( 'Diagnostic events', 'foody-woocommerce-integration' ) . '</h2><p>' . esc_html__( 'Private structured events: no credentials, authorization headers, request bodies, remote response bodies or signed download URLs. Showing the latest 100; export includes the latest 500.', 'foody-woocommerce-integration' ) . '</p>' );

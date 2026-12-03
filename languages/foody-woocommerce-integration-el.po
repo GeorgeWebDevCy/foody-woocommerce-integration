@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Foody WooCommerce Integration\n"
+"Project-Id-Version: Foody WooCommerce Integration 0.4.0\n"
 "Language: el\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -9,7 +9,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Plugin Name of the plugin
-#: foody-woocommerce-integration.php includes/class-admin.php:137
+#: foody-woocommerce-integration.php includes/class-admin.php:145
 msgid "Foody WooCommerce Integration"
 msgstr "Διασύνδεση Foody με WooCommerce"
 
@@ -37,7 +37,7 @@ msgstr "George Nicolaou"
 msgid "https://profiles.wordpress.org/orionas.elite/"
 msgstr "https://profiles.wordpress.org/orionas.elite/"
 
-#: includes/class-admin.php:7 includes/class-admin.php:23
+#: includes/class-admin.php:7 includes/class-admin.php:24
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
@@ -61,61 +61,61 @@ msgstr "Διαγνωστικό αρχείο καταγραφής"
 msgid "Foody Integration"
 msgstr "Διασύνδεση Foody"
 
-#: includes/class-admin.php:38
+#: includes/class-admin.php:46
 msgid "Not authorized."
 msgstr "Δεν έχετε δικαίωμα πρόσβασης."
 
 #. translators: %d: synchronization interval in minutes.
-#: includes/class-admin.php:53
+#: includes/class-admin.php:61
 #, php-format
 msgid "Settings saved. Sync interval: %d minutes."
 msgstr "Οι ρυθμίσεις αποθηκεύτηκαν. Διάστημα συγχρονισμού: %d λεπτά."
 
-#: includes/class-admin.php:64
+#: includes/class-admin.php:72
 msgid "Report processing requested. Review the job outcome below."
 msgstr ""
 "Ζητήθηκε επεξεργασία της αναφοράς. Ελέγξτε παρακάτω το αποτέλεσμα της "
 "εργασίας."
 
-#: includes/class-admin.php:67
+#: includes/class-admin.php:75
 msgid ""
 "Configure the confirmed environment, credentials, chain and vendors first."
 msgstr ""
 "Ρυθμίστε πρώτα το επιβεβαιωμένο περιβάλλον, τα διαπιστευτήρια, την αλυσίδα "
 "και τα καταστήματα."
 
-#: includes/class-admin.php:70
+#: includes/class-admin.php:78
 msgid "Authentication and first vendor category access succeeded."
 msgstr ""
 "Ο έλεγχος ταυτοποίησης και πρόσβασης στις κατηγορίες του πρώτου καταστήματος"
 " ολοκληρώθηκε επιτυχώς."
 
-#: includes/class-admin.php:74
+#: includes/class-admin.php:82
 msgid "Catalog planning queued. HTTP acceptance is not item-level completion."
 msgstr ""
 "Ο προγραμματισμός καταλόγου προστέθηκε στην ουρά. Η αποδοχή HTTP δεν "
 "σημαίνει ολοκλήρωση ανά προϊόν."
 
-#: includes/class-admin.php:79
+#: includes/class-admin.php:87
 msgid "Preview prepared without sending product updates."
 msgstr "Η προεπισκόπηση ετοιμάστηκε χωρίς αποστολή ενημερώσεων προϊόντων."
 
-#: includes/class-admin.php:82
+#: includes/class-admin.php:90
 msgid "Configure and enable the integration first."
 msgstr "Ρυθμίστε και ενεργοποιήστε πρώτα τη διασύνδεση."
 
-#: includes/class-admin.php:85
+#: includes/class-admin.php:93
 msgid "Remote catalog export queued; results arrive through the webhook."
 msgstr ""
 "Η εξαγωγή απομακρυσμένου καταλόγου προστέθηκε στην ουρά. Τα αποτελέσματα θα "
 "φτάσουν μέσω webhook."
 
-#: includes/class-admin.php:91
+#: includes/class-admin.php:99
 msgid "Review the exact campaign below before sending."
 msgstr ""
 "Ελέγξτε παρακάτω τα ακριβή στοιχεία της καμπάνιας πριν από την αποστολή."
 
-#: includes/class-admin.php:95
+#: includes/class-admin.php:103
 msgid ""
 "Promotion preview expired, configuration changed, or promotions are "
 "disabled."
@@ -123,23 +123,23 @@ msgstr ""
 "Η προεπισκόπηση της προσφοράς έληξε, οι ρυθμίσεις άλλαξαν ή οι προσφορές "
 "είναι απενεργοποιημένες."
 
-#: includes/class-admin.php:99
+#: includes/class-admin.php:107
 msgid "Promotion submission queued."
 msgstr "Η υποβολή προσφοράς προστέθηκε στην ουρά."
 
-#: includes/class-admin.php:102
+#: includes/class-admin.php:110
 msgid "This job cannot be retried; create a fresh request."
 msgstr "Η εργασία δεν μπορεί να επαναληφθεί. Δημιουργήστε νέο αίτημα."
 
-#: includes/class-admin.php:104
+#: includes/class-admin.php:112
 msgid "Job retry queued."
 msgstr "Η επανάληψη της εργασίας προστέθηκε στην ουρά."
 
-#: includes/class-admin.php:107
+#: includes/class-admin.php:115
 msgid "No report is available for this environment."
 msgstr "Δεν υπάρχει διαθέσιμη αναφορά για αυτό το περιβάλλον."
 
-#: includes/class-admin.php:112
+#: includes/class-admin.php:120
 msgid ""
 "Report retrieved. Review individual outcomes; completion alone does not mean"
 " every item succeeded."
@@ -147,30 +147,30 @@ msgstr ""
 "Η αναφορά ανακτήθηκε. Ελέγξτε τα επιμέρους αποτελέσματα. Η ολοκλήρωση δεν "
 "σημαίνει ότι ενημερώθηκαν επιτυχώς όλα τα προϊόντα."
 
-#: includes/class-admin.php:113
+#: includes/class-admin.php:121
 msgid "Unknown operation."
 msgstr "Άγνωστη ενέργεια."
 
-#: includes/class-admin.php:128
+#: includes/class-admin.php:136
 msgid "A secret is saved. Leave blank to keep it."
 msgstr "Υπάρχει αποθηκευμένο μυστικό. Αφήστε το κενό για να διατηρηθεί."
 
-#: includes/class-admin.php:128
+#: includes/class-admin.php:136
 msgid "No usable secret is saved."
 msgstr "Δεν υπάρχει αποθηκευμένο έγκυρο μυστικό."
 
-#: includes/class-admin.php:128
+#: includes/class-admin.php:136
 msgid " Clear saved secret"
 msgstr " Διαγραφή αποθηκευμένου μυστικού"
 
-#: includes/class-admin.php:137
+#: includes/class-admin.php:145
 msgid ""
 "Catalog and promotions · Independent integration by George Nicolaou · v"
 msgstr ""
 "Κατάλογος και προσφορές · Ανεξάρτητη διασύνδεση από George Nicolaou · έκδ."
 
 #. translators: %d: number of recent background jobs requiring review.
-#: includes/class-admin.php:148
+#: includes/class-admin.php:156
 #, php-format
 msgid "%d of the latest 30 jobs needs attention."
 msgid_plural "%d of the latest 30 jobs need attention."
@@ -178,15 +178,15 @@ msgstr[0] "%d από τις τελευταίες 30 εργασίες χρειά�
 msgstr[1] "%d από τις τελευταίες 30 εργασίες χρειάζονται έλεγχο."
 
 #. translators: %d: number of recent background jobs requiring review.
-#: includes/class-admin.php:148
+#: includes/class-admin.php:156
 msgid "Review jobs and reports"
 msgstr "Έλεγχος εργασιών και αναφορών"
 
-#: includes/class-admin.php:151
+#: includes/class-admin.php:161
 msgid "Connection and schedule"
 msgstr "Σύνδεση και προγραμματισμός"
 
-#: includes/class-admin.php:151
+#: includes/class-admin.php:161
 msgid ""
 "Confirm the production host, market, currency and vendor configuration with "
 "Foody. Sandbox is the initial default. Each vendor receives the same "
@@ -196,22 +196,22 @@ msgstr ""
 " τις ρυθμίσεις καταστημάτων. Αρχικά χρησιμοποιείται το δοκιμαστικό "
 "περιβάλλον. Κάθε κατάστημα λαμβάνει το ίδιο επιλεγμένο απόθεμα WooCommerce."
 
-#: includes/class-admin.php:153
+#: includes/class-admin.php:163
 msgid "Enable synchronization"
 msgstr "Ενεργοποίηση συγχρονισμού"
 
-#: includes/class-admin.php:153
+#: includes/class-admin.php:163
 msgid ""
 "Disabled by default. Requires complete setup and explicit product scope."
 msgstr ""
 "Αρχικά απενεργοποιημένος. Απαιτούνται πλήρεις ρυθμίσεις και ρητή επιλογή "
 "προϊόντων."
 
-#: includes/class-admin.php:154
+#: includes/class-admin.php:164
 msgid "Sync interval (minutes)"
 msgstr "Διάστημα συγχρονισμού (λεπτά)"
 
-#: includes/class-admin.php:154
+#: includes/class-admin.php:164
 msgid ""
 "Default: 60. Saving replaces the previous recurring schedule. WordPress cron"
 " must be running."
@@ -219,29 +219,29 @@ msgstr ""
 "Προεπιλογή: 60. Η αποθήκευση αντικαθιστά τον προηγούμενο επαναλαμβανόμενο "
 "προγραμματισμό. Το WordPress cron πρέπει να λειτουργεί."
 
-#: includes/class-admin.php:155
+#: includes/class-admin.php:165
 msgid "Partner API base URL"
 msgstr "Βασική διεύθυνση Partner API"
 
-#: includes/class-admin.php:155
+#: includes/class-admin.php:165
 msgid "Use the exact HTTPS host confirmed by your account manager."
 msgstr ""
 "Χρησιμοποιήστε τον ακριβή διακομιστή HTTPS που επιβεβαίωσε ο υπεύθυνος "
 "λογαριασμού σας."
 
-#: includes/class-admin.php:156
+#: includes/class-admin.php:166
 msgid "Market"
 msgstr "Αγορά"
 
-#: includes/class-admin.php:156
+#: includes/class-admin.php:166
 msgid "Cyprus"
 msgstr "Κύπρος"
 
-#: includes/class-admin.php:156
+#: includes/class-admin.php:166
 msgid "Greece"
 msgstr "Ελλάδα"
 
-#: includes/class-admin.php:156
+#: includes/class-admin.php:166
 msgid ""
 "Label only: selecting a country does not establish provider support or "
 "change the endpoint."
@@ -249,11 +249,11 @@ msgstr ""
 "Πρόκειται μόνο για ένδειξη. Η επιλογή χώρας δεν επιβεβαιώνει υποστήριξη από "
 "τον πάροχο ούτε αλλάζει το endpoint."
 
-#: includes/class-admin.php:157
+#: includes/class-admin.php:167
 msgid "Environment confirmed"
 msgstr "Επιβεβαίωση περιβάλλοντος"
 
-#: includes/class-admin.php:157
+#: includes/class-admin.php:167
 msgid ""
 "I have confirmed the host, API access, currency and tax-inclusive price "
 "contract with the provider."
@@ -261,33 +261,33 @@ msgstr ""
 "Έχω επιβεβαιώσει με τον πάροχο τον διακομιστή, την πρόσβαση API, το νόμισμα "
 "και ότι οι τιμές περιλαμβάνουν φόρους."
 
-#: includes/class-admin.php:158
+#: includes/class-admin.php:168
 msgid "Client ID"
 msgstr "Αναγνωριστικό εφαρμογής"
 
-#: includes/class-admin.php:158
+#: includes/class-admin.php:168
 msgid "Client secret"
 msgstr "Μυστικό εφαρμογής"
 
-#: includes/class-admin.php:158
+#: includes/class-admin.php:168
 msgid "Chain ID"
 msgstr "Αναγνωριστικό αλυσίδας"
 
-#: includes/class-admin.php:159 includes/class-admin.php:201
+#: includes/class-admin.php:169 includes/class-admin.php:211
 msgid "Vendor IDs"
 msgstr "Αναγνωριστικά καταστημάτων"
 
-#: includes/class-admin.php:159
+#: includes/class-admin.php:169
 msgid "One explicit vendor ID per line. No wildcard."
 msgstr ""
 "Ένα συγκεκριμένο αναγνωριστικό καταστήματος ανά γραμμή. Δεν επιτρέπονται "
 "χαρακτήρες μπαλαντέρ."
 
-#: includes/class-admin.php:160
+#: includes/class-admin.php:170
 msgid "Included SKUs"
 msgstr "Επιλεγμένοι κωδικοί SKU"
 
-#: includes/class-admin.php:160
+#: includes/class-admin.php:170
 msgid ""
 "One SKU per line. A variable parent SKU selects its variations. Blank does "
 "not mean all products."
@@ -295,11 +295,11 @@ msgstr ""
 "Ένας κωδικός SKU ανά γραμμή. Ο κωδικός γονικού μεταβλητού προϊόντος επιλέγει"
 " τις παραλλαγές του. Το κενό δεν σημαίνει όλα τα προϊόντα."
 
-#: includes/class-admin.php:161
+#: includes/class-admin.php:171
 msgid "Included categories"
 msgstr "Επιλεγμένες κατηγορίες"
 
-#: includes/class-admin.php:166
+#: includes/class-admin.php:176
 msgid ""
 "Includes descendants. Combine categories and SKUs to select the products you"
 " want to send; neither selected means no products."
@@ -308,19 +308,19 @@ msgstr ""
 "να επιλέξετε τα προϊόντα αποστολής. Χωρίς επιλογή δεν αποστέλλονται "
 "προϊόντα."
 
-#: includes/class-admin.php:167
+#: includes/class-admin.php:177
 msgid "Price source"
 msgstr "Πηγή τιμής"
 
-#: includes/class-admin.php:167
+#: includes/class-admin.php:177
 msgid "Current price, including sale price"
 msgstr "Τρέχουσα τιμή, μαζί με την τιμή προσφοράς"
 
-#: includes/class-admin.php:167
+#: includes/class-admin.php:177
 msgid "Regular price"
 msgstr "Κανονική τιμή"
 
-#: includes/class-admin.php:167
+#: includes/class-admin.php:177
 msgid ""
 "Prices include configured store-base VAT. No commission markup or coupons. "
 "Avoid duplicating discounts through promotions."
@@ -329,11 +329,11 @@ msgstr ""
 "προμήθεια ούτε εφαρμόζονται κουπόνια. Αποφύγετε διπλές εκπτώσεις μέσω "
 "προσφορών."
 
-#: includes/class-admin.php:168
+#: includes/class-admin.php:178
 msgid "Send managed quantities"
 msgstr "Αποστολή διαχειριζόμενων ποσοτήτων"
 
-#: includes/class-admin.php:168
+#: includes/class-admin.php:178
 msgid ""
 "Optional: Foody compares quantity with its sales buffer; this is not stored "
 "inventory. Confirm buffer and singleton-batch behavior first."
@@ -342,21 +342,21 @@ msgstr ""
 "Δεν αποτελεί αποθηκευμένο απόθεμα. Επιβεβαιώστε πρώτα το όριο και τη "
 "συμπεριφορά αιτημάτων ενός προϊόντος."
 
-#: includes/class-admin.php:169
+#: includes/class-admin.php:179
 msgid "Maximum units per order"
 msgstr "Μέγιστες μονάδες ανά παραγγελία"
 
-#: includes/class-admin.php:169
+#: includes/class-admin.php:179
 msgid "Blank omits this field; enter a positive integer only when agreed."
 msgstr ""
 "Αφήστε κενό για παράλειψη του πεδίου. Εισαγάγετε θετικό ακέραιο μόνο εφόσον "
 "έχει συμφωνηθεί."
 
-#: includes/class-admin.php:170
+#: includes/class-admin.php:180
 msgid "Enable manual promotions"
 msgstr "Ενεργοποίηση χειροκίνητων προσφορών"
 
-#: includes/class-admin.php:170
+#: includes/class-admin.php:180
 msgid ""
 "Enables reviewed strikethrough campaigns. WooCommerce coupons are never "
 "automatically mirrored."
@@ -364,23 +364,23 @@ msgstr ""
 "Επιτρέπει καμπάνιες με διαγραμμένη αρχική τιμή μετά από έλεγχο. Τα κουπόνια "
 "WooCommerce δεν αντιγράφονται αυτόματα."
 
-#: includes/class-admin.php:171
+#: includes/class-admin.php:181
 msgid "Webhook mode"
 msgstr "Μέθοδος webhook"
 
-#: includes/class-admin.php:171
+#: includes/class-admin.php:181
 msgid "HMAC-SHA256 (recommended)"
 msgstr "HMAC-SHA256 (συνιστάται)"
 
-#: includes/class-admin.php:171
+#: includes/class-admin.php:181
 msgid "Static Authorization token"
 msgstr "Σταθερό διακριτικό Authorization"
 
-#: includes/class-admin.php:172
+#: includes/class-admin.php:182
 msgid "Webhook secret"
 msgstr "Μυστικό webhook"
 
-#: includes/class-admin.php:172
+#: includes/class-admin.php:182
 msgid ""
 "Set the identical value and mode in Partner Portal. Use uncompressed "
 "callbacks."
@@ -388,11 +388,11 @@ msgstr ""
 "Ορίστε την ίδια τιμή και μέθοδο στο Partner Portal. Χρησιμοποιήστε μη "
 "συμπιεσμένες ειδοποιήσεις webhook."
 
-#: includes/class-admin.php:173
+#: includes/class-admin.php:183
 msgid "Allowed result-download hosts"
 msgstr "Επιτρεπόμενοι διακομιστές λήψης αποτελεσμάτων"
 
-#: includes/class-admin.php:173
+#: includes/class-admin.php:183
 msgid ""
 "Exact lowercase hostnames supplied by Foody. Redirects and private-network "
 "URLs are rejected."
@@ -400,11 +400,11 @@ msgstr ""
 "Ακριβή ονόματα διακομιστών με πεζά γράμματα, όπως δόθηκαν από τη Foody. Οι "
 "ανακατευθύνσεις και οι διευθύνσεις ιδιωτικών δικτύων απορρίπτονται."
 
-#: includes/class-admin.php:174
+#: includes/class-admin.php:184
 msgid "History retention (days)"
 msgstr "Διατήρηση ιστορικού (ημέρες)"
 
-#: includes/class-admin.php:174
+#: includes/class-admin.php:184
 msgid ""
 "7-90 days; default 30. Hourly cleanup removes old diagnostic events and "
 "inactive jobs. Active jobs are retained. Diagnostic history also has a "
@@ -414,19 +414,19 @@ msgstr ""
 " εγγραφές και ανενεργές εργασίες. Οι ενεργές εργασίες διατηρούνται. Στόχος "
 "καθαρισμού είναι έως 5.000 διαγνωστικές εγγραφές."
 
-#: includes/class-admin.php:175
+#: includes/class-admin.php:185
 msgid "Save settings"
 msgstr "Αποθήκευση ρυθμίσεων"
 
-#: includes/class-admin.php:176
+#: includes/class-admin.php:186
 msgid "Webhook URL:"
 msgstr "Διεύθυνση webhook:"
 
-#: includes/class-admin.php:177
+#: includes/class-admin.php:187
 msgid "Test authentication and vendor access"
 msgstr "Έλεγχος ταυτοποίησης και πρόσβασης καταστήματος"
 
-#: includes/class-admin.php:178
+#: includes/class-admin.php:188
 msgid ""
 "Credentials and cached tokens are encrypted using this site’s WordPress auth"
 " salt. Changing salts requires re-entering secrets. No customer orders are "
@@ -436,11 +436,11 @@ msgstr ""
 "salt του WordPress. Αν αλλάξει, απαιτείται νέα καταχώριση των μυστικών. Δεν "
 "εισάγονται παραγγελίες πελατών."
 
-#: includes/class-admin.php:182
+#: includes/class-admin.php:192
 msgid "Review selected products"
 msgstr "Έλεγχος επιλεγμένων προϊόντων"
 
-#: includes/class-admin.php:182
+#: includes/class-admin.php:192
 msgid ""
 "Preview performs no product updates. Missing/zero-priced products are "
 "skipped. Existing platform products must already have matching SKUs. Full "
@@ -451,12 +451,12 @@ msgstr ""
 "αντίστοιχους κωδικούς SKU. Οι πλήρεις επιλεγμένοι κατάλογοι αποστέλλονται "
 "ανά κατάστημα στο καθορισμένο διάστημα."
 
-#: includes/class-admin.php:183
+#: includes/class-admin.php:193
 msgid "Build preview"
 msgstr "Δημιουργία προεπισκόπησης"
 
 #. translators: %d: number of records in the bounded catalog preview.
-#: includes/class-admin.php:187
+#: includes/class-admin.php:197
 #, php-format
 msgid ""
 "%d selected records found (scan bounded to 10,000 parents). Showing the "
@@ -466,28 +466,28 @@ msgstr ""
 "Εμφανίζονται οι πρώτες 100."
 
 #. translators: %d: number of records in the bounded catalog preview.
-#: includes/class-admin.php:187
+#: includes/class-admin.php:197
 msgid "Product"
 msgstr "Προϊόν"
 
 #. translators: %d: number of records in the bounded catalog preview.
-#: includes/class-admin.php:187
+#: includes/class-admin.php:197
 msgid "Payload / skipped reason"
 msgstr "Δεδομένα αποστολής / λόγος παράλειψης"
 
-#: includes/class-admin.php:191
+#: includes/class-admin.php:201
 msgid "Queue catalog sync now"
 msgstr "Προσθήκη συγχρονισμού καταλόγου στην ουρά"
 
-#: includes/class-admin.php:192
+#: includes/class-admin.php:202
 msgid "Request remote catalog export"
 msgstr "Αίτημα εξαγωγής απομακρυσμένου καταλόγου"
 
-#: includes/class-admin.php:199
+#: includes/class-admin.php:209
 msgid "Strikethrough campaign"
 msgstr "Καμπάνια με διαγραμμένη αρχική τιμή"
 
-#: includes/class-admin.php:199
+#: includes/class-admin.php:209
 msgid ""
 "Review dates, SKUs and selected vendors. Use the same identity/dates when "
 "modifying or deactivating an existing campaign. Later start dates can change"
@@ -501,87 +501,87 @@ msgstr ""
 "προϊόντος δεν είναι διαθέσιμες, καθώς η τεκμηρίωση τις χαρακτηρίζει υπό "
 "ανάπτυξη."
 
-#: includes/class-admin.php:202
+#: includes/class-admin.php:212
 msgid "Display name"
 msgstr "Όνομα εμφάνισης"
 
-#: includes/class-admin.php:202
+#: includes/class-admin.php:212
 msgid "Confirmed locale, e.g. en_GB"
 msgstr "Επιβεβαιωμένος κωδικός γλώσσας, π.χ. en_GB"
 
-#: includes/class-admin.php:202
+#: includes/class-admin.php:212
 msgid "Start (RFC3339 with timezone)"
 msgstr "Έναρξη (RFC3339 με ζώνη ώρας)"
 
-#: includes/class-admin.php:202
+#: includes/class-admin.php:212
 msgid "End (RFC3339 with timezone)"
 msgstr "Λήξη (RFC3339 με ζώνη ώρας)"
 
-#: includes/class-admin.php:202
+#: includes/class-admin.php:212
 msgid "Discount value (up to 3 decimals)"
 msgstr "Τιμή έκπτωσης (έως 3 δεκαδικά)"
 
-#: includes/class-admin.php:202
+#: includes/class-admin.php:212
 msgid "Per-order usage limit (optional)"
 msgstr "Όριο χρήσεων ανά παραγγελία (προαιρετικό)"
 
-#: includes/class-admin.php:202
+#: includes/class-admin.php:212
 msgid "Global usage limit (optional)"
 msgstr "Συνολικό όριο χρήσεων (προαιρετικό)"
 
-#: includes/class-admin.php:205
+#: includes/class-admin.php:215
 msgid "Discount type"
 msgstr "Τύπος έκπτωσης"
 
-#: includes/class-admin.php:205
+#: includes/class-admin.php:215
 msgid "Percentage"
 msgstr "Ποσοστό"
 
-#: includes/class-admin.php:205
+#: includes/class-admin.php:215
 msgid "Absolute amount"
 msgstr "Σταθερό ποσό"
 
-#: includes/class-admin.php:205
+#: includes/class-admin.php:215
 msgid "Final price"
 msgstr "Τελική τιμή"
 
-#: includes/class-admin.php:205
+#: includes/class-admin.php:215
 msgid "SKUs"
 msgstr "Κωδικοί SKU"
 
-#: includes/class-admin.php:205
+#: includes/class-admin.php:215
 msgid "Campaign active"
 msgstr "Ενεργή καμπάνια"
 
-#: includes/class-admin.php:205
+#: includes/class-admin.php:215
 msgid " Uncheck to deactivate campaign"
 msgstr " Αποεπιλέξτε για απενεργοποίηση της καμπάνιας"
 
-#: includes/class-admin.php:205
+#: includes/class-admin.php:215
 msgid "Items active"
 msgstr "Ενεργά προϊόντα"
 
-#: includes/class-admin.php:205
+#: includes/class-admin.php:215
 msgid " Uncheck to remove these SKUs from a campaign"
 msgstr " Αποεπιλέξτε για αφαίρεση αυτών των κωδικών SKU από την καμπάνια"
 
-#: includes/class-admin.php:206
+#: includes/class-admin.php:216
 msgid "Preview campaign"
 msgstr "Προεπισκόπηση καμπάνιας"
 
-#: includes/class-admin.php:209
+#: includes/class-admin.php:219
 msgid "Pending campaign review"
 msgstr "Καμπάνια προς έλεγχο"
 
-#: includes/class-admin.php:210
+#: includes/class-admin.php:220
 msgid "Confirm and queue this campaign"
 msgstr "Επιβεβαίωση και προσθήκη καμπάνιας στην ουρά"
 
-#: includes/class-admin.php:214
+#: includes/class-admin.php:225
 msgid "Recent background jobs"
 msgstr "Πρόσφατες εργασίες παρασκηνίου"
 
-#: includes/class-admin.php:214
+#: includes/class-admin.php:225
 msgid ""
 "Pending → accepted → report ready → report reviewed / item errors / needs "
 "review. HTTP202 means acceptance, not successful item updates. Catalog "
@@ -598,43 +598,43 @@ msgstr ""
 "χειροκίνητα. Η επανάληψη μετά από αβέβαιη αποδοχή μπορεί να δημιουργήσει "
 "διπλές απομακρυσμένες εργασίες."
 
-#: includes/class-admin.php:214
+#: includes/class-admin.php:225
 msgid "ID / operation"
 msgstr "Αναγνωριστικό / λειτουργία"
 
-#: includes/class-admin.php:214
+#: includes/class-admin.php:225
 msgid "State / updated UTC"
 msgstr "Κατάσταση / ενημέρωση UTC"
 
-#: includes/class-admin.php:214
+#: includes/class-admin.php:225
 msgid "Remote job"
 msgstr "Απομακρυσμένη εργασία"
 
-#: includes/class-admin.php:214
+#: includes/class-admin.php:225
 msgid "Details / actions"
 msgstr "Λεπτομέρειες / ενέργειες"
 
-#: includes/class-admin.php:218
+#: includes/class-admin.php:229
 msgid "Attention required."
 msgstr "Απαιτείται έλεγχος."
 
-#: includes/class-admin.php:223
+#: includes/class-admin.php:234
 msgid "Retry submission"
 msgstr "Επανάληψη υποβολής"
 
-#: includes/class-admin.php:223
+#: includes/class-admin.php:234
 msgid "Read item report"
 msgstr "Ανάγνωση αναφοράς προϊόντων"
 
-#: includes/class-admin.php:223
+#: includes/class-admin.php:234
 msgid "Recheck report"
 msgstr "Επανέλεγχος αναφοράς"
 
-#: includes/class-admin.php:229
+#: includes/class-admin.php:240
 msgid "Item-level report (plain text)"
 msgstr "Αναφορά ανά προϊόν (απλό κείμενο)"
 
-#: includes/class-admin.php:230
+#: includes/class-admin.php:241
 msgid ""
 "Background processing depends on WP-Cron / Action Scheduler. Configure a "
 "real server cron for reliable unattended processing. Hourly catalog updates "
@@ -645,11 +645,11 @@ msgstr ""
 "Οι ωριαίες ενημερώσεις καταλόγου δεν καθυστερούν τα webhook ή την ανανέωση "
 "διακριτικών."
 
-#: includes/class-admin.php:233
+#: includes/class-admin.php:245
 msgid "Diagnostic events"
 msgstr "Διαγνωστικά συμβάντα"
 
-#: includes/class-admin.php:233
+#: includes/class-admin.php:245
 msgid ""
 "Private structured events: no credentials, authorization headers, request "
 "bodies, remote response bodies or signed download URLs. Showing the latest "
@@ -659,44 +659,44 @@ msgstr ""
 "περιεχόμενο αιτημάτων ή απαντήσεων και υπογεγραμμένες διευθύνσεις λήψης. "
 "Εμφανίζονται τα τελευταία 100 και εξάγονται τα τελευταία 500."
 
-#: includes/class-admin.php:234
+#: includes/class-admin.php:246
 msgid "Export diagnostic events (JSON)"
 msgstr "Εξαγωγή διαγνωστικών συμβάντων (JSON)"
 
-#: includes/class-admin.php:235
+#: includes/class-admin.php:247
 msgid "Scheduling diagnostics"
 msgstr "Διαγνωστικά προγραμματισμού"
 
-#: includes/class-admin.php:235
+#: includes/class-admin.php:247
 msgid "Page-load WP-Cron: "
 msgstr "WP-Cron κατά τη φόρτωση σελίδας: "
 
-#: includes/class-admin.php:235
+#: includes/class-admin.php:247
 msgid "disabled; a server cron is required"
 msgstr "απενεργοποιημένο· απαιτείται cron στον διακομιστή"
 
-#: includes/class-admin.php:235
+#: includes/class-admin.php:247
 msgid "enabled; a real server cron is recommended"
 msgstr "ενεργοποιημένο· συνιστάται πραγματικό cron στον διακομιστή"
 
-#: includes/class-admin.php:236
+#: includes/class-admin.php:248
 msgid "Catalog sync"
 msgstr "Συγχρονισμός καταλόγου"
 
-#: includes/class-admin.php:236
+#: includes/class-admin.php:248
 msgid "History maintenance"
 msgstr "Συντήρηση ιστορικού"
 
-#: includes/class-admin.php:238
+#: includes/class-admin.php:250
 msgid " (overdue)"
 msgstr " (εκπρόθεσμο)"
 
-#: includes/class-admin.php:238
+#: includes/class-admin.php:250
 msgid "not scheduled"
 msgstr "δεν έχει προγραμματιστεί"
 
 #. translators: %d: configured history retention in days.
-#: includes/class-admin.php:241
+#: includes/class-admin.php:253
 #, php-format
 msgid ""
 "Server-cron execution is not proven by a scheduled WordPress event. "
@@ -707,17 +707,17 @@ msgstr ""
 "παρτίδες για σύντομα αιτήματα."
 
 #. translators: %d: configured history retention in days.
-#: includes/class-admin.php:241
+#: includes/class-admin.php:253
 msgid "UTC"
 msgstr "UTC"
 
 #. translators: %d: configured history retention in days.
-#: includes/class-admin.php:241
+#: includes/class-admin.php:253
 msgid "Event"
 msgstr "Συμβάν"
 
 #. translators: %d: configured history retention in days.
-#: includes/class-admin.php:241
+#: includes/class-admin.php:253
 msgid "Context"
 msgstr "Πλαίσιο"
 
@@ -1031,76 +1031,76 @@ msgstr "Χρειάζεται έλεγχο"
 msgid "Cannot save background job."
 msgstr "Δεν ήταν δυνατή η αποθήκευση της εργασίας παρασκηνίου."
 
-#: includes/class-jobs.php:53
+#: includes/class-jobs.php:56
 msgid "Configuration changed. Create a fresh job."
 msgstr "Οι ρυθμίσεις άλλαξαν. Δημιουργήστε νέα εργασία."
 
-#: includes/class-jobs.php:54
+#: includes/class-jobs.php:57
 msgid "Product selection or pricing rules changed; create a fresh sync."
 msgstr ""
 "Η επιλογή προϊόντων ή οι κανόνες τιμών άλλαξαν. Δημιουργήστε νέο "
 "συγχρονισμό."
 
-#: includes/class-jobs.php:72
+#: includes/class-jobs.php:75
 msgid "Expected HTTP 202 and a job ID; no completion assumed."
 msgstr ""
 "Αναμενόταν HTTP 202 και αναγνωριστικό εργασίας. Δεν θεωρείται ότι "
 "ολοκληρώθηκε."
 
-#: includes/class-jobs.php:77
+#: includes/class-jobs.php:80
 msgid "Accepted by Partner API; awaiting results."
 msgstr "Το Partner API αποδέχτηκε το αίτημα. Αναμένονται αποτελέσματα."
 
 #. translators: %s: provider status code, not translated.
-#: includes/class-jobs.php:96
+#: includes/class-jobs.php:99
 #, php-format
 msgid "Remote status: %s. Review result details for item-level errors."
 msgstr ""
 "Απομακρυσμένη κατάσταση: %s. Ελέγξτε τις λεπτομέρειες για σφάλματα ανά "
 "προϊόν."
 
-#: includes/class-jobs.php:101
+#: includes/class-jobs.php:104
 msgid ""
 "Promotion status polling expired. Check the provider before resubmitting."
 msgstr ""
 "Ο έλεγχος κατάστασης προσφοράς έληξε. Ελέγξτε τον πάροχο πριν από νέα "
 "υποβολή."
 
-#: includes/class-jobs.php:107
+#: includes/class-jobs.php:110
 msgid "Payload too large."
 msgstr "Τα δεδομένα αποστολής είναι πολύ μεγάλα."
 
-#: includes/class-jobs.php:110
+#: includes/class-jobs.php:113
 msgid "Use uncompressed webhook payloads."
 msgstr "Χρησιμοποιήστε μη συμπιεσμένα δεδομένα webhook."
 
-#: includes/class-jobs.php:115
+#: includes/class-jobs.php:118
 msgid "Invalid webhook authentication."
 msgstr "Μη έγκυρη ταυτοποίηση webhook."
 
-#: includes/class-jobs.php:117
+#: includes/class-jobs.php:120
 msgid "Missing or invalid job identifier."
 msgstr "Λείπει ή δεν είναι έγκυρο το αναγνωριστικό εργασίας."
 
-#: includes/class-jobs.php:124
+#: includes/class-jobs.php:127
 msgid "Vendor does not match job."
 msgstr "Το κατάστημα δεν αντιστοιχεί στην εργασία."
 
-#: includes/class-jobs.php:126
+#: includes/class-jobs.php:129
 msgid "Job is busy; retry."
 msgstr "Η εργασία εκτελείται. Δοκιμάστε ξανά."
 
-#: includes/class-jobs.php:131
+#: includes/class-jobs.php:134
 msgid "Unsupported job status."
 msgstr "Μη υποστηριζόμενη κατάσταση εργασίας."
 
 #. translators: %s: provider status code, not translated.
-#: includes/class-jobs.php:134
+#: includes/class-jobs.php:137
 #, php-format
 msgid "Job %s. Item outcomes require report review."
 msgstr "Εργασία %s. Τα αποτελέσματα ανά προϊόν απαιτούν έλεγχο αναφοράς."
 
-#: includes/class-jobs.php:146
+#: includes/class-jobs.php:149
 msgid "Job not yet available; retry callback."
 msgstr ""
 "Η εργασία δεν είναι ακόμη διαθέσιμη. Επαναλάβετε την ειδοποίηση webhook."
@@ -1225,3 +1225,95 @@ msgstr ""
 "Πριν ενεργοποιήσετε τον συγχρονισμό, επιβεβαιώστε το περιβάλλον και ρυθμίστε"
 " διαπιστευτήρια, αλυσίδα, καταστήματα, επιλογή προϊόντων και μυστικό "
 "webhook."
+
+#: includes/class-live.php:16
+msgid "Working… Please wait."
+msgstr "Επεξεργασία… Παρακαλώ περιμένετε."
+
+#: includes/class-live.php:17
+msgid ""
+"The request could not be confirmed. Refresh and check the result before "
+"trying again; it may already have run."
+msgstr ""
+"Δεν επιβεβαιώθηκε το αίτημα. Ανανεώστε και ελέγξτε το αποτέλεσμα πριν "
+"δοκιμάσετε ξανά· ενδέχεται να έχει ήδη εκτελεστεί."
+
+#: includes/class-live.php:18
+msgid "Live updates unavailable. Refresh the page to check current results."
+msgstr ""
+"Οι ζωντανές ενημερώσεις δεν είναι διαθέσιμες. Ανανεώστε τη σελίδα για τα "
+"τρέχοντα αποτελέσματα."
+
+#: includes/class-live.php:19
+msgid "Live updates paused after 15 minutes. Resume to check again."
+msgstr ""
+"Οι ζωντανές ενημερώσεις διακόπηκαν μετά από 15 λεπτά. Συνεχίστε για νέο "
+"έλεγχο."
+
+#: includes/class-live.php:20
+msgid "Resume live updates"
+msgstr "Συνέχιση ζωντανών ενημερώσεων"
+
+#: includes/class-live.php:21
+msgid "Job status updated."
+msgstr "Η κατάσταση των εργασιών ενημερώθηκε."
+
+#: includes/class-live.php:54
+msgid "Latest catalog run"
+msgstr "Τελευταία εκτέλεση καταλόγου"
+
+#: includes/class-live.php:56
+msgid "Planning catalog batches"
+msgstr "Προετοιμασία παρτίδων καταλόγου"
+
+#. translators: 1: pages scanned, 2: batches queued, 3: skipped invalid-price
+#. products.
+#: includes/class-live.php:58
+msgid ""
+"Planning: %1$d pages scanned, %2$d batches queued, %3$d skipped for invalid "
+"prices."
+msgstr ""
+"Προετοιμασία: %1$d σελίδες ελέγχθηκαν, %2$d παρτίδες στην ουρά, %3$d "
+"παραλείψεις λόγω μη έγκυρων τιμών."
+
+#: includes/class-live.php:60
+msgid "Batches with results or requiring attention"
+msgstr "Παρτίδες με αποτελέσματα ή που απαιτούν προσοχή"
+
+#. translators: 1: settled batches, 2: total batches, 3: attention batches.
+#: includes/class-live.php:62
+msgid ""
+"%1$d of %2$d batches settled; %3$d require attention. Settled does not mean "
+"every item succeeded."
+msgstr ""
+"%1$d από %2$d παρτίδες έχουν διεκπεραιωθεί· %3$d απαιτούν προσοχή. Αυτό δεν "
+"σημαίνει ότι ενημερώθηκαν επιτυχώς όλα τα προϊόντα."
+
+#: includes/class-live.php:64
+msgid ""
+"Complete progress counts are unavailable for this older or partially "
+"retained run. Review individual jobs."
+msgstr ""
+"Δεν υπάρχουν πλήρη στοιχεία προόδου για αυτήν την παλαιότερη ή μερικώς "
+"διατηρημένη εκτέλεση. Ελέγξτε κάθε εργασία."
+
+#: includes/class-live.php:64
+msgid "Planning finished with no eligible product batches."
+msgstr "Η προετοιμασία ολοκληρώθηκε χωρίς επιλέξιμες παρτίδες προϊόντων."
+
+#. translators: %d: batches waiting for provider results or report processing.
+#: includes/class-live.php:68
+msgid ""
+"%d batches await provider results or report processing. Provider completion "
+"percentage is unknown."
+msgstr ""
+"%d παρτίδες αναμένουν αποτελέσματα από τον πάροχο ή επεξεργασία αναφοράς. Το"
+" ποσοστό ολοκλήρωσης στον πάροχο είναι άγνωστο."
+
+#: includes/class-live.php:70
+msgid ""
+"Live status checks read WordPress only. Background work still requires WP-"
+"Cron or Action Scheduler."
+msgstr ""
+"Οι ζωντανοί έλεγχοι διαβάζουν μόνο το WordPress. Οι εργασίες παρασκηνίου "
+"εξακολουθούν να απαιτούν WP-Cron ή Action Scheduler."
