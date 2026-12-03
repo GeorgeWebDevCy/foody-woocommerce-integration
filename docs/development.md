@@ -114,3 +114,11 @@ for configured vendors, allowing the provider's documented retries rather than
 silently discarding an early result. Manual report retrieval remains available
 for export CSVs and unrecognized feedback formats. No order integration or
 automatic WooCommerce coupon/promotion mirroring was added.
+
+Live verification on 3 December 2026: native GitHub upgrade 0.1.1 -> 0.2.0
+succeeded. Private log registration and the plugin-loaded event, settings/logs/
+jobs admin rendering, report and maintenance hooks, a single maintenance event,
+and the live PHP8.2 CSV parser were verified. Home/shop/cart/checkout returned
+HTTP200. Sync remained disabled, interval60, retention30 and no catalog event;
+existing merchant settings were not changed. All61 local adapter behavior checks
+and first-party PHP lint passed. No provider API E2E calls were made.

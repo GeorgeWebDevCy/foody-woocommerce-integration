@@ -98,3 +98,11 @@ are not independent remote catalog verification; never equate HTTP202 with
 item success. Full raw reports remain a short-lived admin-only text preview.
 61 in-memory behavior checks pass; provider sandbox testing remains pending.
 Before-state backups: `.local-backups/observability-20261203T190202/`.
+Live upgrade 0.1.1 -> 0.2.0 through GitHub main succeeded. Verified active,
+sync disabled, interval60, retention30, no catalog event, one hourly maintenance
+event, private logger registration and real plugin_loaded event. Settings/logs/
+jobs admin views rendered with admin templates loaded. PHP8.2.36 runtime CSV
+summary and maintenance checks passed; home/shop/cart/checkout HTTP200. Saved
+settings remain absent. WP-Cron is still enabled; a real server cron has not
+been independently configured or verified. See upgrade-verified.json,
+http-verified.json and runtime-smoke.json in the backup directory.
