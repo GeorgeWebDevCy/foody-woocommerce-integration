@@ -5,7 +5,7 @@ defined( 'ABSPATH' ) || exit;
 final class Admin {
     private const PAGE = 'gn-fwi';
     public function register(): void {
-        add_action( 'admin_menu', function () { add_submenu_page( 'woocommerce', 'Foody Integration', 'Foody Integration', 'manage_options', self::PAGE, array( $this, 'page' ) ); } );
+        add_action( 'admin_menu', function () { add_menu_page( 'Foody Integration', 'Foody Integration', 'manage_options', self::PAGE, array( $this, 'page' ), 'dashicons-update', 56 ); } );
         add_action( 'admin_post_gn_fwi_action', array( $this, 'handle' ) );
         add_filter( 'plugin_action_links_' . plugin_basename( GN_FWI_FILE ), static function ( $links ) {
             array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=gn-fwi' ) ) . '">Settings</a>' ); return $links;

@@ -4,7 +4,7 @@ Tags: woocommerce, catalog, synchronization, promotions
 Requires at least: 6.5
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,7 +34,7 @@ that every item synchronized successfully. Review the item reports.
 == Installation ==
 
 1. Install the plugin ZIP and activate with WooCommerce installed.
-2. Open WooCommerce > Foody Integration as an administrator.
+2. Open the independent Foody Integration admin menu as an administrator.
 3. Configure the confirmed environment, credentials, chain, vendors and selected products.
 4. Configure the displayed webhook URL and matching authentication secret in Partner Portal.
 5. Test access, review the catalog preview, then explicitly enable synchronization.
@@ -78,6 +78,9 @@ WordPress auth salt. Database access plus site salts can decrypt them. Changing
 salts requires re-entering secrets. Secrets are never shown back in settings.
 
 == Changelog ==
+
+= 0.2.1 =
+Moved Foody Integration to its own top-level admin menu, preserving existing URLs.
 
 = 0.2.0 =
 Private structured diagnostic logger, JSON export, configurable history retention,

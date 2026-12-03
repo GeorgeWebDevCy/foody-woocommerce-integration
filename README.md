@@ -5,7 +5,7 @@ and Greece. Independent project; no affiliation with or endorsement by Foody
 is implied. Country/platform support must be verified against the supplied API
 specifications before implementation.
 
-**Status:** catalog and promotions implementation (0.2.0). Integration
+**Status:** catalog and promotions implementation (0.2.1). Integration
 with an actual provider sandbox is still required; no live API credentials are
 included. Orders and initial product creation are outside this version's scope.
 
@@ -23,8 +23,7 @@ included. Orders and initial product creation are outside this version's scope.
 - Automatic bounded CSV report summaries, failure notices and overdue-result checks.
 - GitHub updates through bundled Plugin Update Checker v6.0, tracking `main`.
 
-Sync is **disabled** on a fresh install. Setup is under WooCommerce > Foody
-Integration. A merchant account, confirmed endpoint/market, chain/vendor IDs,
+Sync is **disabled** on a fresh install. Setup is under the independent **Foody Integration** admin menu. A merchant account, confirmed endpoint/market, chain/vendor IDs,
 matching catalog SKUs and portal webhook configuration are required. The selected
 WooCommerce inventory is shared across the configured vendor IDs; separate
 physical-store inventory management is not implemented.
