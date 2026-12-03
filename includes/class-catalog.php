@@ -6,7 +6,8 @@ final class Catalog {
     public const HOOK = 'gn_fwi_catalog_sync';
     public static function schedules( array $schedules ): array {
         $minutes = max( 1, (int) Settings::get()['interval'] );
-        $schedules['gn_fwi_interval'] = array( 'interval' => $minutes * MINUTE_IN_SECONDS, 'display' => sprintf( 'Foody: every %d minutes', $minutes ) );
+        /* translators: %d: synchronization interval in minutes. */
+        $schedules['gn_fwi_interval'] = array( 'interval' => $minutes * MINUTE_IN_SECONDS, 'display' => sprintf( __( 'Foody: every %d minutes', 'foody-woocommerce-integration' ), $minutes ) );
         return $schedules;
     }
     public static function reschedule(): void {
@@ -15,12 +16,12 @@ final class Catalog {
     }
     public static function start() {
         $s = Settings::get();
-        if ( ! $s['enabled'] ) { return new \WP_Error( 'disabled', 'Enable and configure synchronization first.' ); }
+        if ( ! $s['enabled'] ) { return new \WP_Error( 'disabled', __( 'Enable and configure synchronization first.', 'foody-woocommerce-integration' ) ); }
         $lock = Lock::acquire( 'plan-run', 60 );
-        if ( ! $lock ) { return new \WP_Error( 'busy', 'A catalog run is being planned.' ); }
+        if ( ! $lock ) { return new \WP_Error( 'busy', __( 'A catalog run is being planned.', 'foody-woocommerce-integration' ) ); }
         try {
             $run = get_option( 'gn_fwi_catalog_run', array() );
-            if ( ! empty( $run['planning'] ) && ( $run['updated'] ?? 0 ) > time() - 1800 ) { return new \WP_Error( 'busy', 'A catalog run is already being planned.' ); }
+            if ( ! empty( $run['planning'] ) && ( $run['updated'] ?? 0 ) > time() - 1800 ) { return new \WP_Error( 'busy', __( 'A catalog run is already being planned.', 'foody-woocommerce-integration' ) ); }
             $run = array( 'id' => wp_generate_uuid4(), 'planning' => true, 'page' => 1, 'queued' => 0, 'skipped' => 0, 'updated' => time(), 'environment' => Jobs::environment() );
             update_option( 'gn_fwi_catalog_run', $run, false );
             Jobs::enqueue( 'gn_fwi_plan_catalog', array( $run['id'], 1 ), 2 );
@@ -29,20 +30,23 @@ final class Catalog {
     }
     public static function eligible( $product, array $settings, $parent = null ): bool {
         if ( ! $product || ! in_array( $product->get_type(), array( 'simple', 'variation' ), true ) || $product->get_status() !== 'publish'
-            || $product->is_virtual() || $product->is_downloadable() || $product->get_catalog_visibility() === 'hidden' ) { return false; }
+            || $product->is_virtual() || $product->is_downloadable() || $product->get_catalog_visibility() === 'hidden' || ! Multilingual::original_product( $product ) ) { return false; }
         $sku = $product->get_sku();
         if ( ! $sku ) { return false; }
         if ( in_array( $sku, $settings['skus'], true ) || ( $parent && in_array( $parent->get_sku(), $settings['skus'], true ) ) ) { return true; }
         $id = $parent ? $parent->get_id() : $product->get_id();
         $terms = wc_get_product_term_ids( $id, 'product_cat' );
+        $categories = Multilingual::categories( $settings['categories'] );
         foreach ( $terms as $term ) {
-            if ( in_array( $term, $settings['categories'], true ) || array_intersect( get_ancestors( $term, 'product_cat', 'taxonomy' ), $settings['categories'] ) ) { return true; }
+            $family = Multilingual::categories( array_merge( array( $term ), get_ancestors( $term, 'product_cat', 'taxonomy' ) ) );
+            if ( array_intersect( $family, $categories ) ) { return true; }
         }
         return false;
     }
     public static function product( $product, array $settings ) {
-        $raw = $settings['price_mode'] === 'regular' ? $product->get_regular_price() : $product->get_price();
-        if ( '' === $raw || ! is_numeric( $raw ) || (float) $raw <= 0 ) { return new \WP_Error( 'price', 'Product has no positive configured price.' ); }
+        // Edit context bypasses customer-facing multicurrency getter filters.
+        $raw = $settings['price_mode'] === 'regular' ? $product->get_regular_price( 'edit' ) : $product->get_price( 'edit' );
+        if ( '' === $raw || ! is_numeric( $raw ) || (float) $raw <= 0 ) { return new \WP_Error( 'price', __( 'Product has no positive configured price.', 'foody-woocommerce-integration' ) ); }
         $price = wc_get_price_including_tax( $product, array( 'qty' => 1, 'price' => $raw ) );
         $data = array( 'sku' => (string) $product->get_sku(), 'price' => (float) number_format( $price, 3, '.', '' ), 'active' => $product->get_stock_status() === 'instock' );
         if ( $settings['send_quantity'] && $product->managing_stock() ) {
@@ -54,6 +58,9 @@ final class Catalog {
         return $data;
     }
     public static function plan( string $run_id, int $page ): void {
+        Multilingual::all_languages( static function () use ( $run_id, $page ) { self::plan_page( $run_id, $page ); } );
+    }
+    private static function plan_page( string $run_id, int $page ): void {
         $lock = Lock::acquire( 'plan-run', 180 );
         if ( ! $lock ) { Jobs::enqueue( 'gn_fwi_plan_catalog', array( $run_id, $page ), 15 ); return; }
         try {
@@ -85,6 +92,9 @@ final class Catalog {
         } finally { $lock->release(); }
     }
     public static function preview(): array {
+        return Multilingual::all_languages( static fn() => self::preview_all() );
+    }
+    private static function preview_all(): array {
         $s = Settings::get(); $rows = array();
         for ( $page = 1; $page <= 100; ++$page ) {
             $ids = wc_get_products( array( 'status' => 'publish', 'type' => array( 'simple', 'variable' ), 'limit' => 100, 'page' => $page, 'orderby' => 'ID', 'order' => 'ASC', 'return' => 'ids' ) );

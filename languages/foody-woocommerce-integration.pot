@@ -1,0 +1,861 @@
+# Copyright (C) 2026 orionas.elite
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Foody WooCommerce Integration 0.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foody-woocommerce-integration\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-03T17:39:06+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: foody-woocommerce-integration\n"
+
+#. Plugin Name of the plugin
+#: foody-woocommerce-integration.php
+#: includes/class-admin.php:137
+msgid "Foody WooCommerce Integration"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: foody-woocommerce-integration.php
+msgid "https://github.com/GeorgeWebDevCy/foody-woocommerce-integration"
+msgstr ""
+
+#. Description of the plugin
+#: foody-woocommerce-integration.php
+msgid "Configurable catalog synchronization and promotions for Delivery Hero Partner API merchants."
+msgstr ""
+
+#. Author of the plugin
+#: foody-woocommerce-integration.php
+msgid "orionas.elite"
+msgstr ""
+
+#. Author URI of the plugin
+#: foody-woocommerce-integration.php
+msgid "https://profiles.wordpress.org/orionas.elite/"
+msgstr ""
+
+#: includes/class-admin.php:7
+#: includes/class-admin.php:23
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:7
+msgid "Catalog preview"
+msgstr ""
+
+#: includes/class-admin.php:7
+msgid "Promotions"
+msgstr ""
+
+#: includes/class-admin.php:7
+msgid "Jobs & reports"
+msgstr ""
+
+#: includes/class-admin.php:7
+msgid "Diagnostic logs"
+msgstr ""
+
+#: includes/class-admin.php:10
+msgid "Foody Integration"
+msgstr ""
+
+#: includes/class-admin.php:38
+msgid "Not authorized."
+msgstr ""
+
+#. translators: %d: synchronization interval in minutes.
+#: includes/class-admin.php:53
+#, php-format
+msgid "Settings saved. Sync interval: %d minutes."
+msgstr ""
+
+#: includes/class-admin.php:64
+msgid "Report processing requested. Review the job outcome below."
+msgstr ""
+
+#: includes/class-admin.php:67
+msgid "Configure the confirmed environment, credentials, chain and vendors first."
+msgstr ""
+
+#: includes/class-admin.php:70
+msgid "Authentication and first vendor category access succeeded."
+msgstr ""
+
+#: includes/class-admin.php:74
+msgid "Catalog planning queued. HTTP acceptance is not item-level completion."
+msgstr ""
+
+#: includes/class-admin.php:79
+msgid "Preview prepared without sending product updates."
+msgstr ""
+
+#: includes/class-admin.php:82
+msgid "Configure and enable the integration first."
+msgstr ""
+
+#: includes/class-admin.php:85
+msgid "Remote catalog export queued; results arrive through the webhook."
+msgstr ""
+
+#: includes/class-admin.php:91
+msgid "Review the exact campaign below before sending."
+msgstr ""
+
+#: includes/class-admin.php:95
+msgid "Promotion preview expired, configuration changed, or promotions are disabled."
+msgstr ""
+
+#: includes/class-admin.php:99
+msgid "Promotion submission queued."
+msgstr ""
+
+#: includes/class-admin.php:102
+msgid "This job cannot be retried; create a fresh request."
+msgstr ""
+
+#: includes/class-admin.php:104
+msgid "Job retry queued."
+msgstr ""
+
+#: includes/class-admin.php:107
+msgid "No report is available for this environment."
+msgstr ""
+
+#: includes/class-admin.php:112
+msgid "Report retrieved. Review individual outcomes; completion alone does not mean every item succeeded."
+msgstr ""
+
+#: includes/class-admin.php:113
+msgid "Unknown operation."
+msgstr ""
+
+#: includes/class-admin.php:128
+msgid "A secret is saved. Leave blank to keep it."
+msgstr ""
+
+#: includes/class-admin.php:128
+msgid "No usable secret is saved."
+msgstr ""
+
+#: includes/class-admin.php:128
+msgid " Clear saved secret"
+msgstr ""
+
+#: includes/class-admin.php:137
+msgid "Catalog and promotions · Independent integration by orionas.elite · v"
+msgstr ""
+
+#. translators: %d: number of recent background jobs requiring review.
+#: includes/class-admin.php:148
+#, php-format
+msgid "%d of the latest 30 jobs needs attention."
+msgid_plural "%d of the latest 30 jobs need attention."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of recent background jobs requiring review.
+#: includes/class-admin.php:148
+msgid "Review jobs and reports"
+msgstr ""
+
+#: includes/class-admin.php:150
+msgid "Connection and schedule"
+msgstr ""
+
+#: includes/class-admin.php:150
+msgid "Confirm the production host, market, currency and vendor configuration with Foody. Sandbox is the initial default. Each vendor receives the same selected WooCommerce inventory."
+msgstr ""
+
+#: includes/class-admin.php:152
+msgid "Enable synchronization"
+msgstr ""
+
+#: includes/class-admin.php:152
+msgid "Disabled by default. Requires complete setup and explicit product scope."
+msgstr ""
+
+#: includes/class-admin.php:153
+msgid "Sync interval (minutes)"
+msgstr ""
+
+#: includes/class-admin.php:153
+msgid "Default: 60. Saving replaces the previous recurring schedule. WordPress cron must be running."
+msgstr ""
+
+#: includes/class-admin.php:154
+msgid "Partner API base URL"
+msgstr ""
+
+#: includes/class-admin.php:154
+msgid "Use the exact HTTPS host confirmed by your account manager."
+msgstr ""
+
+#: includes/class-admin.php:155
+msgid "Market"
+msgstr ""
+
+#: includes/class-admin.php:155
+msgid "Cyprus"
+msgstr ""
+
+#: includes/class-admin.php:155
+msgid "Greece"
+msgstr ""
+
+#: includes/class-admin.php:155
+msgid "Label only: selecting a country does not establish provider support or change the endpoint."
+msgstr ""
+
+#: includes/class-admin.php:156
+msgid "Environment confirmed"
+msgstr ""
+
+#: includes/class-admin.php:156
+msgid "I have confirmed the host, API access, currency and tax-inclusive price contract with the provider."
+msgstr ""
+
+#: includes/class-admin.php:157
+msgid "Client ID"
+msgstr ""
+
+#: includes/class-admin.php:157
+msgid "Client secret"
+msgstr ""
+
+#: includes/class-admin.php:157
+msgid "Chain ID"
+msgstr ""
+
+#: includes/class-admin.php:158
+#: includes/class-admin.php:200
+msgid "Vendor IDs"
+msgstr ""
+
+#: includes/class-admin.php:158
+msgid "One explicit vendor ID per line. No wildcard."
+msgstr ""
+
+#: includes/class-admin.php:159
+msgid "Included SKUs"
+msgstr ""
+
+#: includes/class-admin.php:159
+msgid "One SKU per line. A variable parent SKU selects its variations. Blank does not mean all products."
+msgstr ""
+
+#: includes/class-admin.php:160
+msgid "Included categories"
+msgstr ""
+
+#: includes/class-admin.php:165
+msgid "Includes descendants. Combine categories and SKUs to select the products you want to send; neither selected means no products."
+msgstr ""
+
+#: includes/class-admin.php:166
+msgid "Price source"
+msgstr ""
+
+#: includes/class-admin.php:166
+msgid "Current price, including sale price"
+msgstr ""
+
+#: includes/class-admin.php:166
+msgid "Regular price"
+msgstr ""
+
+#: includes/class-admin.php:166
+msgid "Prices include configured store-base VAT. No commission markup or coupons. Avoid duplicating discounts through promotions."
+msgstr ""
+
+#: includes/class-admin.php:167
+msgid "Send managed quantities"
+msgstr ""
+
+#: includes/class-admin.php:167
+msgid "Optional: Foody compares quantity with its sales buffer; this is not stored inventory. Confirm buffer and singleton-batch behavior first."
+msgstr ""
+
+#: includes/class-admin.php:168
+msgid "Maximum units per order"
+msgstr ""
+
+#: includes/class-admin.php:168
+msgid "Blank omits this field; enter a positive integer only when agreed."
+msgstr ""
+
+#: includes/class-admin.php:169
+msgid "Enable manual promotions"
+msgstr ""
+
+#: includes/class-admin.php:169
+msgid "Enables reviewed strikethrough campaigns. WooCommerce coupons are never automatically mirrored."
+msgstr ""
+
+#: includes/class-admin.php:170
+msgid "Webhook mode"
+msgstr ""
+
+#: includes/class-admin.php:170
+msgid "HMAC-SHA256 (recommended)"
+msgstr ""
+
+#: includes/class-admin.php:170
+msgid "Static Authorization token"
+msgstr ""
+
+#: includes/class-admin.php:171
+msgid "Webhook secret"
+msgstr ""
+
+#: includes/class-admin.php:171
+msgid "Set the identical value and mode in Partner Portal. Use uncompressed callbacks."
+msgstr ""
+
+#: includes/class-admin.php:172
+msgid "Allowed result-download hosts"
+msgstr ""
+
+#: includes/class-admin.php:172
+msgid "Exact lowercase hostnames supplied by Foody. Redirects and private-network URLs are rejected."
+msgstr ""
+
+#: includes/class-admin.php:173
+msgid "History retention (days)"
+msgstr ""
+
+#: includes/class-admin.php:173
+msgid "7-90 days; default 30. Hourly cleanup removes old diagnostic events and inactive jobs. Active jobs are retained. Diagnostic history also has a 5,000-event cleanup target."
+msgstr ""
+
+#: includes/class-admin.php:174
+msgid "Save settings"
+msgstr ""
+
+#: includes/class-admin.php:175
+msgid "Webhook URL:"
+msgstr ""
+
+#: includes/class-admin.php:176
+msgid "Test authentication and vendor access"
+msgstr ""
+
+#: includes/class-admin.php:177
+msgid "Credentials and cached tokens are encrypted using this site’s WordPress auth salt. Changing salts requires re-entering secrets. No customer orders are imported."
+msgstr ""
+
+#: includes/class-admin.php:181
+msgid "Review selected products"
+msgstr ""
+
+#: includes/class-admin.php:181
+msgid "Preview performs no product updates. Missing/zero-priced products are skipped. Existing platform products must already have matching SKUs. Full selected snapshots are sent per vendor at the configured interval."
+msgstr ""
+
+#: includes/class-admin.php:182
+msgid "Build preview"
+msgstr ""
+
+#. translators: %d: number of records in the bounded catalog preview.
+#: includes/class-admin.php:186
+#, php-format
+msgid "%d selected records found (scan bounded to 10,000 parents). Showing the first 100."
+msgstr ""
+
+#. translators: %d: number of records in the bounded catalog preview.
+#: includes/class-admin.php:186
+msgid "Product"
+msgstr ""
+
+#. translators: %d: number of records in the bounded catalog preview.
+#: includes/class-admin.php:186
+msgid "Payload / skipped reason"
+msgstr ""
+
+#: includes/class-admin.php:190
+msgid "Queue catalog sync now"
+msgstr ""
+
+#: includes/class-admin.php:191
+msgid "Request remote catalog export"
+msgstr ""
+
+#: includes/class-admin.php:198
+msgid "Strikethrough campaign"
+msgstr ""
+
+#: includes/class-admin.php:198
+msgid "Review dates, SKUs and selected vendors. Use the same identity/dates when modifying or deactivating an existing campaign. Later start dates can change overlap precedence. Same-item bundles are not enabled because the current reference marks them work in progress."
+msgstr ""
+
+#: includes/class-admin.php:201
+msgid "Display name"
+msgstr ""
+
+#: includes/class-admin.php:201
+msgid "Confirmed locale, e.g. en_GB"
+msgstr ""
+
+#: includes/class-admin.php:201
+msgid "Start (RFC3339 with timezone)"
+msgstr ""
+
+#: includes/class-admin.php:201
+msgid "End (RFC3339 with timezone)"
+msgstr ""
+
+#: includes/class-admin.php:201
+msgid "Discount value (up to 3 decimals)"
+msgstr ""
+
+#: includes/class-admin.php:201
+msgid "Per-order usage limit (optional)"
+msgstr ""
+
+#: includes/class-admin.php:201
+msgid "Global usage limit (optional)"
+msgstr ""
+
+#: includes/class-admin.php:204
+msgid "Discount type"
+msgstr ""
+
+#: includes/class-admin.php:204
+msgid "Percentage"
+msgstr ""
+
+#: includes/class-admin.php:204
+msgid "Absolute amount"
+msgstr ""
+
+#: includes/class-admin.php:204
+msgid "Final price"
+msgstr ""
+
+#: includes/class-admin.php:204
+msgid "SKUs"
+msgstr ""
+
+#: includes/class-admin.php:204
+msgid "Campaign active"
+msgstr ""
+
+#: includes/class-admin.php:204
+msgid " Uncheck to deactivate campaign"
+msgstr ""
+
+#: includes/class-admin.php:204
+msgid "Items active"
+msgstr ""
+
+#: includes/class-admin.php:204
+msgid " Uncheck to remove these SKUs from a campaign"
+msgstr ""
+
+#: includes/class-admin.php:205
+msgid "Preview campaign"
+msgstr ""
+
+#: includes/class-admin.php:208
+msgid "Pending campaign review"
+msgstr ""
+
+#: includes/class-admin.php:209
+msgid "Confirm and queue this campaign"
+msgstr ""
+
+#: includes/class-admin.php:213
+msgid "Recent background jobs"
+msgstr ""
+
+#: includes/class-admin.php:213
+msgid "Pending → accepted → report ready → report reviewed / item errors / needs review. HTTP202 means acceptance, not successful item updates. Catalog reports are processed automatically only from your allowed download hosts. Unknown feedback and incomplete coverage require review. Failed/paused submissions can be explicitly retried; unknown-acceptance retries can create duplicate remote jobs."
+msgstr ""
+
+#: includes/class-admin.php:213
+msgid "ID / operation"
+msgstr ""
+
+#: includes/class-admin.php:213
+msgid "State / updated UTC"
+msgstr ""
+
+#: includes/class-admin.php:213
+msgid "Remote job"
+msgstr ""
+
+#: includes/class-admin.php:213
+msgid "Details / actions"
+msgstr ""
+
+#: includes/class-admin.php:217
+msgid "Attention required."
+msgstr ""
+
+#: includes/class-admin.php:222
+msgid "Retry submission"
+msgstr ""
+
+#: includes/class-admin.php:222
+msgid "Read item report"
+msgstr ""
+
+#: includes/class-admin.php:222
+msgid "Recheck report"
+msgstr ""
+
+#: includes/class-admin.php:228
+msgid "Item-level report (plain text)"
+msgstr ""
+
+#: includes/class-admin.php:229
+msgid "Background processing depends on WP-Cron / Action Scheduler. Configure a real server cron for reliable unattended processing. Hourly catalog updates do not delay webhook receipt or token renewal."
+msgstr ""
+
+#: includes/class-admin.php:232
+msgid "Diagnostic events"
+msgstr ""
+
+#: includes/class-admin.php:232
+msgid "Private structured events: no credentials, authorization headers, request bodies, remote response bodies or signed download URLs. Showing the latest 100; export includes the latest 500."
+msgstr ""
+
+#: includes/class-admin.php:233
+msgid "Export diagnostic events (JSON)"
+msgstr ""
+
+#: includes/class-admin.php:234
+msgid "Scheduling diagnostics"
+msgstr ""
+
+#: includes/class-admin.php:234
+msgid "Page-load WP-Cron: "
+msgstr ""
+
+#: includes/class-admin.php:234
+msgid "disabled; a server cron is required"
+msgstr ""
+
+#: includes/class-admin.php:234
+msgid "enabled; a real server cron is recommended"
+msgstr ""
+
+#: includes/class-admin.php:235
+msgid "Catalog sync"
+msgstr ""
+
+#: includes/class-admin.php:235
+msgid "History maintenance"
+msgstr ""
+
+#: includes/class-admin.php:237
+msgid " (overdue)"
+msgstr ""
+
+#: includes/class-admin.php:237
+msgid "not scheduled"
+msgstr ""
+
+#. translators: %d: configured history retention in days.
+#: includes/class-admin.php:240
+#, php-format
+msgid "Server-cron execution is not proven by a scheduled WordPress event. Retention: %d days; cleanup is bounded to keep requests short."
+msgstr ""
+
+#. translators: %d: configured history retention in days.
+#: includes/class-admin.php:240
+msgid "UTC"
+msgstr ""
+
+#. translators: %d: configured history retention in days.
+#: includes/class-admin.php:240
+msgid "Event"
+msgstr ""
+
+#. translators: %d: configured history retention in days.
+#: includes/class-admin.php:240
+msgid "Context"
+msgstr ""
+
+#: includes/class-api.php:20
+msgid "Another API request is reserving a rate-limit slot."
+msgstr ""
+
+#: includes/class-api.php:25
+msgid "Local request limit reached."
+msgstr ""
+
+#: includes/class-api.php:35
+msgid "Token renewal is already running."
+msgstr ""
+
+#: includes/class-api.php:42
+msgid "The token response is missing a valid Bearer token and expiry."
+msgstr ""
+
+#: includes/class-api.php:63
+msgid "API URL is invalid."
+msgstr ""
+
+#: includes/class-api.php:73
+msgid "API transport failed; remote acceptance is unknown."
+msgstr ""
+
+#. translators: %d: HTTP response status code.
+#: includes/class-api.php:80
+#, php-format
+msgid "Partner API returned HTTP %d."
+msgstr ""
+
+#: includes/class-api.php:84
+msgid "Partner API returned an invalid JSON object."
+msgstr ""
+
+#: includes/class-api.php:91
+msgid "Report host is not in your configured allowlist."
+msgstr ""
+
+#: includes/class-api.php:94
+msgid "Could not download the job report."
+msgstr ""
+
+#. translators: %d: HTTP response status code.
+#: includes/class-api.php:97
+#, php-format
+msgid "Report download returned HTTP %d."
+msgstr ""
+
+#: includes/class-api.php:99
+msgid "Report is too large; no complete report assumed."
+msgstr ""
+
+#. translators: %d: synchronization interval in minutes.
+#: includes/class-catalog.php:10
+#, php-format
+msgid "Foody: every %d minutes"
+msgstr ""
+
+#: includes/class-catalog.php:19
+msgid "Enable and configure synchronization first."
+msgstr ""
+
+#: includes/class-catalog.php:21
+msgid "A catalog run is being planned."
+msgstr ""
+
+#: includes/class-catalog.php:24
+msgid "A catalog run is already being planned."
+msgstr ""
+
+#: includes/class-catalog.php:49
+msgid "Product has no positive configured price."
+msgstr ""
+
+#: includes/class-i18n.php:9
+msgid "Pending"
+msgstr ""
+
+#: includes/class-i18n.php:10
+msgid "Retry scheduled"
+msgstr ""
+
+#: includes/class-i18n.php:11
+msgid "Failed"
+msgstr ""
+
+#: includes/class-i18n.php:12
+msgid "Paused"
+msgstr ""
+
+#: includes/class-i18n.php:13
+msgid "Accepted"
+msgstr ""
+
+#: includes/class-i18n.php:14
+msgid "Completed"
+msgstr ""
+
+#: includes/class-i18n.php:15
+msgid "Duplicate"
+msgstr ""
+
+#: includes/class-i18n.php:16
+msgid "Report ready"
+msgstr ""
+
+#: includes/class-i18n.php:17
+msgid "Report reviewed"
+msgstr ""
+
+#: includes/class-i18n.php:18
+msgid "Item errors"
+msgstr ""
+
+#: includes/class-i18n.php:19
+msgid "Needs review"
+msgstr ""
+
+#: includes/class-jobs.php:13
+msgid "Cannot save background job."
+msgstr ""
+
+#: includes/class-jobs.php:53
+msgid "Configuration changed. Create a fresh job."
+msgstr ""
+
+#: includes/class-jobs.php:54
+msgid "Product selection or pricing rules changed; create a fresh sync."
+msgstr ""
+
+#: includes/class-jobs.php:72
+msgid "Expected HTTP 202 and a job ID; no completion assumed."
+msgstr ""
+
+#: includes/class-jobs.php:77
+msgid "Accepted by Partner API; awaiting results."
+msgstr ""
+
+#. translators: %s: provider status code, not translated.
+#: includes/class-jobs.php:96
+#, php-format
+msgid "Remote status: %s. Review result details for item-level errors."
+msgstr ""
+
+#: includes/class-jobs.php:101
+msgid "Promotion status polling expired. Check the provider before resubmitting."
+msgstr ""
+
+#: includes/class-jobs.php:107
+msgid "Payload too large."
+msgstr ""
+
+#: includes/class-jobs.php:110
+msgid "Use uncompressed webhook payloads."
+msgstr ""
+
+#: includes/class-jobs.php:115
+msgid "Invalid webhook authentication."
+msgstr ""
+
+#: includes/class-jobs.php:117
+msgid "Missing or invalid job identifier."
+msgstr ""
+
+#: includes/class-jobs.php:124
+msgid "Vendor does not match job."
+msgstr ""
+
+#: includes/class-jobs.php:126
+msgid "Job is busy; retry."
+msgstr ""
+
+#: includes/class-jobs.php:131
+msgid "Unsupported job status."
+msgstr ""
+
+#. translators: %s: provider status code, not translated.
+#: includes/class-jobs.php:134
+#, php-format
+msgid "Job %s. Item outcomes require report review."
+msgstr ""
+
+#: includes/class-jobs.php:146
+msgid "Job not yet available; retry callback."
+msgstr ""
+
+#: includes/class-logger.php:53
+msgid "No final result after six hours. Check the provider before resubmitting."
+msgstr ""
+
+#: includes/class-promotions.php:10
+msgid "Choose configured vendors and 1-20000 explicit SKUs."
+msgstr ""
+
+#: includes/class-promotions.php:14
+msgid "Unsupported discount type."
+msgstr ""
+
+#: includes/class-promotions.php:17
+msgid "Use a positive discount with at most three decimals; percentages must be 1-100."
+msgstr ""
+
+#: includes/class-promotions.php:25
+msgid "Use valid RFC3339 timestamps with timezone; end must follow start."
+msgstr ""
+
+#: includes/class-promotions.php:27
+msgid "Enter a display name and the locale confirmed by Foody."
+msgstr ""
+
+#: includes/class-promotions.php:35
+msgid "Promotion limits must be blank or positive integers."
+msgstr ""
+
+#: includes/class-reports.php:8
+msgid "Report exceeds the safe parsing limit."
+msgstr ""
+
+#: includes/class-reports.php:13
+msgid "Empty report; no outcomes assumed."
+msgstr ""
+
+#: includes/class-reports.php:15
+msgid "Unrecognized CSV columns; review the original report."
+msgstr ""
+
+#: includes/class-reports.php:20
+msgid "Report exceeds 20,000 rows."
+msgstr ""
+
+#: includes/class-reports.php:21
+msgid "Malformed CSV row; no complete summary assumed."
+msgstr ""
+
+#: includes/class-reports.php:52
+msgid "Report rows summarized. Check coverage and outcomes before treating the catalog as synchronized."
+msgstr ""
+
+#: includes/class-settings.php:22
+msgid "OpenSSL is required to store credentials."
+msgstr ""
+
+#: includes/class-settings.php:26
+msgid "Credential encryption failed."
+msgstr ""
+
+#: includes/class-settings.php:56
+msgid "Sync interval must be 1-10080 minutes."
+msgstr ""
+
+#: includes/class-settings.php:59
+msgid "History retention must be 7-90 days."
+msgstr ""
+
+#: includes/class-settings.php:62
+msgid "Use an HTTPS *.partner.deliveryhero.io host confirmed by your account manager."
+msgstr ""
+
+#: includes/class-settings.php:69
+msgid "Enter exact lowercase report hostnames, without URLs or wildcards."
+msgstr ""
+
+#: includes/class-settings.php:72
+msgid "Use explicit vendor IDs; wildcard scope is not supported."
+msgstr ""
+
+#: includes/class-settings.php:75
+msgid "An included category does not exist."
+msgstr ""
+
+#: includes/class-settings.php:77
+msgid "Maximum units per order must be blank or a positive integer."
+msgstr ""
+
+#: includes/class-settings.php:86
+msgid "Before enabling sync, confirm your environment and configure credentials, chain, vendors, product scope and webhook secret."
+msgstr ""

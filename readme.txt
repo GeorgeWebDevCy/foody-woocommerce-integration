@@ -4,7 +4,7 @@ Tags: woocommerce, catalog, synchronization, promotions
 Requires at least: 6.5
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 0.2.2
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,8 @@ Not affiliated with or endorsed by Foody, Delivery Hero or WooCommerce.
 * HMAC or static-token authenticated asynchronous result webhooks and private job reports.
 * Reviewed strikethrough promotions, with vendor scope, dates and usage limits.
 * GitHub updates via bundled Plugin Update Checker v6.0.
+* English source and bundled Greek translation; standard WordPress gettext and WPML String Translation support.
+* WPML-aware original-product selection, translated category mapping and base-currency price reads.
 * Private diagnostic events, JSON export, configurable 7-90 day retention (default 30).
 * Automatic bounded CSV feedback summaries, item-error notices and stale-result warnings.
 
@@ -68,6 +70,14 @@ No. Sync is disabled until an administrator completes and enables it.
 = Can the interval change? =
 Yes. The administrator setting is in minutes, initially 60.
 
+= How do I use Greek or WPML? =
+Choose Greek in your WordPress user profile or site language setting. English
+is the source language; Greek is bundled. WPML String Translation can scan the
+plugin text domain for custom translations. WPML is optional. Operational
+settings, credentials and API identifiers are not translated. With WPML active,
+catalog updates use original product/variation records and normalized category
+IDs rather than sending translated copies of the same product.
+
 = Does quantity set remote inventory? =
 Not a remote inventory ledger. It is an opt-in input to the provider's sales
 buffer logic. Confirm buffer thresholds with the provider before enabling it.
@@ -78,6 +88,13 @@ WordPress auth salt. Database access plus site salts can decrypt them. Changing
 salts requires re-entering secrets. Secrets are never shown back in settings.
 
 == Changelog ==
+
+= 0.3.0 =
+Internationalized admin menus, forms, notices and errors; bundled Greek PO/MO
+and POT template. Optional WPML adapter avoids translated product/variation
+duplicates and maps category selection to originals. Catalog price getters use
+base-currency edit context. Private logs/jobs are excluded from WPML translation.
+Packaging checks translation completeness and compiled MO freshness.
 
 = 0.2.2 =
 Added sidebar submenu links for every tab with matching active-section highlighting.

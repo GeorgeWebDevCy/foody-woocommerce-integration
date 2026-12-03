@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wpml-config>
+  <custom-types>
+    <custom-type translate="0">gn_fwi_job</custom-type>
+    <custom-type translate="0">gn_fwi_log</custom-type>
+  </custom-types>
+  <custom-fields>
+    <custom-field action="ignore">_gn_fwi</custom-field>
+    <custom-field action="ignore">_gn_fwi_remote_id</custom-field>
+    <custom-field action="ignore">_gn_fwi_log</custom-field>
+  </custom-fields>
+</wpml-config>

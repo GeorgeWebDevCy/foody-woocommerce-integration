@@ -5,20 +5,20 @@ defined( 'ABSPATH' ) || exit;
 /** Conservative reader: unknown feedback and incomplete reports never imply success. */
 final class Reports {
     public static function summarize( string $csv, int $expected = 0 ) {
-        if ( strlen( $csv ) >= 2097152 ) { return new \WP_Error( 'report_size', 'Report exceeds the safe parsing limit.' ); }
+        if ( strlen( $csv ) >= 2097152 ) { return new \WP_Error( 'report_size', __( 'Report exceeds the safe parsing limit.', 'foody-woocommerce-integration' ) ); }
         $stream = fopen( 'php://temp', 'r+' );
         fwrite( $stream, preg_replace( '/^\xEF\xBB\xBF/', '', $csv ) ); rewind( $stream );
         try {
             $header = fgetcsv( $stream, 0, ',', '"', '' );
-            if ( ! is_array( $header ) ) { return new \WP_Error( 'report_schema', 'Empty report; no outcomes assumed.' ); }
+            if ( ! is_array( $header ) ) { return new \WP_Error( 'report_schema', __( 'Empty report; no outcomes assumed.', 'foody-woocommerce-integration' ) ); }
             $header = array_map( static fn( $s ) => strtolower( trim( $s ) ), $header );
-            if ( count( array_unique( $header ) ) !== count( $header ) || ! in_array( 'sku', $header, true ) || ! in_array( 'feedback', $header, true ) ) { return new \WP_Error( 'report_schema', 'Unrecognized CSV columns; review the original report.' ); }
+            if ( count( array_unique( $header ) ) !== count( $header ) || ! in_array( 'sku', $header, true ) || ! in_array( 'feedback', $header, true ) ) { return new \WP_Error( 'report_schema', __( 'Unrecognized CSV columns; review the original report.', 'foody-woocommerce-integration' ) ); }
             $summary = array( 'rows' => 0, 'successful' => 0, 'failed' => 0, 'unknown' => 0, 'expected' => $expected, 'samples' => array() );
             $seen = array();
             while ( false !== ( $row = fgetcsv( $stream, 0, ',', '"', '' ) ) ) {
                 if ( $row === array( null ) ) { continue; }
-                if ( ++$summary['rows'] > 20000 ) { return new \WP_Error( 'report_rows', 'Report exceeds 20,000 rows.' ); }
-                if ( count( $row ) !== count( $header ) ) { return new \WP_Error( 'report_schema', 'Malformed CSV row; no complete summary assumed.' ); }
+                if ( ++$summary['rows'] > 20000 ) { return new \WP_Error( 'report_rows', __( 'Report exceeds 20,000 rows.', 'foody-woocommerce-integration' ) ); }
+                if ( count( $row ) !== count( $header ) ) { return new \WP_Error( 'report_schema', __( 'Malformed CSV row; no complete summary assumed.', 'foody-woocommerce-integration' ) ); }
                 $item = array_combine( $header, $row ); $feedback = strtolower( trim( $item['feedback'] ) );
                 $sku = trim( $item['sku'] );
                 // Only classify explicit feedback wording, never a generic truthy value.
@@ -49,7 +49,7 @@ final class Reports {
             } else {
                 $job['summary'] = $summary;
                 $job['state'] = $summary['failed'] ? 'item_errors' : ( $summary['needs_review'] ? 'needs_review' : 'report_reviewed' );
-                $job['message'] = 'Report rows summarized. Check coverage and outcomes before treating the catalog as synchronized.';
+                $job['message'] = __( 'Report rows summarized. Check coverage and outcomes before treating the catalog as synchronized.', 'foody-woocommerce-integration' );
                 Logger::record( 'report_summary', array_merge( $summary, array( 'job_id' => $id ) ) );
             }
             Jobs::save( $id, $job );

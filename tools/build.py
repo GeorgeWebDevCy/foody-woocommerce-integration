@@ -1,13 +1,14 @@
 """Allowlisted runtime package. Never package the whole working directory."""
 from pathlib import Path
-import hashlib, json, re, zipfile
+import hashlib, json, re, zipfile, subprocess, sys
 
 root = Path(__file__).resolve().parents[1]
+subprocess.run([sys.executable, str(root / 'tools/check-translations.py')], check=True)
 version = re.search(r' \* Version: ([0-9.]+)', (root / 'foody-woocommerce-integration.php').read_text()).group(1)
 target = root / 'dist' / ('foody-woocommerce-integration-' + version + '.zip')
 target.parent.mkdir(exist_ok=True)
-allowed = [root / name for name in ['foody-woocommerce-integration.php', 'readme.txt', 'LICENSE.txt']]
-for folder in ['includes', 'lib', 'assets']:
+allowed = [root / name for name in ['foody-woocommerce-integration.php', 'readme.txt', 'LICENSE.txt', 'wpml-config.xml']]
+for folder in ['includes', 'lib', 'assets', 'languages']:
     allowed.extend(f for f in (root / folder).rglob('*') if f.is_file() and '.git' not in f.parts)
 assert all(f.exists() for f in allowed)
 with zipfile.ZipFile(target, 'w', compression=zipfile.ZIP_DEFLATED) as archive:

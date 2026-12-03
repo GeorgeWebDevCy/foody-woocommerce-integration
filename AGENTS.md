@@ -46,6 +46,17 @@ catalog synchronization, not API-token expiry or background job/webhook handling
 The interval is implemented in Settings/Catalog. Fresh installs are disabled;
 enabling sync creates the recurring event, and changing the interval replaces it.
 
+## Translation maintenance — required for every feature
+
+Every new or changed user-facing string must use the plugin text domain
+`foody-woocommerce-integration`. Update the POT template and the bundled Greek
+(`el`) PO/MO translation with each feature or wording change; English is the
+source language. Preserve placeholders, plural forms, escaping and protocol
+values. Never translate API keys/enums, credentials, IDs or diagnostic codes.
+Run the translation completeness check and Greek/English admin rendering checks
+before packaging or releasing. Translation updates are part of completing a
+feature, not optional follow-up work. Keep WPML commercial ZIPs private.
+
 ## Names and scope
 
 User chose catalog synchronization and promotions only, with no order import.
@@ -69,7 +80,7 @@ Follow `C:\Users\georg\.codex\RTK.md`: prefix shell commands with `rtk`; use
 
 ## Current state
 
-3 December 2026: version 0.2.0 implements catalog sync, OAuth, private async jobs,
+3 December 2026: version 0.3.0 implements catalog sync, OAuth, private async jobs,
 authenticated callbacks, allowlisted reports and reviewed strikethrough promos.
 Initial product creation and same-item bundles remain excluded (upstream beta/WIP).
 The live reference was retrieved through HTTPS and parsed locally as OpenAPI
@@ -122,3 +133,21 @@ all five submenu registrations, administrator capability, rendered sections and
 active-submenu selections verified with WordPress admin screen helpers loaded.
 Sync remains disabled/60 minutes; settings unchanged. Verified backups/evidence:
 `.local-backups/admin-submenus-20261203T191918/`.
+
+0.3.0: gettext internationalization with 203 POT entries and complete bundled
+Greek el.po/el.mo (English source). Packaging runs tools/check-translations.py
+to catch source/POT drift, missing Greek entries/placeholders and stale MO files.
+Optional WPML adapter scopes catalog queries to all languages, restores context,
+keeps original products/variations only (including secondary-language originals),
+normalizes translated category selections and preserves canonical selector IDs.
+Prices use WooCommerce edit-context getters to avoid display-currency filters.
+WPML config excludes private job/log records and their metadata from translation;
+credentials and operational settings must never be registered as admin texts.
+Docker test stack: WordPress7.0.1/PHP8.2, WooCommerce11.3.1, WPML CMS5.4.2,
+String Translation5.4.0, WCML5.9.2. 26 real WPML integration checks, 11 real
+WordPress checks with WPML disabled and 71 adapter checks passed. Docker site:
+http://localhost:8098; private credentials/config/runtime/backups under
+`.local-backups/wpml-20261203T192235/`. Licensed ZIPs: private-docs/wpml/.
+No WPML plugins installed on littletikescyprus.com. No provider API E2E calls.
+0.3.0 is tested and packaged locally; the last verified live version remains
+0.2.2. Do not equate GitHub main version with the site's installed version.

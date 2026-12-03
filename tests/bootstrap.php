@@ -5,6 +5,13 @@ define( 'ABSPATH', __DIR__ . '/' );
 define( 'GN_FWI_VERSION', '0.1.0' );
 define( 'MINUTE_IN_SECONDS', 60 );
 $GLOBALS['options'] = $GLOBALS['transients'] = $GLOBALS['posts'] = $GLOBALS['meta'] = $GLOBALS['events'] = $GLOBALS['http_calls'] = $GLOBALS['http_queue'] = array();
+$GLOBALS['filters'] = array();
+function __( $s, $domain = '' ) { return $s; }
+function esc_html__( $s, $domain = '' ) { return htmlspecialchars( $s, ENT_QUOTES, 'UTF-8' ); }
+function has_filter( $tag ) { return ! empty( $GLOBALS['filters'][ $tag ] ); }
+function apply_filters( $tag, $value, ...$args ) { foreach ( $GLOBALS['filters'][ $tag ] ?? array() as $callback ) { $value = $callback( $value, ...$args ); } return $value; }
+function do_action( $tag, ...$args ) { foreach ( $GLOBALS['filters'][ $tag ] ?? array() as $callback ) { $callback( ...$args ); } }
+function get_term( $id, $tax ) { return (object) array( 'term_id' => $id, 'term_taxonomy_id' => $id + 1000 ); }
 class WP_Error {
     public function __construct( public string $code = '', public string $message = '', public $data = null ) {}
     public function get_error_message() { return $this->message; }
@@ -73,19 +80,19 @@ class TestWpdb {
 }
 $GLOBALS['wpdb'] = new TestWpdb();
 class Product {
-    public function __construct( public string $sku = 'SKU-001', public string $status = 'instock', public string $price = '19.99', public string $regular = '24.99', public $quantity = 2 ) {}
+    public function __construct( public string $sku = 'SKU-001', public string $status = 'instock', public string $price = '19.99', public string $regular = '24.99', public $quantity = 2, public int $id = 123 ) {}
     public function get_type() { return 'simple'; }
     public function get_status() { return 'publish'; }
     public function is_virtual() { return false; }
     public function is_downloadable() { return false; }
     public function get_catalog_visibility() { return 'visible'; }
     public function get_sku() { return $this->sku; }
-    public function get_id() { return 123; }
-    public function get_price() { return $this->price; }
-    public function get_regular_price() { return $this->regular; }
+    public function get_id() { return $this->id; }
+    public function get_price( $context = 'view' ) { return $context !== 'edit' && ! empty( $GLOBALS['test_currency'] ) ? (string) ( (float) $this->price * 2 ) : $this->price; }
+    public function get_regular_price( $context = 'view' ) { return $context !== 'edit' && ! empty( $GLOBALS['test_currency'] ) ? (string) ( (float) $this->regular * 2 ) : $this->regular; }
     public function get_stock_status() { return $this->status; }
     public function managing_stock() { return null !== $this->quantity; }
     public function get_stock_managed_by_id() { return 123; }
     public function get_stock_quantity() { return $this->quantity; }
 }
-foreach ( array( 'settings', 'logger', 'api', 'jobs', 'reports', 'catalog', 'promotions' ) as $file ) { require __DIR__ . '/../includes/class-' . $file . '.php'; }
+foreach ( array( 'settings', 'multilingual', 'logger', 'api', 'jobs', 'reports', 'catalog', 'promotions' ) as $file ) { require __DIR__ . '/../includes/class-' . $file . '.php'; }

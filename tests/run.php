@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/bootstrap.php';
-use GN\FoodyWooCommerce\{Settings, Api, Catalog, Jobs, Promotions, Lock, Logger, Reports};
+use GN\FoodyWooCommerce\{Settings, Api, Catalog, Jobs, Promotions, Lock, Logger, Reports, Multilingual};
 $count = 0;
 function check( bool $value, string $label ): void { global $count; ++$count; if ( ! $value ) { throw new RuntimeException( 'FAIL: ' . $label ); } echo "PASS: $label\n"; }
 function response( int $status, array $data, array $headers = array() ): array { return array( 'status' => $status, 'body' => json_encode( $data ), 'headers' => $headers ); }
@@ -116,5 +116,31 @@ check( Jobs::data( $job2 )['state'] === 'needs_review', 'exhausted report retrie
 $old_active = wp_insert_post( array( 'post_type' => 'gn_fwi_job', 'post_status' => 'private', 'post_date_gmt' => gmdate( 'Y-m-d H:i:s', time() - 40 * 86400 ) ) );
 update_post_meta( $old_active, '_gn_fwi', array( 'state' => 'pending', 'updated' => time(), 'environment' => Jobs::environment() ) );
 Logger::maintain(); check( isset( $GLOBALS['posts'][ $old_active ] ), 'retention preserves queued work despite its creation date' );
+
+check( ! Multilingual::active() && Multilingual::original_id( 123, 'product' ) === 123, 'WPML adapter is a no-op without WPML' );
+$GLOBALS['language'] = 'el';
+$GLOBALS['filters']['wpml_current_language'][] = fn( $v ) => $GLOBALS['language'];
+$GLOBALS['filters']['wpml_switch_language'][] = function( $language ) { $GLOBALS['language'] = $language; };
+$during = Multilingual::all_languages( fn() => $GLOBALS['language'] );
+check( $during === 'all' && $GLOBALS['language'] === 'el', 'catalog scope switches to all languages and restores the admin language' );
+try { Multilingual::all_languages( function() { throw new RuntimeException( 'synthetic exception' ); } ); } catch ( RuntimeException $e ) {}
+check( $GLOBALS['language'] === 'el', 'language scope is restored even when a catalog operation fails' );
+$GLOBALS['filters']['wpml_element_language_details'][] = function( $v, $args ) {
+    return (object) array( 'source_language_code' => in_array( $args['element_id'], array( 456, 1020 ), true ) ? 'en' : null );
+};
+$GLOBALS['filters']['wpml_object_id'][] = fn( $id, $type, $fallback, $language ) => $type === 'product_cat' ? 10 : 123;
+$original = new Product(); $translation = new Product( id: 456 );
+check( Multilingual::original_product( $original ) && ! Multilingual::original_product( $translation ), 'translated product records are excluded while originals remain eligible' );
+check( ! Catalog::eligible( $translation, $s ), 'shared translated SKU cannot create a duplicate catalog row' );
+check( Multilingual::categories( array( 10, 20 ) ) === array( 10 ), 'translated category selections resolve to original taxonomy IDs' );
+$s2 = $s; $s2['skus'] = array(); $s2['categories'] = array( 20 );
+check( Catalog::eligible( $original, $s2 ), 'a translated category still selects the original product' );
+$GLOBALS['filters']['wpml_element_language_details'] = array( fn( $v, $args ) => (object) array( 'source_language_code' => null, 'language_code' => 'de' ) );
+check( Multilingual::original_product( $original ), 'original products created in a secondary language are retained' );
+$GLOBALS['test_currency'] = true;
+check( Catalog::product( $original, $s )['price'] === 19.99, 'catalog price bypasses customer-facing multicurrency getter conversion' );
+$s2 = $s; $s2['price_mode'] = 'regular';
+check( Catalog::product( $original, $s2 )['price'] === 24.99, 'regular-price catalog mode also uses base-currency edit context' );
+$GLOBALS['test_currency'] = false; $GLOBALS['filters'] = array();
 
 echo "\n$count behavior checks passed.\n";

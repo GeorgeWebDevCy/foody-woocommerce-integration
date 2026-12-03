@@ -50,7 +50,7 @@ final class Logger {
             foreach ( Jobs::recent( 200 ) as $post ) {
                 $job = Jobs::data( $post->ID );
                 if ( in_array( $job['state'] ?? '', array( 'accepted', 'report_ready' ), true ) && (int) ( $job['updated'] ?? time() ) < time() - 21600 ) {
-                    $job['state'] = 'needs_review'; $job['message'] = 'No final result after six hours. Check the provider before resubmitting.'; Jobs::save( $post->ID, $job );
+                    $job['state'] = 'needs_review'; $job['message'] = __( 'No final result after six hours. Check the provider before resubmitting.', 'foody-woocommerce-integration' ); Jobs::save( $post->ID, $job );
                 }
             }
         } finally { $lock->release(); }

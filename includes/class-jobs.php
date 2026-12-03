@@ -10,7 +10,7 @@ final class Jobs {
     }
     public static function create( string $type, string $method, string $path, ?array $payload, string $vendor = '', string $run = '' ): int {
         $id = wp_insert_post( array( 'post_type' => 'gn_fwi_job', 'post_status' => 'private', 'post_title' => ucfirst( $type ) . ' ' . gmdate( 'Y-m-d H:i:s' ) ), true );
-        if ( is_wp_error( $id ) ) { throw new \RuntimeException( 'Cannot save background job.' ); }
+        if ( is_wp_error( $id ) ) { throw new \RuntimeException( __( 'Cannot save background job.', 'foody-woocommerce-integration' ) ); }
         update_post_meta( $id, '_gn_fwi', array( 'type' => $type, 'method' => $method, 'path' => $path, 'payload' => $payload,
             'vendor' => $vendor, 'run' => $run, 'state' => 'pending', 'attempts' => 0, 'remote_id' => '', 'message' => '', 'updated' => time(),
             'expected_items' => count( $payload['products'] ?? array() ),
@@ -50,8 +50,8 @@ final class Jobs {
         try {
             $data = self::data( $id );
             if ( ! $data || ! in_array( $data['state'], array( 'pending', 'retry' ), true ) ) { return; }
-            if ( self::environment() !== $data['environment'] ) { $data['state'] = 'failed'; $data['message'] = 'Configuration changed. Create a fresh job.'; self::save( $id, $data ); return; }
-            if ( $data['type'] === 'catalog' && ( $data['selection'] ?? '' ) !== self::selection() ) { $data['state'] = 'failed'; $data['message'] = 'Product selection or pricing rules changed; create a fresh sync.'; self::save( $id, $data ); return; }
+            if ( self::environment() !== $data['environment'] ) { $data['state'] = 'failed'; $data['message'] = __( 'Configuration changed. Create a fresh job.', 'foody-woocommerce-integration' ); self::save( $id, $data ); return; }
+            if ( $data['type'] === 'catalog' && ( $data['selection'] ?? '' ) !== self::selection() ) { $data['state'] = 'failed'; $data['message'] = __( 'Product selection or pricing rules changed; create a fresh sync.', 'foody-woocommerce-integration' ); self::save( $id, $data ); return; }
             $s = Settings::get();
             if ( ! $s['enabled'] ) { $data['state'] = 'paused'; self::save( $id, $data ); return; }
             if ( $data['type'] === 'promotion' && ! $s['promotions_enabled'] ) { $data['state'] = 'paused'; self::save( $id, $data ); return; }
@@ -69,12 +69,12 @@ final class Jobs {
                 return;
             }
             if ( $response['status'] !== 202 || empty( $response['data']['job_id'] ) ) {
-                $data['state'] = 'failed'; $data['message'] = 'Expected HTTP 202 and a job ID; no completion assumed.';
+                $data['state'] = 'failed'; $data['message'] = __( 'Expected HTTP 202 and a job ID; no completion assumed.', 'foody-woocommerce-integration' );
             } else {
                 $data['remote_id'] = sanitize_text_field( $response['data']['job_id'] );
                 update_post_meta( $id, '_gn_fwi_remote_id', $data['remote_id'] );
                 $data['state'] = 'accepted'; $data['accepted_at'] = time(); $data['payload'] = null;
-                $data['message'] = 'Accepted by Partner API; awaiting results.';
+                $data['message'] = __( 'Accepted by Partner API; awaiting results.', 'foody-woocommerce-integration' );
                 if ( $data['type'] === 'promotion' ) { self::enqueue( 'gn_fwi_poll_job', array( $id ), 60 ); }
             }
             self::save( $id, $data );
@@ -92,44 +92,46 @@ final class Jobs {
             if ( in_array( $status, array( 'COMPLETED', 'FAILED', 'DUPLICATE' ), true ) ) {
                 $data['state'] = strtolower( $status );
                 $data['result'] = $result['data']['result'] ?? array();
-                $data['message'] = 'Remote status: ' . $status . '. Review result details for item-level errors.';
+                /* translators: %s: provider status code, not translated. */
+                $data['message'] = sprintf( __( 'Remote status: %s. Review result details for item-level errors.', 'foody-woocommerce-integration' ), $status );
             }
         }
         self::save( $id, $data );
         if ( $data['state'] === 'accepted' && $data['polls'] < 30 ) { self::enqueue( 'gn_fwi_poll_job', array( $id ), 120 ); }
-        elseif ( $data['state'] === 'accepted' ) { $data['state'] = 'needs_review'; $data['message'] = 'Promotion status polling expired. Check the provider before resubmitting.'; self::save( $id, $data ); }
+        elseif ( $data['state'] === 'accepted' ) { $data['state'] = 'needs_review'; $data['message'] = __( 'Promotion status polling expired. Check the provider before resubmitting.', 'foody-woocommerce-integration' ); self::save( $id, $data ); }
     }
     public static function webhook( \WP_REST_Request $request ) {
         $s = Settings::get();
         $secret = Settings::open( $s['webhook_secret'] );
         $raw = $request->get_body();
-        if ( strlen( $raw ) > 1048576 ) { return new \WP_Error( 'size', 'Payload too large.', array( 'status' => 413 ) ); }
+        if ( strlen( $raw ) > 1048576 ) { return new \WP_Error( 'size', __( 'Payload too large.', 'foody-woocommerce-integration' ), array( 'status' => 413 ) ); }
         // WP normally receives the uncompressed entity. Reject unsupported encodings;
         // hashing a transformed body would not authenticate the original message.
-        if ( $request->get_header( 'content-encoding' ) && $request->get_header( 'content-encoding' ) !== 'identity' ) { return new \WP_Error( 'encoding', 'Use uncompressed webhook payloads.', array( 'status' => 415 ) ); }
+        if ( $request->get_header( 'content-encoding' ) && $request->get_header( 'content-encoding' ) !== 'identity' ) { return new \WP_Error( 'encoding', __( 'Use uncompressed webhook payloads.', 'foody-woocommerce-integration' ), array( 'status' => 415 ) ); }
         $signature = $request->get_header( 'x-dh-signature' );
         $valid = $secret && ( $s['webhook_mode'] === 'static'
             ? hash_equals( $secret, (string) $request->get_header( 'authorization' ) )
             : ( preg_match( '/^[a-f0-9]{64}$/D', $signature ) && hash_equals( hash_hmac( 'sha256', $raw, $secret ), $signature ) ) );
-        if ( ! $valid ) { return new \WP_Error( 'auth', 'Invalid webhook authentication.', array( 'status' => 401 ) ); }
+        if ( ! $valid ) { return new \WP_Error( 'auth', __( 'Invalid webhook authentication.', 'foody-woocommerce-integration' ), array( 'status' => 401 ) ); }
         $body = json_decode( $raw, true );
-        if ( ! is_array( $body ) || ! isset( $body['job_id'] ) || ! is_string( $body['job_id'] ) || '' === trim( $body['job_id'] ) || strlen( $body['job_id'] ) > 200 ) { return new \WP_Error( 'body', 'Missing or invalid job identifier.', array( 'status' => 400 ) ); }
+        if ( ! is_array( $body ) || ! isset( $body['job_id'] ) || ! is_string( $body['job_id'] ) || '' === trim( $body['job_id'] ) || strlen( $body['job_id'] ) > 200 ) { return new \WP_Error( 'body', __( 'Missing or invalid job identifier.', 'foody-woocommerce-integration' ), array( 'status' => 400 ) ); }
         $posts = get_posts( array( 'post_type' => 'gn_fwi_job', 'post_status' => 'private', 'numberposts' => 10, 'fields' => 'ids',
             'meta_key' => '_gn_fwi_remote_id', 'meta_value' => sanitize_text_field( $body['job_id'] ) ) );
         foreach ( $posts as $id ) {
             $data = self::data( $id );
             if ( $data['remote_id'] !== $body['job_id'] || $data['environment'] !== self::environment() ) { continue; }
             $vendor = $body['platform_vendor_id'] ?? $body['vendor_id'] ?? '';
-            if ( $vendor !== $data['vendor'] ) { return new \WP_Error( 'vendor', 'Vendor does not match job.', array( 'status' => 400 ) ); }
+            if ( $vendor !== $data['vendor'] ) { return new \WP_Error( 'vendor', __( 'Vendor does not match job.', 'foody-woocommerce-integration' ), array( 'status' => 400 ) ); }
             $lock = Lock::acquire( 'job-' . $id );
-            if ( ! $lock ) { return new \WP_Error( 'busy', 'Job is busy; retry.', array( 'status' => 503 ) ); }
+            if ( ! $lock ) { return new \WP_Error( 'busy', __( 'Job is busy; retry.', 'foody-woocommerce-integration' ), array( 'status' => 503 ) ); }
             try {
                 $data = self::data( $id );
                 if ( in_array( $data['state'], array( 'completed', 'report_ready', 'report_reviewed', 'item_errors' ), true ) ) { return new \WP_REST_Response( array( 'received' => true ), 200 ); }
                 $status = $body['status'] ?? $body['job_status'] ?? '';
-                if ( ! in_array( $status, array( 'COMPLETED', 'FAILED' ), true ) ) { return new \WP_Error( 'status', 'Unsupported job status.', array( 'status' => 400 ) ); }
+                if ( ! in_array( $status, array( 'COMPLETED', 'FAILED' ), true ) ) { return new \WP_Error( 'status', __( 'Unsupported job status.', 'foody-woocommerce-integration' ), array( 'status' => 400 ) ); }
                 $data['state'] = $status === 'FAILED' ? 'failed' : 'report_ready';
-                $data['message'] = 'Job ' . $status . '. Item outcomes require report review.';
+                /* translators: %s: provider status code, not translated. */
+                $data['message'] = sprintf( __( 'Job %s. Item outcomes require report review.', 'foody-woocommerce-integration' ), $status );
                 $data['report_url'] = isset( $body['download_url'] ) && is_string( $body['download_url'] ) ? esc_url_raw( $body['download_url'] ) : '';
                 self::save( $id, $data );
                 if ( $data['state'] === 'report_ready' && $data['type'] === 'catalog' ) { self::enqueue( 'gn_fwi_fetch_report', array( $id ), 5 ); }
@@ -141,7 +143,7 @@ final class Jobs {
         $vendor = $body['platform_vendor_id'] ?? $body['vendor_id'] ?? '';
         if ( in_array( $vendor, $s['vendors'], true ) ) {
             Logger::record( 'webhook_unmatched' );
-            return new \WP_Error( 'unmatched', 'Job not yet available; retry callback.', array( 'status' => 503 ) );
+            return new \WP_Error( 'unmatched', __( 'Job not yet available; retry callback.', 'foody-woocommerce-integration' ), array( 'status' => 503 ) );
         }
         return new \WP_REST_Response( array( 'received' => true, 'matched' => false ), 200 );
     }

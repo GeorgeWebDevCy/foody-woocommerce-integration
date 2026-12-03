@@ -1,0 +1,54 @@
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${GN_FWI_DB_PASSWORD:?Set a local database password}
+      MARIADB_ROOT_PASSWORD: ${GN_FWI_DB_ROOT_PASSWORD:?Set a local root password}
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  wordpress:
+    image: wordpress:php8.2-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${GN_FWI_TEST_PORT:-8098}:80"
+    environment: &wp-env
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${GN_FWI_DB_PASSWORD}
+      WORDPRESS_DEBUG: "1"
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_ENVIRONMENT_TYPE', 'local');
+        define('WP_MEMORY_LIMIT', '512M');
+        define('WP_MAX_MEMORY_LIMIT', '512M');
+        define('WP_DEBUG_LOG', true);
+        define('WP_DEBUG_DISPLAY', false);
+    volumes: &wp-volumes
+      - wordpress:/var/www/html
+      - ${GN_FWI_RUNTIME:?Set the allowlisted plugin runtime path}:/var/www/html/wp-content/plugins/foody-woocommerce-integration:ro
+      - ${GN_FWI_WPML_ZIPS:?Set the private WPML ZIP directory}:/wpml-zips:ro
+  cli:
+    image: wordpress:cli-php8.2
+    user: "33:33"
+    profiles: [tools]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: *wp-env
+    volumes:
+      - wordpress:/var/www/html
+      - ${GN_FWI_RUNTIME}:/var/www/html/wp-content/plugins/foody-woocommerce-integration:ro
+      - ${GN_FWI_WPML_ZIPS}:/wpml-zips:ro
+      - ../../tests/integration:/integration:ro
+volumes:
+  database:
+  wordpress:

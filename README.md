@@ -5,7 +5,7 @@ and Greece. Independent project; no affiliation with or endorsement by Foody
 is implied. Country/platform support must be verified against the supplied API
 specifications before implementation.
 
-**Status:** catalog and promotions implementation (0.2.2). Integration
+**Status:** catalog and promotions implementation (0.3.0). Integration
 with an actual provider sandbox is still required; no live API credentials are
 included. Orders and initial product creation are outside this version's scope.
 
@@ -22,6 +22,7 @@ included. Orders and initial product creation are outside this version's scope.
 - Private diagnostic events and JSON export, with configurable history retention.
 - Automatic bounded CSV report summaries, failure notices and overdue-result checks.
 - GitHub updates through bundled Plugin Update Checker v6.0, tracking `main`.
+- English source and bundled Greek translation, with optional WPML integration.
 
 Sync is **disabled** on a fresh install. Setup is under the independent **Foody Integration** admin menu. A merchant account, confirmed endpoint/market, chain/vendor IDs,
 matching catalog SKUs and portal webhook configuration are required. The selected
@@ -40,6 +41,12 @@ store up to 100 SKUs and classifications, without the provider's free-form detai
 
 Run checks: `php tests/run.php`. Build an allowlisted plugin ZIP:
 `python tools/build.py`. See [development notes](docs/development.md).
+
+Translation maintenance is required for every feature: update the POT and Greek
+PO/MO together, then run `python tools/check-translations.py`. Install the tooling
+dependency with `python -m pip install -r tools/requirements-dev.txt`.
+See [WPML setup and testing](docs/wpml.md). The plugin works without WPML;
+Greek also works through WordPress's user/site language settings.
 
 ## Local workspace
 
