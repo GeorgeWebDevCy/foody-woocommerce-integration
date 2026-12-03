@@ -5,7 +5,7 @@ and Greece. Independent project; no affiliation with or endorsement by Foody
 is implied. Country/platform support must be verified against the supplied API
 specifications before implementation.
 
-**Status:** catalog and promotions implementation (0.2.1). Integration
+**Status:** catalog and promotions implementation (0.2.2). Integration
 with an actual provider sandbox is still required; no live API credentials are
 included. Orders and initial product creation are outside this version's scope.
 

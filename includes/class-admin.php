@@ -4,8 +4,20 @@ defined( 'ABSPATH' ) || exit;
 
 final class Admin {
     private const PAGE = 'gn-fwi';
+    private const TABS = array( 'settings' => 'Settings', 'catalog' => 'Catalog preview', 'promotions' => 'Promotions', 'jobs' => 'Jobs & reports', 'logs' => 'Diagnostic logs' );
     public function register(): void {
-        add_action( 'admin_menu', function () { add_menu_page( 'Foody Integration', 'Foody Integration', 'manage_options', self::PAGE, array( $this, 'page' ), 'dashicons-update', 56 ); } );
+        add_action( 'admin_menu', function () {
+            add_menu_page( 'Foody Integration', 'Foody Integration', 'manage_options', self::PAGE, array( $this, 'page' ), 'dashicons-update', 56 );
+            foreach ( self::TABS as $tab => $label ) {
+                $slug = $tab === 'settings' ? self::PAGE : self::PAGE . '&tab=' . $tab;
+                add_submenu_page( self::PAGE, $label, $label, 'manage_options', $slug, array( $this, 'page' ) );
+            }
+        } );
+        add_filter( 'submenu_file', static function ( $file ) {
+            if ( ( $_GET['page'] ?? '' ) !== self::PAGE ) { return $file; }
+            $tab = is_string( $_GET['tab'] ?? null ) ? sanitize_key( $_GET['tab'] ) : 'settings';
+            return isset( self::TABS[ $tab ] ) && $tab !== 'settings' ? self::PAGE . '&tab=' . $tab : self::PAGE;
+        } );
         add_action( 'admin_post_gn_fwi_action', array( $this, 'handle' ) );
         add_filter( 'plugin_action_links_' . plugin_basename( GN_FWI_FILE ), static function ( $links ) {
             array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=gn-fwi' ) ) . '">Settings</a>' ); return $links;
@@ -125,7 +137,7 @@ final class Admin {
         $notice = get_transient( 'gn_fwi_notice_' . get_current_user_id() );
         if ( $notice ) { delete_transient( 'gn_fwi_notice_' . get_current_user_id() ); echo '<div class="notice ' . ( $notice['error'] ? 'notice-error' : 'notice-success' ) . '"><p>' . esc_html( $notice['message'] ) . '</p></div>'; }
         echo '<nav class="nav-tab-wrapper">';
-        foreach ( array( 'settings' => 'Settings', 'catalog' => 'Catalog preview', 'promotions' => 'Promotions', 'jobs' => 'Jobs & reports', 'logs' => 'Diagnostic logs' ) as $key => $label ) {
+        foreach ( self::TABS as $key => $label ) {
             echo '<a class="nav-tab ' . ( $tab === $key ? 'nav-tab-active' : '' ) . '" href="' . esc_url( admin_url( 'admin.php?page=gn-fwi&tab=' . $key ) ) . '">' . esc_html( $label ) . '</a>';
         }
         echo '</nav>';
