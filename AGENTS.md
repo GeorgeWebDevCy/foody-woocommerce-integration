@@ -106,3 +106,11 @@ summary and maintenance checks passed; home/shop/cart/checkout HTTP200. Saved
 settings remain absent. WP-Cron is still enabled; a real server cron has not
 been independently configured or verified. See upgrade-verified.json,
 http-verified.json and runtime-smoke.json in the backup directory.
+
+0.2.1: moved navigation to an independent top-level **Foody Integration** menu
+(`gn-fwi`, dashicons-update, administrator manage_options capability). Existing
+admin.php?page=gn-fwi&tab=... URLs and all tabs remain valid. Native GitHub live
+upgrade verified 0.2.0 -> 0.2.1; top-level page registration and settings render
+passed, synchronization still disabled/60 minutes and settings unchanged.
+Verified local original plugin/state backup:
+`.local-backups/admin-menu-20261203T191550/`.
