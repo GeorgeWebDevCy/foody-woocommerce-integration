@@ -13,7 +13,9 @@ final class Jobs {
         if ( is_wp_error( $id ) ) { throw new \RuntimeException( 'Cannot save background job.' ); }
         update_post_meta( $id, '_gn_fwi', array( 'type' => $type, 'method' => $method, 'path' => $path, 'payload' => $payload,
             'vendor' => $vendor, 'run' => $run, 'state' => 'pending', 'attempts' => 0, 'remote_id' => '', 'message' => '', 'updated' => time(),
+            'expected_items' => count( $payload['products'] ?? array() ),
             'environment' => self::environment(), 'selection' => self::selection() ) );
+        Logger::record( 'job_created', array( 'job_id' => $id, 'type' => $type, 'state' => 'pending' ) );
         self::enqueue( 'gn_fwi_work_job', array( $id ), 3 );
         return $id;
     }
@@ -32,7 +34,13 @@ final class Jobs {
         $s = Settings::get();
         return hash( 'sha256', wp_json_encode( array_intersect_key( $s, array_flip( array( 'skus', 'categories', 'price_mode', 'send_quantity', 'max_quantity' ) ) ) ) );
     }
-    public static function save( int $id, array $data ): void { $data['updated'] = time(); update_post_meta( $id, '_gn_fwi', $data ); }
+    public static function save( int $id, array $data ): void {
+        $old = self::data( $id );
+        $data['updated'] = time(); update_post_meta( $id, '_gn_fwi', $data );
+        if ( ( $old['state'] ?? '' ) !== ( $data['state'] ?? '' ) || ( $old['attempts'] ?? 0 ) !== ( $data['attempts'] ?? 0 ) ) {
+            Logger::record( 'job_state', array( 'job_id' => $id, 'previous' => $old['state'] ?? '', 'state' => $data['state'] ?? '', 'attempts' => $data['attempts'] ?? 0, 'type' => $data['type'] ?? '' ) );
+        }
+    }
     public static function recent( int $limit = 30 ): array {
         return get_posts( array( 'post_type' => 'gn_fwi_job', 'post_status' => 'private', 'numberposts' => $limit, 'orderby' => 'ID', 'order' => 'DESC' ) );
     }
@@ -89,6 +97,7 @@ final class Jobs {
         }
         self::save( $id, $data );
         if ( $data['state'] === 'accepted' && $data['polls'] < 30 ) { self::enqueue( 'gn_fwi_poll_job', array( $id ), 120 ); }
+        elseif ( $data['state'] === 'accepted' ) { $data['state'] = 'needs_review'; $data['message'] = 'Promotion status polling expired. Check the provider before resubmitting.'; self::save( $id, $data ); }
     }
     public static function webhook( \WP_REST_Request $request ) {
         $s = Settings::get();
@@ -104,7 +113,7 @@ final class Jobs {
             : ( preg_match( '/^[a-f0-9]{64}$/D', $signature ) && hash_equals( hash_hmac( 'sha256', $raw, $secret ), $signature ) ) );
         if ( ! $valid ) { return new \WP_Error( 'auth', 'Invalid webhook authentication.', array( 'status' => 401 ) ); }
         $body = json_decode( $raw, true );
-        if ( ! is_array( $body ) || empty( $body['job_id'] ) ) { return new \WP_Error( 'body', 'Missing job identifier.', array( 'status' => 400 ) ); }
+        if ( ! is_array( $body ) || ! isset( $body['job_id'] ) || ! is_string( $body['job_id'] ) || '' === trim( $body['job_id'] ) || strlen( $body['job_id'] ) > 200 ) { return new \WP_Error( 'body', 'Missing or invalid job identifier.', array( 'status' => 400 ) ); }
         $posts = get_posts( array( 'post_type' => 'gn_fwi_job', 'post_status' => 'private', 'numberposts' => 10, 'fields' => 'ids',
             'meta_key' => '_gn_fwi_remote_id', 'meta_value' => sanitize_text_field( $body['job_id'] ) ) );
         foreach ( $posts as $id ) {
@@ -116,17 +125,24 @@ final class Jobs {
             if ( ! $lock ) { return new \WP_Error( 'busy', 'Job is busy; retry.', array( 'status' => 503 ) ); }
             try {
                 $data = self::data( $id );
-                if ( in_array( $data['state'], array( 'completed', 'report_ready' ), true ) ) { return new \WP_REST_Response( array( 'received' => true ), 200 ); }
+                if ( in_array( $data['state'], array( 'completed', 'report_ready', 'report_reviewed', 'item_errors' ), true ) ) { return new \WP_REST_Response( array( 'received' => true ), 200 ); }
                 $status = $body['status'] ?? $body['job_status'] ?? '';
                 if ( ! in_array( $status, array( 'COMPLETED', 'FAILED' ), true ) ) { return new \WP_Error( 'status', 'Unsupported job status.', array( 'status' => 400 ) ); }
                 $data['state'] = $status === 'FAILED' ? 'failed' : 'report_ready';
                 $data['message'] = 'Job ' . $status . '. Item outcomes require report review.';
                 $data['report_url'] = isset( $body['download_url'] ) && is_string( $body['download_url'] ) ? esc_url_raw( $body['download_url'] ) : '';
                 self::save( $id, $data );
+                if ( $data['state'] === 'report_ready' && $data['type'] === 'catalog' ) { self::enqueue( 'gn_fwi_fetch_report', array( $id ), 5 ); }
                 return new \WP_REST_Response( array( 'received' => true ), 200 );
             } finally { $lock->release(); }
         }
-        // Acknowledge unrelated/expired jobs without storing arbitrary payloads.
+        // A callback can beat persistence of the remote job ID. Ask the provider
+        // to retry callbacks for our current vendors rather than silently losing it.
+        $vendor = $body['platform_vendor_id'] ?? $body['vendor_id'] ?? '';
+        if ( in_array( $vendor, $s['vendors'], true ) ) {
+            Logger::record( 'webhook_unmatched' );
+            return new \WP_Error( 'unmatched', 'Job not yet available; retry callback.', array( 'status' => 503 ) );
+        }
         return new \WP_REST_Response( array( 'received' => true, 'matched' => false ), 200 );
     }
 }

@@ -10,7 +10,7 @@ final class Settings {
             'market' => 'CY', 'client_id' => '', 'client_secret' => '', 'chain_id' => '', 'vendors' => array(),
             'skus' => array(), 'categories' => array(), 'price_mode' => 'current', 'send_quantity' => false,
             'max_quantity' => '', 'webhook_mode' => 'hmac', 'webhook_secret' => '', 'download_hosts' => array(),
-            'promotions_enabled' => false, 'market_confirmed' => false );
+            'promotions_enabled' => false, 'market_confirmed' => false, 'retention_days' => 30 );
     }
 
     public static function get(): array {
@@ -55,6 +55,9 @@ final class Settings {
         $interval = filter_var( $input['interval'] ?? 60, FILTER_VALIDATE_INT );
         if ( false === $interval || $interval < 1 || $interval > 10080 ) { return new \WP_Error( 'interval', 'Sync interval must be 1β€“10080 minutes.' ); }
         $value['interval'] = $interval;
+        $retention = filter_var( $input['retention_days'] ?? $old['retention_days'], FILTER_VALIDATE_INT );
+        if ( false === $retention || $retention < 7 || $retention > 90 ) { return new \WP_Error( 'retention', 'History retention must be 7-90 days.' ); }
+        $value['retention_days'] = $retention;
         $value['base_url'] = rtrim( trim( (string) ( $input['base_url'] ?? '' ) ), '/' );
         if ( ! self::api_url( $value['base_url'] ) ) { return new \WP_Error( 'host', 'Use an HTTPS *.partner.deliveryhero.io host confirmed by your account manager.' ); }
         foreach ( array( 'chain_id', 'client_id' ) as $key ) { $value[ $key ] = sanitize_text_field( $input[ $key ] ?? '' ); }

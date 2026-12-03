@@ -36,8 +36,19 @@ final class Admin {
                     update_option( Settings::OPTION, $value, false );
                     // update_option hooks do not run for first option creation.
                     Catalog::reschedule();
+                    Logger::record( 'settings_saved', array( 'retention_days' => $value['retention_days'] ) );
                     $this->notice( 'Settings saved. Sync interval: ' . $value['interval'] . ' minutes.' );
                     break;
+                case 'log_export':
+                    nocache_headers();
+                    header( 'Content-Type: application/json; charset=utf-8' );
+                    header( 'Content-Disposition: attachment; filename="foody-diagnostic-events.json"' );
+                    header( 'X-Content-Type-Options: nosniff' );
+                    echo wp_json_encode( array( 'version' => GN_FWI_VERSION, 'generated_utc' => gmdate( 'c' ), 'events' => Logger::recent( 500 ) ), JSON_PRETTY_PRINT );
+                    exit;
+                case 'report_process':
+                    Reports::fetch( absint( $input['job_id'] ?? 0 ) );
+                    $this->notice( 'Report processing requested. Review the job outcome below.' ); $tab = 'jobs'; break;
                 case 'test':
                     $s = Settings::get();
                     if ( ! $s['market_confirmed'] || ! $s['chain_id'] || ! $s['vendors'] || ! Settings::open( $s['client_secret'] ) ) { throw new \RuntimeException( 'Configure the confirmed environment, credentials, chain and vendors first.' ); }
@@ -114,10 +125,13 @@ final class Admin {
         $notice = get_transient( 'gn_fwi_notice_' . get_current_user_id() );
         if ( $notice ) { delete_transient( 'gn_fwi_notice_' . get_current_user_id() ); echo '<div class="notice ' . ( $notice['error'] ? 'notice-error' : 'notice-success' ) . '"><p>' . esc_html( $notice['message'] ) . '</p></div>'; }
         echo '<nav class="nav-tab-wrapper">';
-        foreach ( array( 'settings' => 'Settings', 'catalog' => 'Catalog preview', 'promotions' => 'Promotions', 'jobs' => 'Jobs & reports' ) as $key => $label ) {
+        foreach ( array( 'settings' => 'Settings', 'catalog' => 'Catalog preview', 'promotions' => 'Promotions', 'jobs' => 'Jobs & reports', 'logs' => 'Diagnostic logs' ) as $key => $label ) {
             echo '<a class="nav-tab ' . ( $tab === $key ? 'nav-tab-active' : '' ) . '" href="' . esc_url( admin_url( 'admin.php?page=gn-fwi&tab=' . $key ) ) . '">' . esc_html( $label ) . '</a>';
         }
         echo '</nav>';
+        $attention = 0;
+        foreach ( Jobs::recent() as $post ) { if ( in_array( Jobs::data( $post->ID )['state'] ?? '', array( 'failed', 'item_errors', 'needs_review' ), true ) ) { ++$attention; } }
+        if ( $attention ) { echo '<div class="notice notice-warning"><p>' . esc_html( $attention . ' of the latest 30 jobs need attention.' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=gn-fwi&tab=jobs' ) ) . '">Review jobs and reports</a></p></div>'; }
         if ( $tab === 'settings' ) {
             echo '<h2>Connection and schedule</h2><p>Confirm the production host, market, currency and vendor configuration with Foody. Sandbox is the initial default. Each vendor receives the same selected WooCommerce inventory.</p>';
             $this->form( 'save' ); echo '<table class="form-table">';
@@ -142,10 +156,13 @@ final class Admin {
             echo '<tr><th>Webhook mode</th><td><select name="settings[webhook_mode]"><option value="hmac" ' . selected( $s['webhook_mode'], 'hmac', false ) . '>HMAC-SHA256 (recommended)</option><option value="static" ' . selected( $s['webhook_mode'], 'static', false ) . '>Static Authorization token</option></select></td></tr>';
             $this->field( 'webhook_secret', 'Webhook secret', 'Set the identical value and mode in Partner Portal. Use uncompressed callbacks.', 'password' );
             $this->field( 'download_hosts', 'Allowed result-download hosts', 'Exact lowercase hostnames supplied by Foody. Redirects and private-network URLs are rejected.', 'textarea' );
+            $this->field( 'retention_days', 'History retention (days)', '7-90 days; default 30. Hourly cleanup removes old diagnostic events and inactive jobs. Active jobs are retained. Diagnostic history also has a 5,000-event cleanup target.', 'number' );
             echo '</table>'; submit_button( 'Save settings' ); echo '</form>';
             echo '<p><strong>Webhook URL:</strong> <code>' . esc_html( rest_url( 'gn-fwi/v1/jobs' ) ) . '</code></p>';
             $this->form( 'test' ); submit_button( 'Test authentication and vendor access', 'secondary' ); echo '</form>';
             echo '<p>Credentials and cached tokens are encrypted using this site’s WordPress auth salt. Changing salts requires re-entering secrets. No customer orders are imported.</p>';
+        } elseif ( $tab === 'logs' ) {
+            $this->logs();
         } elseif ( $tab === 'catalog' ) {
             echo '<h2>Review selected products</h2><p>Preview performs no product updates. Missing/zero-priced products are skipped. Existing platform products must already have matching SKUs. Full selected snapshots are sent per vendor at the configured interval.</p>';
             $this->form( 'preview', 'catalog' ); submit_button( 'Build preview', 'secondary' ); echo '</form>';
@@ -178,13 +195,16 @@ final class Admin {
         }
     }
     private function jobs(): void {
-        echo '<h2>Recent background jobs</h2><p>Pending → accepted → report ready. Accepted HTTP202 is not a successful item update. Catalog completion reports must be reviewed. Failed/paused submissions can be explicitly retried; unknown-acceptance retries can create duplicate remote jobs with the same desired values.</p><table class="widefat striped"><thead><tr><th>ID / operation</th><th>State</th><th>Remote job</th><th>Details / actions</th></tr></thead><tbody>';
+        echo '<h2>Recent background jobs</h2><p>Pending → accepted → report ready → report reviewed / item errors / needs review. HTTP202 means acceptance, not successful item updates. Catalog reports are processed automatically only from your allowed download hosts. Unknown feedback and incomplete coverage require review. Failed/paused submissions can be explicitly retried; unknown-acceptance retries can create duplicate remote jobs.</p><table class="widefat striped"><thead><tr><th>ID / operation</th><th>State / updated UTC</th><th>Remote job</th><th>Details / actions</th></tr></thead><tbody>';
         foreach ( Jobs::recent() as $post ) {
             $job = Jobs::data( $post->ID );
-            echo '<tr><td>' . esc_html( $post->ID . ' / ' . ( $job['type'] ?? '' ) . ' / ' . ( $job['vendor'] ?? '' ) ) . '</td><td>' . esc_html( $job['state'] ?? '' ) . '</td><td>' . esc_html( $job['remote_id'] ?? '' ) . '</td><td>' . esc_html( $job['message'] ?? '' );
+            echo '<tr><td>' . esc_html( $post->ID . ' / ' . ( $job['type'] ?? '' ) . ' / ' . ( $job['vendor'] ?? '' ) ) . '</td><td>' . esc_html( $job['state'] ?? '' ) . '<br>' . esc_html( gmdate( 'Y-m-d H:i:s', (int) ( $job['updated'] ?? 0 ) ) ) . '</td><td>' . esc_html( $job['remote_id'] ?? '' ) . '</td><td>';
+            if ( in_array( $job['state'] ?? '', array( 'failed', 'item_errors', 'needs_review' ), true ) ) { echo '<strong>Attention required.</strong> '; }
+            echo esc_html( $job['message'] ?? '' );
+            if ( ! empty( $job['summary'] ) ) { echo '<pre>' . esc_html( wp_json_encode( $job['summary'], JSON_PRETTY_PRINT ) ) . '</pre>'; }
             if ( ! empty( $job['result'] ) ) { echo '<pre>' . esc_html( wp_json_encode( $job['result'], JSON_PRETTY_PRINT ) ) . '</pre>'; }
-            foreach ( array( 'retry' => ! empty( $job['payload'] ) && in_array( $job['state'], array( 'failed', 'paused' ), true ), 'report' => ! empty( $job['report_url'] ) ) as $action => $available ) {
-                if ( $available ) { $this->form( $action, 'jobs' ); echo '<input type="hidden" name="job_id" value="' . esc_attr( $post->ID ) . '">'; submit_button( $action === 'retry' ? 'Retry submission' : 'Read item report', 'secondary small', 'submit', false ); echo '</form>'; }
+            foreach ( array( 'retry' => ! empty( $job['payload'] ) && in_array( $job['state'], array( 'failed', 'paused' ), true ), 'report' => ! empty( $job['report_url'] ), 'report_process' => ! empty( $job['report_url'] ) && ( $job['type'] ?? '' ) === 'catalog' && in_array( $job['state'] ?? '', array( 'needs_review', 'report_ready' ), true ) ) as $action => $available ) {
+                if ( $available ) { $this->form( $action, 'jobs' ); echo '<input type="hidden" name="job_id" value="' . esc_attr( $post->ID ) . '">'; submit_button( array( 'retry' => 'Retry submission', 'report' => 'Read item report', 'report_process' => 'Recheck report' )[ $action ], 'secondary small', 'submit', false ); echo '</form>'; }
             }
             echo '</td></tr>';
         }
@@ -192,5 +212,17 @@ final class Admin {
         $report = get_transient( 'gn_fwi_report_' . get_current_user_id() );
         if ( is_string( $report ) ) { echo '<h3>Item-level report (plain text)</h3><textarea readonly class="large-text code" rows="18">' . esc_textarea( $report ) . '</textarea>'; }
         echo '<p>Background processing depends on WP-Cron / Action Scheduler. Configure a real server cron for reliable unattended processing. Hourly catalog updates do not delay webhook receipt or token renewal.</p>';
+    }
+    private function logs(): void {
+        echo '<h2>Diagnostic events</h2><p>Private structured events: no credentials, authorization headers, request bodies, remote response bodies or signed download URLs. Showing the latest 100; export includes the latest 500.</p>';
+        $this->form( 'log_export', 'logs' ); submit_button( 'Export diagnostic events (JSON)', 'secondary' ); echo '</form>';
+        echo '<h3>Scheduling diagnostics</h3><ul><li>Page-load WP-Cron: ' . ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ? 'disabled; a server cron is required' : 'enabled; a real server cron is recommended' ) . '</li>';
+        foreach ( array( Catalog::HOOK => 'Catalog sync', 'gn_fwi_maintenance' => 'History maintenance' ) as $hook => $label ) {
+            $next = wp_next_scheduled( $hook );
+            echo '<li>' . esc_html( $label . ': ' . ( $next ? gmdate( 'Y-m-d H:i:s', $next ) . ' UTC' . ( $next < time() - 600 ? ' (overdue)' : '' ) : 'not scheduled' ) ) . '</li>';
+        }
+        echo '</ul><p>Server-cron execution is not proven by a scheduled WordPress event. Retention: ' . esc_html( Settings::get()['retention_days'] ) . ' days; cleanup is bounded to keep requests short.</p><table class="widefat striped"><thead><tr><th>UTC</th><th>Event</th><th>Context</th></tr></thead><tbody>';
+        foreach ( Logger::recent() as $row ) { echo '<tr><td>' . esc_html( $row['time'] ) . '</td><td>' . esc_html( $row['event'] ) . '</td><td><code>' . esc_html( wp_json_encode( $row['context'] ) ) . '</code></td></tr>'; }
+        echo '</tbody></table>';
     }
 }

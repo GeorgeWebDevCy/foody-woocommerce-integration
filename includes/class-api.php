@@ -42,6 +42,7 @@ final class Api {
                 return new \WP_Error( 'oauth_response', 'The token response is missing a valid Bearer token and expiry.' );
             }
             set_transient( $this->token_key(), Settings::seal( $data['access_token'] ), min( 7200, (int) $data['expires_in'] ) - 90 );
+            Logger::record( 'oauth_renewed' );
             return $data['access_token'];
         } finally { $lock->release(); }
     }
@@ -69,8 +70,9 @@ final class Api {
         if ( $token ) { $args['headers']['Authorization'] = 'Bearer ' . $token; }
         if ( null !== $body ) { $args['body'] = $form ? http_build_query( $body, '', '&' ) : wp_json_encode( $body ); }
         $response = wp_safe_remote_request( $this->settings['base_url'] . $path, $args );
-        if ( is_wp_error( $response ) ) { return new \WP_Error( 'transport', 'API transport failed; remote acceptance is unknown.', array( 'retry_after' => 60 ) ); }
+        if ( is_wp_error( $response ) ) { Logger::record( 'api_transport' ); return new \WP_Error( 'transport', 'API transport failed; remote acceptance is unknown.', array( 'retry_after' => 60 ) ); }
         $status = (int) wp_remote_retrieve_response_code( $response );
+        Logger::record( 'api_response', array( 'http_status' => $status ) );
         if ( $status < 200 || $status >= 300 ) {
             $retry = wp_remote_retrieve_header( $response, 'retry-after' );
             $delay = ctype_digit( (string) $retry ) ? (int) $retry : ( $retry ? max( 1, (int) strtotime( $retry ) - time() ) : 60 );
@@ -88,7 +90,11 @@ final class Api {
             return new \WP_Error( 'report_host', 'Report host is not in your configured allowlist.' );
         }
         $response = wp_safe_remote_get( $url, array( 'timeout' => 25, 'redirection' => 0, 'limit_response_size' => 2097152 ) );
-        if ( is_wp_error( $response ) || wp_remote_retrieve_response_code( $response ) !== 200 ) { return new \WP_Error( 'report', 'Could not download the job report.' ); }
-        return wp_remote_retrieve_body( $response );
+        if ( is_wp_error( $response ) ) { return new \WP_Error( 'report', 'Could not download the job report.', array( 'retry_after' => 60 ) ); }
+        $status = (int) wp_remote_retrieve_response_code( $response );
+        if ( $status !== 200 ) { return new \WP_Error( 'report', 'Report download returned HTTP ' . $status . '.', array( 'retry_after' => $status === 429 || $status >= 500 ? 120 : 0 ) ); }
+        $body = wp_remote_retrieve_body( $response );
+        if ( strlen( $body ) >= 2097152 ) { return new \WP_Error( 'report_size', 'Report is too large; no complete report assumed.' ); }
+        return $body;
     }
 }

@@ -85,3 +85,32 @@ and no saved merchant settings. Home, shop, cart and checkout returned HTTP 200.
 Full database and original plugin backups were downloaded and hash-verified
 locally before changes. This verifies installation and GitHub updating; provider
 authentication, catalog updates and promotions still require sandbox E2E testing.
+
+## Diagnostics and feedback (0.2.0)
+
+`Logger` stores private structured event records, with an explicit event/context
+allowlist so credentials, headers, bodies and signed URLs cannot accidentally
+enter diagnostics. The administrator-only Diagnostic logs tab displays the
+latest 100 records and exports the latest 500 as JSON. Default retention is 30
+days (configurable 7-90). Hourly cleanup removes up to 200 expired records of
+each owned type and 200 diagnostic records beyond the newest 5,000. The cap is
+a cleanup target, not a transactional hard limit. Queued/active jobs are kept.
+The latest 200 jobs are inspected for missing results after six hours; promotion
+poll exhaustion also produces an explicit needs-review state. Scheduling
+diagnostics do not claim that a real server cron has been configured.
+
+`Reports` fetches catalog feedback through the existing exact-host HTTPS
+allowlist. It rejects reports reaching 2 MiB, more than 20,000 rows, unexpected
+columns and malformed row lengths. Exact feedback phrases are classified;
+unknown feedback and duplicate/missing SKUs require review. Row count is
+compared with the submitted batch count. At most 100 error/unknown SKU samples
+are retained without free-form provider details. A summarized report does not
+prove that every intended remote value was applied: E2E verification and SKU
+mapping confirmation remain required. No product mutations occur during report
+processing, and per-item errors are never automatically resubmitted.
+
+Authenticated callbacks arriving before a matching local job ID now return503
+for configured vendors, allowing the provider's documented retries rather than
+silently discarding an early result. Manual report retrieval remains available
+for export CSVs and unrecognized feedback formats. No order integration or
+automatic WooCommerce coupon/promotion mirroring was added.

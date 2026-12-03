@@ -5,7 +5,7 @@ and Greece. Independent project; no affiliation with or endorsement by Foody
 is implied. Country/platform support must be verified against the supplied API
 specifications before implementation.
 
-**Status:** initial catalog and promotions implementation (0.1.0). Integration
+**Status:** catalog and promotions implementation (0.2.0). Integration
 with an actual provider sandbox is still required; no live API credentials are
 included. Orders and initial product creation are outside this version's scope.
 
@@ -19,6 +19,8 @@ included. Orders and initial product creation are outside this version's scope.
 - OAuth token renewal, encrypted stored secrets, throttled background jobs and retries.
 - Authenticated result webhooks, job tracking, and allowlisted item-report retrieval.
 - Reviewed strikethrough promotions, with selected vendors, dates and usage limits.
+- Private diagnostic events and JSON export, with configurable history retention.
+- Automatic bounded CSV report summaries, failure notices and overdue-result checks.
 - GitHub updates through bundled Plugin Update Checker v6.0, tracking `main`.
 
 Sync is **disabled** on a fresh install. Setup is under WooCommerce > Foody
@@ -26,6 +28,16 @@ Integration. A merchant account, confirmed endpoint/market, chain/vendor IDs,
 matching catalog SKUs and portal webhook configuration are required. The selected
 WooCommerce inventory is shared across the configured vendor IDs; separate
 physical-store inventory management is not implemented.
+
+Diagnostic events deliberately exclude credentials, headers, payloads, response bodies
+and signed URLs. The default 30-day history retention can be changed to 7-90 days;
+hourly bounded cleanup also targets 5,000 diagnostic events. Active jobs are retained.
+The logger uses private database records rather than creating disk log files.
+CSV summaries recognize explicit feedback wording only. Unknown columns/statuses,
+duplicate SKUs, empty reports and mismatched row counts require review; a report
+summary does not independently verify the final remote catalog. Reports larger than
+2 MiB or 20,000 rows must be reviewed outside automatic processing. Error samples
+store up to 100 SKUs and classifications, without the provider's free-form details.
 
 Run checks: `php tests/run.php`. Build an allowlisted plugin ZIP:
 `python tools/build.py`. See [development notes](docs/development.md).

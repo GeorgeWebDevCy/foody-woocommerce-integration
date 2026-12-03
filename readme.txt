@@ -4,7 +4,7 @@ Tags: woocommerce, catalog, synchronization, promotions
 Requires at least: 6.5
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 0.1.1
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,8 @@ Not affiliated with or endorsed by Foody, Delivery Hero or WooCommerce.
 * HMAC or static-token authenticated asynchronous result webhooks and private job reports.
 * Reviewed strikethrough promotions, with vendor scope, dates and usage limits.
 * GitHub updates via bundled Plugin Update Checker v6.0.
+* Private diagnostic events, JSON export, configurable 7-90 day retention (default 30).
+* Automatic bounded CSV feedback summaries, item-error notices and stale-result warnings.
 
 This version does not import orders, create initial platform catalog products,
 or send same-item bundle promotions (currently marked WIP in the reference).
@@ -76,6 +78,12 @@ WordPress auth salt. Database access plus site salts can decrypt them. Changing
 salts requires re-entering secrets. Secrets are never shown back in settings.
 
 == Changelog ==
+
+= 0.2.0 =
+Private structured diagnostic logger, JSON export, configurable history retention,
+automatic report retrieval and conservative item-feedback summaries. Flags unknown,
+incomplete and overdue results. Early callbacks request retry instead of being lost.
+No credentials, authorization headers, signed URLs or request bodies in diagnostic events.
 
 = 0.1.1 =
 Category-name selector and GitHub main-branch updater verification.

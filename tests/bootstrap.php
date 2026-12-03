@@ -48,14 +48,19 @@ function wp_clear_scheduled_hook( $hook ) { unset( $GLOBALS['events'][ $hook ] )
 function wp_schedule_event( $ts, $schedule, $hook ) { $GLOBALS['events'][ $hook ] = array( $ts, $schedule ); }
 function wp_next_scheduled( $hook, $args = array() ) { return $GLOBALS['events'][ $hook ][0] ?? false; }
 function wp_schedule_single_event( $ts, $hook, $args ) { $GLOBALS['events'][ $hook ] = array( $ts, $args ); }
-function wp_insert_post( $p, $error = false ) { $id = count( $GLOBALS['posts'] ) + 1; $GLOBALS['posts'][ $id ] = $p; return $id; }
+function wp_insert_post( $p, $error = false ) { $id = $GLOBALS['posts'] ? max( array_keys( $GLOBALS['posts'] ) ) + 1 : 1; $GLOBALS['posts'][ $id ] = $p; return $id; }
 function get_post_meta( $id, $key, $single = false ) { return $GLOBALS['meta'][ $id ][ $key ] ?? ''; }
 function update_post_meta( $id, $key, $value ) { $GLOBALS['meta'][ $id ][ $key ] = $value; }
 function get_posts( $args ) {
     $ids = array_keys( $GLOBALS['posts'] );
+    if ( isset( $args['post_type'] ) ) { $ids = array_values( array_filter( $ids, fn( $id ) => $GLOBALS['posts'][ $id ]['post_type'] === $args['post_type'] ) ); }
     if ( isset( $args['meta_key'] ) ) { $ids = array_values( array_filter( $ids, fn( $id ) => get_post_meta( $id, $args['meta_key'], true ) === $args['meta_value'] ) ); }
-    return $ids;
+    if ( isset( $args['date_query'] ) ) { $before = strtotime( $args['date_query'][0]['before'] . ' UTC' ); $ids = array_values( array_filter( $ids, fn( $id ) => strtotime( ( $GLOBALS['posts'][ $id ]['post_date_gmt'] ?? gmdate( 'Y-m-d H:i:s' ) ) . ' UTC' ) < $before ) ); }
+    if ( ( $args['order'] ?? 'DESC' ) === 'DESC' ) { rsort( $ids ); }
+    $ids = array_slice( $ids, $args['offset'] ?? 0, $args['numberposts'] ?? count( $ids ) );
+    return ( $args['fields'] ?? '' ) === 'ids' ? $ids : array_map( fn( $id ) => (object) array( 'ID' => $id ), $ids );
 }
+function wp_delete_post( $id, $force = false ) { unset( $GLOBALS['posts'][ $id ], $GLOBALS['meta'][ $id ] ); }
 function esc_url_raw( $v ) { return $v; }
 function wc_get_product_term_ids( $id, $tax ) { return array( 20 ); }
 function get_ancestors( $id, $tax, $type ) { return array( 10 ); }
@@ -83,4 +88,4 @@ class Product {
     public function get_stock_managed_by_id() { return 123; }
     public function get_stock_quantity() { return $this->quantity; }
 }
-foreach ( array( 'settings', 'api', 'jobs', 'catalog', 'promotions' ) as $file ) { require __DIR__ . '/../includes/class-' . $file . '.php'; }
+foreach ( array( 'settings', 'logger', 'api', 'jobs', 'reports', 'catalog', 'promotions' ) as $file ) { require __DIR__ . '/../includes/class-' . $file . '.php'; }

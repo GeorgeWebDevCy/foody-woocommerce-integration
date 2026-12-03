@@ -69,7 +69,7 @@ Follow `C:\Users\georg\.codex\RTK.md`: prefix shell commands with `rtk`; use
 
 ## Current state
 
-3 December 2026: version 0.1.1 implements catalog sync, OAuth, private async jobs,
+3 December 2026: version 0.2.0 implements catalog sync, OAuth, private async jobs,
 authenticated callbacks, allowlisted reports and reviewed strikethrough promos.
 Initial product creation and same-item bundles remain excluded (upstream beta/WIP).
 The live reference was retrieved through HTTPS and parsed locally as OpenAPI
@@ -86,3 +86,15 @@ no catalog cron event and unchanged absent settings. Home/shop/cart/checkout
 returned HTTP 200. Local deployment evidence and original live-plugin ZIP are
 under `.local-backups/live-install-20261203T163704Z/`. No provider API E2E test
 has been performed; credentials, market configuration and onboarding remain.
+
+0.2.0 adds a private structured diagnostic logger (`gn_fwi_log`), admin JSON
+export, 7-90 day retention (default 30), hourly bounded cleanup and scheduling
+diagnostics. Only allowlisted event names, numeric context and known states are
+logged: never log headers, bodies, credentials or signed report URLs. Catalog
+callbacks queue bounded report retrieval; CSV summaries distinguish explicit
+feedback failures, successes and unknown values. Unknown schemas/statuses,
+duplicates, empty reports and mismatched row counts require review. Summaries
+are not independent remote catalog verification; never equate HTTP202 with
+item success. Full raw reports remain a short-lived admin-only text preview.
+61 in-memory behavior checks pass; provider sandbox testing remains pending.
+Before-state backups: `.local-backups/observability-20261203T190202/`.
