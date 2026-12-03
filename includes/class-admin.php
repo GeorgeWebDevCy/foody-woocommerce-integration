@@ -134,7 +134,7 @@ final class Admin {
         if ( ! current_user_can( 'manage_options' ) ) { return; }
         $tab = sanitize_key( $_GET['tab'] ?? 'settings' );
         $s = Settings::get();
-        echo ( '<div class="wrap"><h1>' . esc_html__( 'Foody WooCommerce Integration', 'foody-woocommerce-integration' ) . '</h1><p>' . esc_html__( 'Catalog and promotions · Independent integration by orionas.elite · v', 'foody-woocommerce-integration' ) ) . esc_html( GN_FWI_VERSION ) . '</p>';
+        echo ( '<div class="wrap"><h1>' . esc_html__( 'Foody WooCommerce Integration', 'foody-woocommerce-integration' ) . '</h1><p>' . esc_html__( 'Catalog and promotions · Independent integration by George Nicolaou · v', 'foody-woocommerce-integration' ) ) . esc_html( GN_FWI_VERSION ) . '</p>';
         $notice = get_transient( 'gn_fwi_notice_' . get_current_user_id() );
         if ( $notice ) { delete_transient( 'gn_fwi_notice_' . get_current_user_id() ); echo '<div class="notice ' . ( $notice['error'] ? 'notice-error' : 'notice-success' ) . '"><p>' . esc_html( $notice['message'] ) . '</p></div>'; }
         echo '<nav class="nav-tab-wrapper">';

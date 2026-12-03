@@ -19,7 +19,7 @@
  *
  * @package    Foody_Woocommerce_Integration
  * @subpackage Foody_Woocommerce_Integration/includes
- * @author     orionas.elite
+ * @author     George Nicolaou
  */
 class GN_Foody_WooCommerce_Loader {
 

@@ -16,7 +16,7 @@ Suggested generator values:
 | Plugin Name | Foody WooCommerce Integration |
 | Slug | foody-woocommerce-integration |
 | Plugin URL | https://github.com/GeorgeWebDevCy/foody-woocommerce-integration |
-| Author Name | orionas.elite |
+| Author Name | George Nicolaou |
 | Author URL | https://profiles.wordpress.org/orionas.elite/ |
 
 Author email has not been specified. Do not infer it from a client's contact

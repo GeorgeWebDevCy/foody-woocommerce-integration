@@ -3,11 +3,11 @@
  * Plugin Name: Foody WooCommerce Integration
  * Plugin URI: https://github.com/GeorgeWebDevCy/foody-woocommerce-integration
  * Description: Configurable catalog synchronization and promotions for Delivery Hero Partner API merchants.
- * Version: 0.3.0
+ * Version: 0.3.1
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
- * Author: orionas.elite
+ * Author: George Nicolaou
  * Author URI: https://profiles.wordpress.org/orionas.elite/
  * License: GPL-2.0-or-later
  * Text Domain: foody-woocommerce-integration
@@ -15,7 +15,7 @@
  * Update URI: https://github.com/GeorgeWebDevCy/foody-woocommerce-integration
  */
 defined( 'ABSPATH' ) || exit;
-define( 'GN_FWI_VERSION', '0.3.0' );
+define( 'GN_FWI_VERSION', '0.3.1' );
 define( 'GN_FWI_FILE', __FILE__ );
 foreach ( array( 'loader', 'i18n', 'settings', 'multilingual', 'logger', 'api', 'jobs', 'reports', 'catalog', 'promotions', 'admin', 'plugin' ) as $module ) {
     require_once __DIR__ . '/includes/class-' . $module . '.php';

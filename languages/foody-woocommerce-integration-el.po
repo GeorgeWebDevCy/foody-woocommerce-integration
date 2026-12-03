@@ -29,8 +29,8 @@ msgstr ""
 
 #. Author of the plugin
 #: foody-woocommerce-integration.php
-msgid "orionas.elite"
-msgstr "orionas.elite"
+msgid "George Nicolaou"
+msgstr "George Nicolaou"
 
 #. Author URI of the plugin
 #: foody-woocommerce-integration.php
@@ -164,9 +164,10 @@ msgid " Clear saved secret"
 msgstr " Διαγραφή αποθηκευμένου μυστικού"
 
 #: includes/class-admin.php:137
-msgid "Catalog and promotions · Independent integration by orionas.elite · v"
+msgid ""
+"Catalog and promotions · Independent integration by George Nicolaou · v"
 msgstr ""
-"Κατάλογος και προσφορές · Ανεξάρτητη διασύνδεση από orionas.elite · έκδ."
+"Κατάλογος και προσφορές · Ανεξάρτητη διασύνδεση από George Nicolaou · έκδ."
 
 #. translators: %d: number of recent background jobs requiring review.
 #: includes/class-admin.php:148

@@ -13,6 +13,8 @@ an API. Read `docs/development.md` before scaffolding or changing distribution.
 - Local root: `D:\GitHub Projects\foody-woocommerce-integration`.
 - Use lowercase names for new folders. Existing parent is `GitHub Projects`.
 - WordPress.org identity: `orionas.elite`.
+- Author/display name: **George Nicolaou**. Use this name in plugin metadata,
+  credits and documentation; keep `orionas.elite` as the contributor username.
 - Prefer https://wppb.me/ for the plugin boilerplate. Do not claim a manually
   written scaffold was generated there.
 - For builds distributed outside WordPress.org, use
@@ -149,5 +151,6 @@ WordPress checks with WPML disabled and 71 adapter checks passed. Docker site:
 http://localhost:8098; private credentials/config/runtime/backups under
 `.local-backups/wpml-20261203T192235/`. Licensed ZIPs: private-docs/wpml/.
 No WPML plugins installed on littletikescyprus.com. No provider API E2E calls.
-0.3.0 is tested and packaged locally; the last verified live version remains
-0.2.2. Do not equate GitHub main version with the site's installed version.
+0.3.0 was confirmed installed and loaded on littletikescyprus.com by a fresh
+read-only Novamira check after the user's version question. Do not equate GitHub
+main version with the site's installed version without checking it.

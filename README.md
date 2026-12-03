@@ -5,7 +5,7 @@ and Greece. Independent project; no affiliation with or endorsement by Foody
 is implied. Country/platform support must be verified against the supplied API
 specifications before implementation.
 
-**Status:** catalog and promotions implementation (0.3.0). Integration
+**Status:** catalog and promotions implementation (0.3.1). Integration
 with an actual provider sandbox is still required; no live API credentials are
 included. Orders and initial product creation are outside this version's scope.
 
@@ -63,7 +63,8 @@ project; this repository contains reusable plugin work only.
 
 ## Author and distribution
 
-- WordPress.org author/contributor: **orionas.elite**.
+- Author: **George Nicolaou**.
+- WordPress.org username/contributor: **orionas.elite**.
 - Author profile: https://profiles.wordpress.org/orionas.elite/
 - GitHub: https://github.com/GeorgeWebDevCy/foody-woocommerce-integration
 - Preferred foundation: [WordPress Plugin Boilerplate generator](https://wppb.me/).

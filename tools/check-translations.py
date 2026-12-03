@@ -22,7 +22,7 @@ for path in [root / 'foody-woocommerce-integration.php', *sorted((root / 'includ
         assert value in template, f'Regenerate POT: {path.name}: {value}'
 header_entries = { 'Foody WooCommerce Integration', 'https://github.com/GeorgeWebDevCy/foody-woocommerce-integration',
                    'Configurable catalog synchronization and promotions for Delivery Hero Partner API merchants.',
-                   'orionas.elite', 'https://profiles.wordpress.org/orionas.elite/' }
+                   'George Nicolaou', 'https://profiles.wordpress.org/orionas.elite/' }
 assert set(template) == source | header_entries, 'Remove obsolete POT entries after changing source strings'
 placeholders = lambda s: sorted(re.findall(r'%(?:\d+\$)?[sdf]', s))
 for message, entry in template.items():
