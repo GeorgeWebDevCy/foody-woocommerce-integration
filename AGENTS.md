@@ -154,3 +154,12 @@ No WPML plugins installed on littletikescyprus.com. No provider API E2E calls.
 0.3.0 was confirmed installed and loaded on littletikescyprus.com by a fresh
 read-only Novamira check after the user's version question. Do not equate GitHub
 main version with the site's installed version without checking it.
+
+0.3.1: corrected plugin author/display credit to **George Nicolaou**, retaining
+`orionas.elite` as the WordPress.org contributor. Updated English/Greek metadata,
+POT, PO and MO; translation completeness passed. Live GitHub update verified
+0.3.0 -> 0.3.1, author George Nicolaou, settings unchanged, sync disabled/60min.
+Verified original live plugin/state backups: `.local-backups/author-20261203T195028/`.
+Novamira v2 now requires review metadata for mutating calls; follow refreshed
+tools/list instructions. A canceled approval must only be resubmitted when the
+user asks; the author update was retried after that explicit instruction.
