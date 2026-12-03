@@ -129,7 +129,12 @@ final class Admin {
             $this->field( 'client_id', 'Client ID' ); $this->field( 'client_secret', 'Client secret', '', 'password' ); $this->field( 'chain_id', 'Chain ID' );
             $this->field( 'vendors', 'Vendor IDs', 'One explicit vendor ID per line. No wildcard.', 'textarea' );
             $this->field( 'skus', 'Included SKUs', 'One SKU per line. A variable parent SKU selects its variations. Blank does not mean all products.', 'textarea' );
-            $this->field( 'categories', 'Included category IDs', 'One category ID per line, including descendants. Combined with SKUs as an OR selection.', 'textarea' );
+            echo '<tr><th><label for="gn-fwi-categories">Included categories</label></th><td><select id="gn-fwi-categories" name="settings[categories][]" multiple size="8" class="regular-text">';
+            $terms = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) );
+            if ( ! is_wp_error( $terms ) ) {
+                foreach ( $terms as $term ) { echo '<option value="' . esc_attr( $term->term_id ) . '" ' . selected( in_array( (int) $term->term_id, $s['categories'], true ), true, false ) . '>' . esc_html( $term->name ) . '</option>'; }
+            }
+            echo '</select><p class="description">Includes descendants. Combine categories and SKUs to select the products you want to send; neither selected means no products.</p></td></tr>';
             echo '<tr><th>Price source</th><td><select name="settings[price_mode]"><option value="current" ' . selected( $s['price_mode'], 'current', false ) . '>Current price, including sale price</option><option value="regular" ' . selected( $s['price_mode'], 'regular', false ) . '>Regular price</option></select><p class="description">Prices include configured store-base VAT. No commission markup or coupons. Avoid duplicating discounts through promotions.</p></td></tr>';
             $this->field( 'send_quantity', 'Send managed quantities', 'Optional: Foody compares quantity with its sales buffer; this is not stored inventory. Confirm buffer and singleton-batch behavior first.', 'checkbox' );
             $this->field( 'max_quantity', 'Maximum units per order', 'Blank omits this field; enter a positive integer only when agreed.', 'number' );
