@@ -1,0 +1,16 @@
+# Confidential vendor documentation and merchant material.
+/private-docs/
+/.local-backups/
+/.env
+/.env.*
+!/.env.example
+*.pem
+*.key
+*.log
+/vendor/
+/node_modules/
+/dist/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
