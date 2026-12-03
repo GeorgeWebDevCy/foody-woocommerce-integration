@@ -143,4 +143,25 @@ $s2 = $s; $s2['price_mode'] = 'regular';
 check( Catalog::product( $original, $s2 )['price'] === 24.99, 'regular-price catalog mode also uses base-currency edit context' );
 $GLOBALS['test_currency'] = false; $GLOBALS['filters'] = array();
 
+$visible_parent = new Product(); $hidden_parent = new Product(); $hidden_parent->visibility = 'hidden';
+check( Catalog::eligible( new Product(), $s, $visible_parent ) && ! Catalog::eligible( new Product(), $s, $hidden_parent ), 'a hidden variable parent excludes its otherwise eligible variation' );
+$campaign['value']='15';$campaign['start']='2027-02-30T10:00:00Z';$campaign['end']='2027-03-05T10:00:00Z';
+check( is_wp_error( Promotions::payload( $campaign, $s ) ), 'invalid calendar dates cannot roll over into a different promotion date' );
+$campaign['start']='2027-01-01T10:00:00+25:00';
+check( is_wp_error( Promotions::payload( $campaign, $s ) ), 'invalid timezone offsets fail promotion validation' );
+// Old active records must not permanently hide later cleanup/stale candidates.
+$GLOBALS['posts']=$GLOBALS['meta']=array();
+foreach(array('gn_fwi_scan_retention_gn_fwi_job','gn_fwi_scan_retention_gn_fwi_log','gn_fwi_scan_stale_gn_fwi_job') as $key)delete_option($key);
+for($i=0;$i<200;$i++){
+    $id=wp_insert_post(array('post_type'=>'gn_fwi_job','post_status'=>'private','post_date_gmt'=>gmdate('Y-m-d H:i:s',time()-40*86400)));
+    update_post_meta($id,'_gn_fwi',array('state'=>'pending','updated'=>time()));
+}
+$expired=wp_insert_post(array('post_type'=>'gn_fwi_job','post_status'=>'private','post_date_gmt'=>gmdate('Y-m-d H:i:s',time()-40*86400)));
+update_post_meta($expired,'_gn_fwi',array('state'=>'failed','updated'=>time()-40*86400));
+$stale=wp_insert_post(array('post_type'=>'gn_fwi_job','post_status'=>'private','post_date_gmt'=>gmdate('Y-m-d H:i:s')));
+update_post_meta($stale,'_gn_fwi',array('state'=>'accepted','updated'=>time()-22000));
+Logger::maintain();check(isset($GLOBALS['posts'][$expired]),'maintenance bounds its first pass to 200 candidate jobs');
+Logger::maintain();check(!isset($GLOBALS['posts'][$expired])&&count(get_posts(array('post_type'=>'gn_fwi_job','fields'=>'ids','numberposts'=>999)))===201,'cleanup progresses beyond 200 retained active jobs');
+check(Jobs::data($stale)['state']==='needs_review','stale-result scan reaches records beyond its first 200 jobs');
+
 echo "\n$count behavior checks passed.\n";

@@ -29,6 +29,8 @@ final class Catalog {
         } finally { $lock->release(); }
     }
     public static function eligible( $product, array $settings, $parent = null ): bool {
+        if ( $parent && ( $parent->get_status() !== 'publish' || $parent->is_virtual() || $parent->is_downloadable()
+            || $parent->get_catalog_visibility() === 'hidden' || ! Multilingual::original_product( $parent ) ) ) { return false; }
         if ( ! $product || ! in_array( $product->get_type(), array( 'simple', 'variation' ), true ) || $product->get_status() !== 'publish'
             || $product->is_virtual() || $product->is_downloadable() || $product->get_catalog_visibility() === 'hidden' || ! Multilingual::original_product( $product ) ) { return false; }
         $sku = $product->get_sku();

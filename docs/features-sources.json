@@ -1,0 +1,26 @@
+{
+  "version": "0.3.2",
+  "feature_reference_sha256": "03d94e58f7e5d7ec2313d8caf063ba936b920b81c38667cb2bc9d8654ab3a99c",
+  "sources": {
+    "foody-woocommerce-integration.php": "2e9947858a1281555fd50f9d53691436ed8fbd04031d1e2adf5de5ab9d41848a",
+    "wpml-config.xml": "1b597e13a1429c622de054dc07ed82a09dd9ad3166310a970587feb0657ddf09",
+    "readme.txt": "79727fbdf509a0bdf0f5039ce6af527811fc07cc074968f75c962768232911e2",
+    "README.md": "b4bc34e90936122ffc09889944e05b39da50773e9870801a8344c1ff14643956",
+    "tools/build.py": "331045727afd28f5bd2e3043f7174b1145036bbe7984de40bf8f3674b5d84890",
+    "tools/check-translations.py": "38a4f7a86469c298c002886ae773b4cdccb2344df66e29f010fe5bcb521ad5d0",
+    "tools/check-feature-docs.py": "a13fa481e96064d44b368a927aae91cd4608cab6c5c4365eb092a8d0b7c11d3e",
+    "includes/class-admin.php": "8bafadf171da37d41d5c6ceddd895d431d2c43bb512fb9261b77dd409195e62c",
+    "includes/class-api.php": "374dacd2d09b8321e567485fa4af8a8f3377f47db50c5347796bbac33f3e3bfd",
+    "includes/class-catalog.php": "4edbd8e6a20b862aebbc431899146b3d4a7778855cbdd0309f8b9a846332700b",
+    "includes/class-help.php": "88b5e930910aa02edead3c862ca2d3a82de5f8db236d05451c5fdeccfb4ab8e9",
+    "includes/class-i18n.php": "3edc98d46aef0aee89201c79247cbfaa268acb33de947e42c47cde3797e11456",
+    "includes/class-jobs.php": "57f23e431eab1ad4df7aa6e3f4edfec2c9b5309dd3d88ed1dc53a725c30fb0d5",
+    "includes/class-loader.php": "2898fe52b149a50a1508a3d4a104474c5979c5a826190ba92d49a8028f42c1e4",
+    "includes/class-logger.php": "1625f4b4b81a552bece83f2a9646483f2c1b109684fa7baaea9cdd890b722c97",
+    "includes/class-multilingual.php": "06c3cae3840ec9a37cba3d0cc1cbf0303ebd867bad8966686ad301a62447f3fe",
+    "includes/class-plugin.php": "65e208b64d0a407030e5bf4286fd3db34faf069fc6119eb520e2b63bd523211d",
+    "includes/class-promotions.php": "f0e74c3db13e0205c0fd45d910c9fb0bee4b0924681dde9b9acff07d842d292a",
+    "includes/class-reports.php": "3ffb3fd3ee132b4de050ba5b1dcfbc3981232252a4b33544dc720e1bdea011f4",
+    "includes/class-settings.php": "967d65d7ca65a91bce8c1bb3ab96189dbbc5db5be5823b309572c53e77ea635d"
+  }
+}

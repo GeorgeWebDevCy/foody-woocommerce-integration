@@ -146,6 +146,7 @@ final class Admin {
         foreach ( Jobs::recent() as $post ) { if ( in_array( Jobs::data( $post->ID )['state'] ?? '', array( 'failed', 'item_errors', 'needs_review' ), true ) ) { ++$attention; } }
         /* translators: %d: number of recent background jobs requiring review. */
         if ( $attention ) { echo '<div class="notice notice-warning"><p>' . esc_html( sprintf( _n( '%d of the latest 30 jobs needs attention.', '%d of the latest 30 jobs need attention.', $attention, 'foody-woocommerce-integration' ), $attention ) ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=gn-fwi&tab=jobs' ) ) . ( '">' . esc_html__( 'Review jobs and reports', 'foody-woocommerce-integration' ) . '</a></p></div>' ); }
+        Help::render( $tab );
         if ( $tab === 'settings' ) {
             echo ( '<h2>' . esc_html__( 'Connection and schedule', 'foody-woocommerce-integration' ) . '</h2><p>' . esc_html__( 'Confirm the production host, market, currency and vendor configuration with Foody. Sandbox is the initial default. Each vendor receives the same selected WooCommerce inventory.', 'foody-woocommerce-integration' ) . '</p>' );
             $this->form( 'save' ); echo '<table class="form-table">';

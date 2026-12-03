@@ -79,6 +79,7 @@ foreach ( array( 'en_US', 'el' ) as $locale ) {
         $_GET['tab'] = $tab; ob_start(); ( new \GN\FoodyWooCommerce\Admin() )->page(); $html = ob_get_clean();
         $views[ $locale ][ $tab ] = $html;
         gn_fwi_check( str_contains( $html, $locale === 'el' ? 'Ρυθμίσεις' : 'Settings' ), $locale . ' translation renders on ' . $tab );
+        gn_fwi_check( str_contains( $html, '<details class="gn-fwi-help postbox"' ) && str_contains( $html, $locale === 'el' ? 'Πώς να χρησιμοποιήσετε αυτή την ενότητα' : 'How to use this section' ), $locale . ' contextual help renders on ' . $tab );
     }
     if ( $locale === 'el' ) {
         gn_fwi_check( str_contains( $views[$locale]['promotions'], 'value="PERCENTAGE"' ) && str_contains( $views[$locale]['promotions'], 'Ποσοστό' ), 'Greek discount labels retain the original API enum values' );

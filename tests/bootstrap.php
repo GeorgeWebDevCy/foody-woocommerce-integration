@@ -75,17 +75,23 @@ function wc_get_price_including_tax( $p, $args ) { return (float) $args['price']
 function wc_get_product( $id ) { return $GLOBALS['products'][ $id ] ?? null; }
 class TestWpdb {
     public string $options = 'wp_options';
+    public string $posts = 'wp_posts';
     public function prepare( $q, ...$args ) { return $args; }
     public function query( $args ) { if ( get_option( $args[0] ) === $args[1] ) { delete_option( $args[0] ); } }
+    public function get_col( $args ) {
+        $ids=array_keys($GLOBALS['posts']);sort($ids);
+        return array_slice(array_values(array_filter($ids,function($id)use($args){$p=$GLOBALS['posts'][$id];return $p['post_type']===$args[0]&&($p['post_status']??'')==='private'&&$id>$args[1]&&(!isset($args[2])||($p['post_date_gmt']??gmdate('Y-m-d H:i:s'))<$args[2]);})),0,200);
+    }
 }
 $GLOBALS['wpdb'] = new TestWpdb();
 class Product {
+    public string $visibility = 'visible';
     public function __construct( public string $sku = 'SKU-001', public string $status = 'instock', public string $price = '19.99', public string $regular = '24.99', public $quantity = 2, public int $id = 123 ) {}
     public function get_type() { return 'simple'; }
     public function get_status() { return 'publish'; }
     public function is_virtual() { return false; }
     public function is_downloadable() { return false; }
-    public function get_catalog_visibility() { return 'visible'; }
+    public function get_catalog_visibility() { return $this->visibility; }
     public function get_sku() { return $this->sku; }
     public function get_id() { return $this->id; }
     public function get_price( $context = 'view' ) { return $context !== 'edit' && ! empty( $GLOBALS['test_currency'] ) ? (string) ( (float) $this->price * 2 ) : $this->price; }

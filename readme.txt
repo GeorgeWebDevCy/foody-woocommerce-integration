@@ -4,7 +4,7 @@ Tags: woocommerce, catalog, synchronization, promotions
 Requires at least: 6.5
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 0.3.1
+Stable tag: 0.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,12 @@ WordPress auth salt. Database access plus site salts can decrypt them. Changing
 salts requires re-entering secrets. Secrets are never shown back in settings.
 
 == Changelog ==
+
+= 0.3.2 =
+Added contextual English/Greek guidance to every admin section and a detailed
+feature reference with a release-time documentation freshness check.
+Fixed hidden variable-parent selection, cleanup/stale-scan starvation and invalid
+promotion calendar dates being silently normalized.
 
 = 0.3.1 =
 Corrected author display name to George Nicolaou and updated Greek translations.

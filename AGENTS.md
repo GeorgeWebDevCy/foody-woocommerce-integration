@@ -48,6 +48,22 @@ catalog synchronization, not API-token expiry or background job/webhook handling
 The interval is implemented in Settings/Catalog. Fresh installs are disabled;
 enabling sync creates the recurring event, and changing the interval replaces it.
 
+## Feature documentation — required for every change
+
+Read `docs/features.md` before implementing/reviewing a feature, setting, admin
+action, integration, scheduling behavior or safeguard. It is the authoritative
+implemented-feature reference. Update affected sections, actual defaults/limits,
+failure behavior, known limitations and source map in the same change. Update
+contextual UI guidance when a merchant needs an explanation, and translate new
+UI text into Greek. Keep public documentation free of merchant/private inputs.
+Run `python tools/check-feature-docs.py --refresh` only after reviewing/updating
+the reference; normal packaging checks the saved source/version hashes and fails
+on drift. This guard requires review but does not prove prose completeness.
+Keep README.md a rich, current GitHub landing page: overview, workflows, setup,
+feature tables, examples, troubleshooting, verification and links to the full
+reference. Update its affected sections with every feature; exact behavior is
+authoritative in docs/features.md so summary prose remains consistent.
+
 ## Translation maintenance — required for every feature
 
 Every new or changed user-facing string must use the plugin text domain
@@ -82,7 +98,7 @@ Follow `C:\Users\georg\.codex\RTK.md`: prefix shell commands with `rtk`; use
 
 ## Current state
 
-3 December 2026: version 0.3.0 implements catalog sync, OAuth, private async jobs,
+3 December 2026: version 0.3.2 implements catalog sync, OAuth, private async jobs,
 authenticated callbacks, allowlisted reports and reviewed strikethrough promos.
 Initial product creation and same-item bundles remain excluded (upstream beta/WIP).
 The live reference was retrieved through HTTPS and parsed locally as OpenAPI
@@ -163,3 +179,12 @@ Verified original live plugin/state backups: `.local-backups/author-20261203T195
 Novamira v2 now requires review metadata for mutating calls; follow refreshed
 tools/list instructions. A canceled approval must only be resubmitted when the
 user asks; the author update was retried after that explicit instruction.
+
+0.3.2: added detailed docs/features.md, rich GitHub README, all-tab contextual
+English/Greek help and reviewed-source documentation build gate. Fixed hidden
+variation-parent eligibility, retention/stale scan starvation beyond 200 records,
+and normalized invalid promotion calendar dates/timezone offsets. Verified 77
+behavior checks, 36 real WPML checks, 4 real WordPress maintenance checks and
+221 complete Greek translation entries. Before-state backups and local test
+evidence: .local-backups/feature-reference-20261203T204825/. Last verified live
+version remains 0.3.1; repository publication does not imply site deployment.

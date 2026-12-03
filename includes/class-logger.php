@@ -36,8 +36,7 @@ final class Logger {
             $days = Settings::get()['retention_days'];
             // Bounded work per hourly pass; never touch another plugin's records.
             foreach ( array( 'gn_fwi_log', 'gn_fwi_job' ) as $type ) {
-                $ids = get_posts( array( 'post_type' => $type, 'post_status' => 'private', 'fields' => 'ids', 'numberposts' => 200,
-                    'date_query' => array( array( 'before' => gmdate( 'Y-m-d H:i:s', time() - $days * 86400 ), 'column' => 'post_date_gmt' ) ), 'orderby' => 'ID', 'order' => 'ASC' ) );
+                $ids = self::scan( $type, 'retention', gmdate( 'Y-m-d H:i:s', time() - $days * 86400 ) );
                 foreach ( $ids as $id ) {
                     $job = $type === 'gn_fwi_job' ? Jobs::data( $id ) : array();
                     if ( $job && in_array( $job['state'] ?? '', array( 'pending', 'retry', 'accepted', 'report_ready' ), true ) ) { continue; }
@@ -47,12 +46,26 @@ final class Logger {
             }
             // Cap diagnostic history as well as its age, deleting in small batches.
             foreach ( get_posts( array( 'post_type' => 'gn_fwi_log', 'post_status' => 'private', 'fields' => 'ids', 'numberposts' => 200, 'offset' => 5000, 'orderby' => 'ID', 'order' => 'DESC' ) ) as $id ) { wp_delete_post( $id, true ); }
-            foreach ( Jobs::recent( 200 ) as $post ) {
-                $job = Jobs::data( $post->ID );
+            foreach ( self::scan( 'gn_fwi_job', 'stale' ) as $id ) {
+                $job = Jobs::data( $id );
                 if ( in_array( $job['state'] ?? '', array( 'accepted', 'report_ready' ), true ) && (int) ( $job['updated'] ?? time() ) < time() - 21600 ) {
-                    $job['state'] = 'needs_review'; $job['message'] = __( 'No final result after six hours. Check the provider before resubmitting.', 'foody-woocommerce-integration' ); Jobs::save( $post->ID, $job );
+                    $job['state'] = 'needs_review'; $job['message'] = __( 'No final result after six hours. Check the provider before resubmitting.', 'foody-woocommerce-integration' ); Jobs::save( $id, $job );
                 }
             }
         } finally { $lock->release(); }
+    }
+    private static function scan( string $type, string $purpose, ?string $before = null ): array {
+        global $wpdb;
+        $key = 'gn_fwi_scan_' . $purpose . '_' . $type;
+        $cursor = max( 0, (int) get_option( $key, 0 ) );
+        // A persistent ID cursor prevents retained records from blocking later rows.
+        // The fixed type/status bounds ensure this never scans unrelated content.
+        $sql = "SELECT ID FROM {$wpdb->posts} WHERE post_type=%s AND post_status='private' AND ID>%d";
+        $args = array( $type, $cursor );
+        if ( $before !== null ) { $sql .= ' AND post_date_gmt<%s'; $args[] = $before; }
+        $sql .= ' ORDER BY ID ASC LIMIT 200';
+        $ids = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( $sql, ...$args ) ) );
+        update_option( $key, $ids ? max( $ids ) : 0, false );
+        return $ids;
     }
 }

@@ -4,6 +4,7 @@ import hashlib, json, re, zipfile, subprocess, sys
 
 root = Path(__file__).resolve().parents[1]
 subprocess.run([sys.executable, str(root / 'tools/check-translations.py')], check=True)
+subprocess.run([sys.executable, str(root / 'tools/check-feature-docs.py')], check=True)
 version = re.search(r' \* Version: ([0-9.]+)', (root / 'foody-woocommerce-integration.php').read_text()).group(1)
 target = root / 'dist' / ('foody-woocommerce-integration-' + version + '.zip')
 target.parent.mkdir(exist_ok=True)

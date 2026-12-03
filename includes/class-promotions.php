@@ -17,10 +17,17 @@ final class Promotions {
             return new \WP_Error( 'value', __( 'Use a positive discount with at most three decimals; percentages must be 1-100.', 'foody-woocommerce-integration' ) );
         }
         try {
+            $dates = array();
             foreach ( array( 'start', 'end' ) as $key ) {
-                if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/D', $input[ $key ] ?? '' ) ) { throw new \Exception(); }
+                $text = $input[ $key ] ?? '';
+                if ( ! is_string( $text ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/D', $text ) ) { throw new \Exception(); }
+                $normalized = str_replace( 'Z', '+00:00', $text );
+                $date = \DateTimeImmutable::createFromFormat( '!Y-m-d\TH:i:sP', $normalized );
+                $errors = \DateTimeImmutable::getLastErrors();
+                if ( ! $date || ( $errors && ( $errors['warning_count'] || $errors['error_count'] ) ) || $date->format( 'Y-m-d\TH:i:sP' ) !== $normalized ) { throw new \Exception(); }
+                $dates[ $key ] = $date;
             }
-            $start = new \DateTimeImmutable( $input['start'] ); $end = new \DateTimeImmutable( $input['end'] );
+            $start = $dates['start']; $end = $dates['end'];
             if ( $end <= $start ) { throw new \Exception(); }
         } catch ( \Throwable $e ) { return new \WP_Error( 'dates', __( 'Use valid RFC3339 timestamps with timezone; end must follow start.', 'foody-woocommerce-integration' ) ); }
         $locale = $input['locale'] ?? '';

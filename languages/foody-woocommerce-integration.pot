@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Foody WooCommerce Integration 0.3.1\n"
+"Project-Id-Version: Foody WooCommerce Integration 0.3.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/foody-woocommerce-integration\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T17:51:02+00:00\n"
+"POT-Creation-Date: 2026-12-03T18:57:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: foody-woocommerce-integration\n"
@@ -164,421 +164,421 @@ msgstr[1] ""
 msgid "Review jobs and reports"
 msgstr ""
 
-#: includes/class-admin.php:150
+#: includes/class-admin.php:151
 msgid "Connection and schedule"
 msgstr ""
 
-#: includes/class-admin.php:150
+#: includes/class-admin.php:151
 msgid "Confirm the production host, market, currency and vendor configuration with Foody. Sandbox is the initial default. Each vendor receives the same selected WooCommerce inventory."
 msgstr ""
 
-#: includes/class-admin.php:152
+#: includes/class-admin.php:153
 msgid "Enable synchronization"
 msgstr ""
 
-#: includes/class-admin.php:152
+#: includes/class-admin.php:153
 msgid "Disabled by default. Requires complete setup and explicit product scope."
 msgstr ""
 
-#: includes/class-admin.php:153
+#: includes/class-admin.php:154
 msgid "Sync interval (minutes)"
 msgstr ""
 
-#: includes/class-admin.php:153
+#: includes/class-admin.php:154
 msgid "Default: 60. Saving replaces the previous recurring schedule. WordPress cron must be running."
 msgstr ""
 
-#: includes/class-admin.php:154
+#: includes/class-admin.php:155
 msgid "Partner API base URL"
 msgstr ""
 
-#: includes/class-admin.php:154
+#: includes/class-admin.php:155
 msgid "Use the exact HTTPS host confirmed by your account manager."
 msgstr ""
 
-#: includes/class-admin.php:155
+#: includes/class-admin.php:156
 msgid "Market"
 msgstr ""
 
-#: includes/class-admin.php:155
+#: includes/class-admin.php:156
 msgid "Cyprus"
 msgstr ""
 
-#: includes/class-admin.php:155
+#: includes/class-admin.php:156
 msgid "Greece"
 msgstr ""
 
-#: includes/class-admin.php:155
+#: includes/class-admin.php:156
 msgid "Label only: selecting a country does not establish provider support or change the endpoint."
 msgstr ""
 
-#: includes/class-admin.php:156
+#: includes/class-admin.php:157
 msgid "Environment confirmed"
 msgstr ""
 
-#: includes/class-admin.php:156
+#: includes/class-admin.php:157
 msgid "I have confirmed the host, API access, currency and tax-inclusive price contract with the provider."
 msgstr ""
 
-#: includes/class-admin.php:157
+#: includes/class-admin.php:158
 msgid "Client ID"
 msgstr ""
 
-#: includes/class-admin.php:157
+#: includes/class-admin.php:158
 msgid "Client secret"
 msgstr ""
 
-#: includes/class-admin.php:157
+#: includes/class-admin.php:158
 msgid "Chain ID"
 msgstr ""
 
-#: includes/class-admin.php:158
-#: includes/class-admin.php:200
+#: includes/class-admin.php:159
+#: includes/class-admin.php:201
 msgid "Vendor IDs"
 msgstr ""
 
-#: includes/class-admin.php:158
+#: includes/class-admin.php:159
 msgid "One explicit vendor ID per line. No wildcard."
 msgstr ""
 
-#: includes/class-admin.php:159
+#: includes/class-admin.php:160
 msgid "Included SKUs"
 msgstr ""
 
-#: includes/class-admin.php:159
+#: includes/class-admin.php:160
 msgid "One SKU per line. A variable parent SKU selects its variations. Blank does not mean all products."
 msgstr ""
 
-#: includes/class-admin.php:160
+#: includes/class-admin.php:161
 msgid "Included categories"
 msgstr ""
 
-#: includes/class-admin.php:165
+#: includes/class-admin.php:166
 msgid "Includes descendants. Combine categories and SKUs to select the products you want to send; neither selected means no products."
 msgstr ""
 
-#: includes/class-admin.php:166
+#: includes/class-admin.php:167
 msgid "Price source"
 msgstr ""
 
-#: includes/class-admin.php:166
+#: includes/class-admin.php:167
 msgid "Current price, including sale price"
 msgstr ""
 
-#: includes/class-admin.php:166
+#: includes/class-admin.php:167
 msgid "Regular price"
 msgstr ""
 
-#: includes/class-admin.php:166
+#: includes/class-admin.php:167
 msgid "Prices include configured store-base VAT. No commission markup or coupons. Avoid duplicating discounts through promotions."
 msgstr ""
 
-#: includes/class-admin.php:167
+#: includes/class-admin.php:168
 msgid "Send managed quantities"
 msgstr ""
 
-#: includes/class-admin.php:167
+#: includes/class-admin.php:168
 msgid "Optional: Foody compares quantity with its sales buffer; this is not stored inventory. Confirm buffer and singleton-batch behavior first."
 msgstr ""
 
-#: includes/class-admin.php:168
+#: includes/class-admin.php:169
 msgid "Maximum units per order"
 msgstr ""
 
-#: includes/class-admin.php:168
+#: includes/class-admin.php:169
 msgid "Blank omits this field; enter a positive integer only when agreed."
 msgstr ""
 
-#: includes/class-admin.php:169
+#: includes/class-admin.php:170
 msgid "Enable manual promotions"
 msgstr ""
 
-#: includes/class-admin.php:169
+#: includes/class-admin.php:170
 msgid "Enables reviewed strikethrough campaigns. WooCommerce coupons are never automatically mirrored."
 msgstr ""
 
-#: includes/class-admin.php:170
+#: includes/class-admin.php:171
 msgid "Webhook mode"
 msgstr ""
 
-#: includes/class-admin.php:170
+#: includes/class-admin.php:171
 msgid "HMAC-SHA256 (recommended)"
 msgstr ""
 
-#: includes/class-admin.php:170
+#: includes/class-admin.php:171
 msgid "Static Authorization token"
 msgstr ""
 
-#: includes/class-admin.php:171
+#: includes/class-admin.php:172
 msgid "Webhook secret"
 msgstr ""
 
-#: includes/class-admin.php:171
+#: includes/class-admin.php:172
 msgid "Set the identical value and mode in Partner Portal. Use uncompressed callbacks."
 msgstr ""
 
-#: includes/class-admin.php:172
+#: includes/class-admin.php:173
 msgid "Allowed result-download hosts"
 msgstr ""
 
-#: includes/class-admin.php:172
+#: includes/class-admin.php:173
 msgid "Exact lowercase hostnames supplied by Foody. Redirects and private-network URLs are rejected."
 msgstr ""
 
-#: includes/class-admin.php:173
+#: includes/class-admin.php:174
 msgid "History retention (days)"
 msgstr ""
 
-#: includes/class-admin.php:173
+#: includes/class-admin.php:174
 msgid "7-90 days; default 30. Hourly cleanup removes old diagnostic events and inactive jobs. Active jobs are retained. Diagnostic history also has a 5,000-event cleanup target."
 msgstr ""
 
-#: includes/class-admin.php:174
+#: includes/class-admin.php:175
 msgid "Save settings"
 msgstr ""
 
-#: includes/class-admin.php:175
+#: includes/class-admin.php:176
 msgid "Webhook URL:"
 msgstr ""
 
-#: includes/class-admin.php:176
+#: includes/class-admin.php:177
 msgid "Test authentication and vendor access"
 msgstr ""
 
-#: includes/class-admin.php:177
+#: includes/class-admin.php:178
 msgid "Credentials and cached tokens are encrypted using this site’s WordPress auth salt. Changing salts requires re-entering secrets. No customer orders are imported."
 msgstr ""
 
-#: includes/class-admin.php:181
+#: includes/class-admin.php:182
 msgid "Review selected products"
 msgstr ""
 
-#: includes/class-admin.php:181
+#: includes/class-admin.php:182
 msgid "Preview performs no product updates. Missing/zero-priced products are skipped. Existing platform products must already have matching SKUs. Full selected snapshots are sent per vendor at the configured interval."
 msgstr ""
 
-#: includes/class-admin.php:182
+#: includes/class-admin.php:183
 msgid "Build preview"
 msgstr ""
 
 #. translators: %d: number of records in the bounded catalog preview.
-#: includes/class-admin.php:186
+#: includes/class-admin.php:187
 #, php-format
 msgid "%d selected records found (scan bounded to 10,000 parents). Showing the first 100."
 msgstr ""
 
 #. translators: %d: number of records in the bounded catalog preview.
-#: includes/class-admin.php:186
+#: includes/class-admin.php:187
 msgid "Product"
 msgstr ""
 
 #. translators: %d: number of records in the bounded catalog preview.
-#: includes/class-admin.php:186
+#: includes/class-admin.php:187
 msgid "Payload / skipped reason"
 msgstr ""
 
-#: includes/class-admin.php:190
+#: includes/class-admin.php:191
 msgid "Queue catalog sync now"
 msgstr ""
 
-#: includes/class-admin.php:191
+#: includes/class-admin.php:192
 msgid "Request remote catalog export"
 msgstr ""
 
-#: includes/class-admin.php:198
+#: includes/class-admin.php:199
 msgid "Strikethrough campaign"
 msgstr ""
 
-#: includes/class-admin.php:198
+#: includes/class-admin.php:199
 msgid "Review dates, SKUs and selected vendors. Use the same identity/dates when modifying or deactivating an existing campaign. Later start dates can change overlap precedence. Same-item bundles are not enabled because the current reference marks them work in progress."
 msgstr ""
 
-#: includes/class-admin.php:201
+#: includes/class-admin.php:202
 msgid "Display name"
 msgstr ""
 
-#: includes/class-admin.php:201
+#: includes/class-admin.php:202
 msgid "Confirmed locale, e.g. en_GB"
 msgstr ""
 
-#: includes/class-admin.php:201
+#: includes/class-admin.php:202
 msgid "Start (RFC3339 with timezone)"
 msgstr ""
 
-#: includes/class-admin.php:201
+#: includes/class-admin.php:202
 msgid "End (RFC3339 with timezone)"
 msgstr ""
 
-#: includes/class-admin.php:201
+#: includes/class-admin.php:202
 msgid "Discount value (up to 3 decimals)"
 msgstr ""
 
-#: includes/class-admin.php:201
+#: includes/class-admin.php:202
 msgid "Per-order usage limit (optional)"
 msgstr ""
 
-#: includes/class-admin.php:201
+#: includes/class-admin.php:202
 msgid "Global usage limit (optional)"
 msgstr ""
 
-#: includes/class-admin.php:204
+#: includes/class-admin.php:205
 msgid "Discount type"
 msgstr ""
 
-#: includes/class-admin.php:204
+#: includes/class-admin.php:205
 msgid "Percentage"
 msgstr ""
 
-#: includes/class-admin.php:204
+#: includes/class-admin.php:205
 msgid "Absolute amount"
 msgstr ""
 
-#: includes/class-admin.php:204
+#: includes/class-admin.php:205
 msgid "Final price"
 msgstr ""
 
-#: includes/class-admin.php:204
+#: includes/class-admin.php:205
 msgid "SKUs"
 msgstr ""
 
-#: includes/class-admin.php:204
+#: includes/class-admin.php:205
 msgid "Campaign active"
 msgstr ""
 
-#: includes/class-admin.php:204
+#: includes/class-admin.php:205
 msgid " Uncheck to deactivate campaign"
 msgstr ""
 
-#: includes/class-admin.php:204
+#: includes/class-admin.php:205
 msgid "Items active"
 msgstr ""
 
-#: includes/class-admin.php:204
+#: includes/class-admin.php:205
 msgid " Uncheck to remove these SKUs from a campaign"
 msgstr ""
 
-#: includes/class-admin.php:205
+#: includes/class-admin.php:206
 msgid "Preview campaign"
 msgstr ""
 
-#: includes/class-admin.php:208
+#: includes/class-admin.php:209
 msgid "Pending campaign review"
 msgstr ""
 
-#: includes/class-admin.php:209
+#: includes/class-admin.php:210
 msgid "Confirm and queue this campaign"
 msgstr ""
 
-#: includes/class-admin.php:213
+#: includes/class-admin.php:214
 msgid "Recent background jobs"
 msgstr ""
 
-#: includes/class-admin.php:213
+#: includes/class-admin.php:214
 msgid "Pending → accepted → report ready → report reviewed / item errors / needs review. HTTP202 means acceptance, not successful item updates. Catalog reports are processed automatically only from your allowed download hosts. Unknown feedback and incomplete coverage require review. Failed/paused submissions can be explicitly retried; unknown-acceptance retries can create duplicate remote jobs."
 msgstr ""
 
-#: includes/class-admin.php:213
+#: includes/class-admin.php:214
 msgid "ID / operation"
 msgstr ""
 
-#: includes/class-admin.php:213
+#: includes/class-admin.php:214
 msgid "State / updated UTC"
 msgstr ""
 
-#: includes/class-admin.php:213
+#: includes/class-admin.php:214
 msgid "Remote job"
 msgstr ""
 
-#: includes/class-admin.php:213
+#: includes/class-admin.php:214
 msgid "Details / actions"
 msgstr ""
 
-#: includes/class-admin.php:217
+#: includes/class-admin.php:218
 msgid "Attention required."
 msgstr ""
 
-#: includes/class-admin.php:222
+#: includes/class-admin.php:223
 msgid "Retry submission"
 msgstr ""
 
-#: includes/class-admin.php:222
+#: includes/class-admin.php:223
 msgid "Read item report"
 msgstr ""
 
-#: includes/class-admin.php:222
+#: includes/class-admin.php:223
 msgid "Recheck report"
 msgstr ""
 
-#: includes/class-admin.php:228
+#: includes/class-admin.php:229
 msgid "Item-level report (plain text)"
 msgstr ""
 
-#: includes/class-admin.php:229
+#: includes/class-admin.php:230
 msgid "Background processing depends on WP-Cron / Action Scheduler. Configure a real server cron for reliable unattended processing. Hourly catalog updates do not delay webhook receipt or token renewal."
 msgstr ""
 
-#: includes/class-admin.php:232
+#: includes/class-admin.php:233
 msgid "Diagnostic events"
 msgstr ""
 
-#: includes/class-admin.php:232
+#: includes/class-admin.php:233
 msgid "Private structured events: no credentials, authorization headers, request bodies, remote response bodies or signed download URLs. Showing the latest 100; export includes the latest 500."
 msgstr ""
 
-#: includes/class-admin.php:233
+#: includes/class-admin.php:234
 msgid "Export diagnostic events (JSON)"
 msgstr ""
 
-#: includes/class-admin.php:234
+#: includes/class-admin.php:235
 msgid "Scheduling diagnostics"
 msgstr ""
 
-#: includes/class-admin.php:234
+#: includes/class-admin.php:235
 msgid "Page-load WP-Cron: "
 msgstr ""
 
-#: includes/class-admin.php:234
+#: includes/class-admin.php:235
 msgid "disabled; a server cron is required"
 msgstr ""
 
-#: includes/class-admin.php:234
+#: includes/class-admin.php:235
 msgid "enabled; a real server cron is recommended"
 msgstr ""
 
-#: includes/class-admin.php:235
+#: includes/class-admin.php:236
 msgid "Catalog sync"
 msgstr ""
 
-#: includes/class-admin.php:235
+#: includes/class-admin.php:236
 msgid "History maintenance"
 msgstr ""
 
-#: includes/class-admin.php:237
+#: includes/class-admin.php:238
 msgid " (overdue)"
 msgstr ""
 
-#: includes/class-admin.php:237
+#: includes/class-admin.php:238
 msgid "not scheduled"
 msgstr ""
 
 #. translators: %d: configured history retention in days.
-#: includes/class-admin.php:240
+#: includes/class-admin.php:241
 #, php-format
 msgid "Server-cron execution is not proven by a scheduled WordPress event. Retention: %d days; cleanup is bounded to keep requests short."
 msgstr ""
 
 #. translators: %d: configured history retention in days.
-#: includes/class-admin.php:240
+#: includes/class-admin.php:241
 msgid "UTC"
 msgstr ""
 
 #. translators: %d: configured history retention in days.
-#: includes/class-admin.php:240
+#: includes/class-admin.php:241
 msgid "Event"
 msgstr ""
 
 #. translators: %d: configured history retention in days.
-#: includes/class-admin.php:240
+#: includes/class-admin.php:241
 msgid "Context"
 msgstr ""
 
@@ -652,8 +652,80 @@ msgstr ""
 msgid "A catalog run is already being planned."
 msgstr ""
 
-#: includes/class-catalog.php:49
+#: includes/class-catalog.php:51
 msgid "Product has no positive configured price."
+msgstr ""
+
+#: includes/class-help.php:10
+msgid "Get the confirmed API address, client credentials, chain ID and vendor IDs from Foody. Save them before testing the connection; the test checks category access for the first vendor only."
+msgstr ""
+
+#: includes/class-help.php:11
+msgid "Choose SKUs, categories or both. An empty selection sends nothing. All configured vendors receive the same selection; products must already exist in Foody with matching SKUs."
+msgstr ""
+
+#: includes/class-help.php:12
+msgid "Configure the displayed webhook URL and matching secret in Partner Portal, then add the exact result-download hosts supplied by Foody. Leave quantity sending off until Foody confirms its stock-buffer rules."
+msgstr ""
+
+#: includes/class-help.php:13
+msgid "Review Catalog preview before enabling synchronization. The initial interval is 60 minutes and each run sends a full selected snapshot. Arrange a server cron for reliable scheduling, then monitor Jobs & reports."
+msgstr ""
+
+#: includes/class-help.php:16
+msgid "Build preview reads your saved selection without updating Foody. Check the names, prices, availability and skipped reasons; only the first 100 preview rows are displayed."
+msgstr ""
+
+#: includes/class-help.php:17
+msgid "Missing SKUs, hidden, virtual or downloadable products are excluded. Missing or zero prices cannot be sent. WPML translations are represented by their original product or variation, avoiding duplicate translated rows."
+msgstr ""
+
+#: includes/class-help.php:18
+msgid "Queue catalog sync now sends the selected WooCommerce values after synchronization is enabled. Request remote catalog export instead asks Foody for its current catalog; it does not import products into WooCommerce."
+msgstr ""
+
+#: includes/class-help.php:21
+msgid "Enter configured vendor IDs, existing SKUs, a display name, the locale confirmed by Foody and dates with a timezone. Choose a percentage, absolute discount or final price, then preview the exact campaign."
+msgstr ""
+
+#: includes/class-help.php:22
+msgid "Preview does not send anything. Confirm and queue sends the reviewed campaign only while synchronization and manual promotions are enabled. The preview expires after 10 minutes."
+msgstr ""
+
+#: includes/class-help.php:23
+msgid "Uncheck Campaign active to deactivate the campaign, or Items active to remove the listed SKUs. Use the same identity and dates for an existing campaign. Check sale-price settings to avoid applying a discount twice; WooCommerce coupons are not mirrored."
+msgstr ""
+
+#: includes/class-help.php:26
+msgid "Accepted means Foody queued a request, not that every product succeeded. Report reviewed means a recognizable report was summarized; item errors or needs review require checking the outcomes and coverage."
+msgstr ""
+
+#: includes/class-help.php:27
+msgid "Read item report opens the original result as plain text. Recheck report retries retrieval and summarizing for eligible catalog jobs; it does not send product updates again."
+msgstr ""
+
+#: includes/class-help.php:28
+msgid "Retry submission resends a retained failed or paused request. Check Foody first if remote acceptance was uncertain, because resubmitting may create a duplicate remote job. Create a fresh sync after changing the product selection or pricing rules."
+msgstr ""
+
+#: includes/class-help.php:31
+msgid "Use these private events to investigate requests, retries, job transitions and report counts. The screen shows the latest 100 events; JSON export contains the latest 500."
+msgstr ""
+
+#: includes/class-help.php:32
+msgid "Diagnostic events exclude credentials, headers, request bodies and signed report URLs. Raw job reports are separate and may contain product information; review any file before sharing it with support."
+msgstr ""
+
+#: includes/class-help.php:33
+msgid "History retention is set in Settings, initially 30 days. Cleanup runs hourly in small batches and keeps active jobs. An overdue schedule suggests checking cron; a future scheduled time does not prove that the server cron is running."
+msgstr ""
+
+#: includes/class-help.php:37
+msgid "How to use this section"
+msgstr ""
+
+#: includes/class-help.php:39
+msgid "Full feature reference (GitHub)"
 msgstr ""
 
 #: includes/class-i18n.php:9
@@ -768,7 +840,7 @@ msgstr ""
 msgid "Job not yet available; retry callback."
 msgstr ""
 
-#: includes/class-logger.php:53
+#: includes/class-logger.php:52
 msgid "No final result after six hours. Check the provider before resubmitting."
 msgstr ""
 
@@ -784,15 +856,15 @@ msgstr ""
 msgid "Use a positive discount with at most three decimals; percentages must be 1-100."
 msgstr ""
 
-#: includes/class-promotions.php:25
+#: includes/class-promotions.php:32
 msgid "Use valid RFC3339 timestamps with timezone; end must follow start."
 msgstr ""
 
-#: includes/class-promotions.php:27
+#: includes/class-promotions.php:34
 msgid "Enter a display name and the locale confirmed by Foody."
 msgstr ""
 
-#: includes/class-promotions.php:35
+#: includes/class-promotions.php:42
 msgid "Promotion limits must be blank or positive integers."
 msgstr ""
 
