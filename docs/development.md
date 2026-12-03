@@ -75,3 +75,13 @@ must also be verified on WordPress. Lint all first-party PHP before packaging.
 
 No credentials: no merchant API calls. Do not enable catalog sync on a client
 site just to test plugin installation or the GitHub updater.
+
+On 3 December 2026, live WordPress installation of 0.1.0 and a native plugin
+upgrade to 0.1.1 were verified on littletikescyprus.com. The updater detected the
+version bump on main and WordPress installed the GitHub branch archive into
+the correct plugin directory. Fresh verification found the plugin active,
+synchronization disabled, the default 60-minute interval, no catalog cron event
+and no saved merchant settings. Home, shop, cart and checkout returned HTTP 200.
+Full database and original plugin backups were downloaded and hash-verified
+locally before changes. This verifies installation and GitHub updating; provider
+authentication, catalog updates and promotions still require sandbox E2E testing.

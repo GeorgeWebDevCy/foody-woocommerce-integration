@@ -69,7 +69,7 @@ Follow `C:\Users\georg\.codex\RTK.md`: prefix shell commands with `rtk`; use
 
 ## Current state
 
-3 December 2026: version0.1.0 implements catalog sync, OAuth, private async jobs,
+3 December 2026: version 0.1.1 implements catalog sync, OAuth, private async jobs,
 authenticated callbacks, allowlisted reports and reviewed strikethrough promos.
 Initial product creation and same-item bundles remain excluded (upstream beta/WIP).
 The live reference was retrieved through HTTPS and parsed locally as OpenAPI
@@ -77,3 +77,12 @@ v2.0.2; its private copy is in private-docs/foody/. Neither it nor supplied deck
 may be committed. No real API credentials are configured and no sandbox end-to-end
 API test is complete. User authorized installing on littletikescyprus.com with
 sync disabled and testing a patch-version GitHub main-branch upgrade after backup.
+
+Installed and activated 0.1.0 on littletikescyprus.com after a downloaded,
+SHA-256-verified full database backup. Pushed 0.1.1 to main; native WordPress
+plugin update downloaded the GitHub main archive and successfully upgraded
+0.1.0 to 0.1.1. Fresh verification confirmed active, sync disabled, interval 60,
+no catalog cron event and unchanged absent settings. Home/shop/cart/checkout
+returned HTTP 200. Local deployment evidence and original live-plugin ZIP are
+under `.local-backups/live-install-20261203T163704Z/`. No provider API E2E test
+has been performed; credentials, market configuration and onboarding remain.
