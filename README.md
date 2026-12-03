@@ -69,6 +69,14 @@ every admin action, failure behavior, storage and known limitations.
 ### Catalog updates
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    padding: 24
+    diagramPadding: 24
+---
 flowchart TD
     A["WooCommerce products"] --> B["Saved SKU and category selection"]
     B --> C["Local preview: no API request"]
@@ -77,13 +85,21 @@ flowchart TD
     E --> F["Authenticated Partner API submission"]
     F --> G["HTTP 202 and remote job ID"]
     G --> H["Provider sends authenticated callback"]
-    H --> I["Fetch allowed-host CSV and summarize outcomes"]
-    I --> J["Review item results in Jobs and reports"]
+    H --> I["Fetch and summarize result CSV"]
+    I --> J["Review item results"]
 ```
 
 ### Promotions
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    padding: 24
+    diagramPadding: 24
+---
 flowchart TD
     A["Enter campaign details"] --> B["Validate and preview local draft"]
     B --> C["Administrator explicitly confirms"]
@@ -91,7 +107,7 @@ flowchart TD
     D --> E["Authenticated Partner API submission"]
     E --> F["HTTP 202 and remote job ID"]
     F --> G["Plugin polls promotion status"]
-    G --> H["Review terminal status and returned details"]
+    G --> H["Review status and result details"]
 ```
 
 These show the successful paths. Catalog results arrive by **webhook**;
