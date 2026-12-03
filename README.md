@@ -66,24 +66,45 @@ every admin action, failure behavior, storage and known limitations.
 
 ## How data moves
 
+### Catalog updates
+
 ```mermaid
 flowchart TD
-    W[WooCommerce products] --> S[Saved SKU and category selection]
-    S --> P[Read-only catalog preview]
-    S --> Q[Scheduled or manual planning]
-    Q --> J[Private background jobs]
-    M[Campaign form] --> R[Preview and explicit confirmation]
-    R --> J
-    J --> A[OAuth and throttled Partner API requests]
-    A --> F[Provider queues work: HTTP 202]
-    F --> H[Authenticated catalog webhook]
-    F --> T[Promotion status polling]
-    H --> C[Allowed-host CSV retrieval and summary]
-    C --> V[Jobs and reports: review results]
-    T --> V
-    J --> L[Private diagnostic events]
-    C --> L
+    A["WooCommerce products"] --> B["Saved SKU and category selection"]
+    B --> C["Local preview: no API request"]
+    B --> D["Manual or scheduled sync"]
+    D --> E["Plan batches and queue local jobs"]
+    E --> F["Authenticated Partner API submission"]
+    F --> G["HTTP 202 and remote job ID"]
+    G --> H["Provider sends authenticated callback"]
+    H --> I["Fetch allowed-host CSV and summarize outcomes"]
+    I --> J["Review item results in Jobs and reports"]
 ```
+
+### Promotions
+
+```mermaid
+flowchart TD
+    A["Enter campaign details"] --> B["Validate and preview local draft"]
+    B --> C["Administrator explicitly confirms"]
+    C --> D["Queue local promotion job"]
+    D --> E["Authenticated Partner API submission"]
+    E --> F["HTTP 202 and remote job ID"]
+    F --> G["Plugin polls promotion status"]
+    G --> H["Review terminal status and returned details"]
+```
+
+These show the successful paths. Catalog results arrive by **webhook**;
+promotion results are checked by **polling**. They are separate workflows.
+Submission failures, retries, unknown results and overdue work are described in
+[Job states and reports](#job-states-and-reports).
+
+**Remote catalog export** is a third, on-demand workflow: request an export,
+receive its authenticated callback, then read the report manually. It does not
+use the automatic catalog-update outcome summary.
+
+The private logger records selected events across these workflows; it is an
+observability feature, not an extra processing step.
 
 **HTTP 202 means the provider accepted a job. It does not mean every item was
 updated.** Reports and job messages must be reviewed, especially when feedback
