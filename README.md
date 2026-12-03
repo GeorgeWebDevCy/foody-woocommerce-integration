@@ -1,12 +1,34 @@
 # Foody WooCommerce Integration
 
-A planned, reusable WordPress/WooCommerce integration for merchants in Cyprus
+A reusable WordPress/WooCommerce integration for merchants in Cyprus
 and Greece. Independent project; no affiliation with or endorsement by Foody
 is implied. Country/platform support must be verified against the supplied API
 specifications before implementation.
 
-**Status:** repository preparation. No working API integration, production
-plugin or release is provided yet.
+**Status:** initial catalog and promotions implementation (0.1.0). Integration
+with an actual provider sandbox is still required; no live API credentials are
+included. Orders and initial product creation are outside this version's scope.
+
+![Catalog, connected.](assets/banner.png)
+
+## Features
+
+- Administrator-configurable sync interval, initially **60 minutes**.
+- Explicit catalog scope using existing SKUs or category IDs, including variations.
+- Current/regular tax-inclusive prices; stock quantity sending is opt-in.
+- OAuth token renewal, encrypted stored secrets, throttled background jobs and retries.
+- Authenticated result webhooks, job tracking, and allowlisted item-report retrieval.
+- Reviewed strikethrough promotions, with selected vendors, dates and usage limits.
+- GitHub updates through bundled Plugin Update Checker v6.0, tracking `main`.
+
+Sync is **disabled** on a fresh install. Setup is under WooCommerce > Foody
+Integration. A merchant account, confirmed endpoint/market, chain/vendor IDs,
+matching catalog SKUs and portal webhook configuration are required. The selected
+WooCommerce inventory is shared across the configured vendor IDs; separate
+physical-store inventory management is not implemented.
+
+Run checks: `php tests/run.php`. Build an allowlisted plugin ZIP:
+`python tools/build.py`. See [development notes](docs/development.md).
 
 ## Local workspace
 
@@ -32,5 +54,5 @@ project; this repository contains reusable plugin work only.
 
 See [development notes](docs/development.md) for the agreed starting approach.
 No confidential vendor documents, credentials or merchant records belong in
-commits or GitHub issues. Nothing from this repository has been installed on a
-client site.
+commits or GitHub issues. Installation and updater-test status is recorded in
+the local project notes; no production API synchronization is assumed.

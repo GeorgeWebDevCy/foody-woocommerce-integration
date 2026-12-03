@@ -2,8 +2,12 @@
 
 ## Boilerplate
 
-User normally uses https://wppb.me/. Use that foundation when implementation
-starts; the current repository is preparation, not a generated plugin.
+User normally uses https://wppb.me/. This implementation adapts the official
+WordPress Plugin Boilerplate source and hook-loader convention, rather than
+claiming a ZIP was generated through the web form. Upstream clone resolves to
+DevinVinson/WordPress-Plugin-Boilerplate, commit
+65a87940e99eb29395e4adbae9eab269fb2f37c1. The loader was renamed for this plugin;
+unused sample assets were not imported. GPL license is retained in LICENSE.txt.
 
 Suggested generator values:
 
@@ -42,10 +46,11 @@ ZIP and match the installed plugin folder/slug. Include the updater dependency
 and its license in the release build. Do not embed GitHub access tokens in a
 public plugin. Public repository access does not require shipping such a token.
 
-No updater has been installed or wired yet. Select and pin the dependency
-version when building; verify first install and upgrade on a test WordPress
-site before publishing production releases. Include a standard `readme.txt`
-with contributor `orionas.elite` when scaffolding the plugin.
+Plugin Update Checker v6.0 (commit bb71d4eaf1e83b645d5ae368eb4f2f6986752b5d)
+is bundled under lib/plugin-update-checker with its MIT license. It tracks main
+and prefers a matching versioned release ZIP if supplied; branch-source fallback
+supports the requested main-branch bump test. Runtime artwork is exposed in its
+plugin metadata. readme.txt credits contributor orionas.elite.
 
 References:
 
@@ -58,3 +63,15 @@ Build ZIPs from an explicit file allowlist. `.gitignore` and Git archive
 exclusions do not protect arbitrary filesystem ZIP commands. Ship only plugin
 runtime files and intended public documentation/licenses. Exclude private-docs,
 local backups, secrets, merchant catalogs and operational payloads.
+
+## Verification
+
+`php tests/run.php` runs deterministic behavior checks using an explicitly
+limited in-memory WordPress adapter. It covers configuration, encryption, URL
+guards, schedule changes, payload selection, OAuth/401/429 paths, job acceptance,
+callback auth/idempotency and promotion validation. These are not a complete
+WordPress test environment or a provider sandbox test. Installation/upgrade
+must also be verified on WordPress. Lint all first-party PHP before packaging.
+
+No credentials: no merchant API calls. Do not enable catalog sync on a client
+site just to test plugin installation or the GitHub updater.

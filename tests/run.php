@@ -1,0 +1,63 @@
+<?php
+require __DIR__ . '/bootstrap.php';
+use GN\FoodyWooCommerce\{Settings, Api, Catalog, Jobs, Promotions, Lock};
+$count = 0;
+function check( bool $value, string $label ): void { global $count; ++$count; if ( ! $value ) { throw new RuntimeException( 'FAIL: ' . $label ); } echo "PASS: $label\n"; }
+function response( int $status, array $data, array $headers = array() ): array { return array( 'status' => $status, 'body' => json_encode( $data ), 'headers' => $headers ); }
+function config(): array { return array_merge( Settings::defaults(), array( 'enabled' => true, 'market_confirmed' => true, 'client_id' => 'synthetic-client', 'client_secret' => Settings::seal( 'synthetic-secret' ), 'chain_id' => 'test-chain', 'vendors' => array( 'store-a' ), 'skus' => array( 'SKU-001' ), 'webhook_secret' => Settings::seal( 'synthetic-hook' ), 'promotions_enabled' => true ) ); }
+check( Settings::get()['interval'] === 60 && ! Settings::get()['enabled'], 'fresh install is disabled with 60-minute interval' );
+$sealed = Settings::seal( 'test-secret' );
+check( $sealed !== 'test-secret' && Settings::open( $sealed ) === 'test-secret', 'credentials round-trip encrypted' );
+$bytes = base64_decode( $sealed ); $bytes[30] = chr( ord( $bytes[30] ) ^ 1 );
+check( Settings::open( base64_encode( $bytes ) ) === '', 'tampered credentials fail authentication' );
+foreach ( array( 'http://efood.partner.deliveryhero.io', 'https://localhost', 'https://efood.partner.deliveryhero.io.evil.example', 'https://user@efood.partner.deliveryhero.io', 'https://efood.partner.deliveryhero.io:444', 'https://efood.partner.deliveryhero.io/path' ) as $url ) { check( ! Settings::api_url( $url ), 'reject API destination ' . $url ); }
+$s = config(); update_option( Settings::OPTION, $s );
+$input = $s; $input['client_secret'] = ''; $input['webhook_secret'] = ''; $input['interval'] = 90;
+$validated = Settings::validate( $input );
+check( ! is_wp_error( $validated ) && $validated['interval'] === 90 && $validated['client_secret'] === $s['client_secret'], 'save interval while preserving blank secret fields' );
+$input['interval'] = 0;
+check( is_wp_error( Settings::validate( $input ) ), 'reject zero-minute interval' );
+Catalog::reschedule(); Catalog::reschedule();
+check( count( $GLOBALS['events'] ) === 1 && Catalog::schedules( array() )['gn_fwi_interval']['interval'] === 3600, 'rescheduling leaves one hourly recurring event' );
+$GLOBALS['options']['gn_fwi_settings']['interval'] = 90;
+Catalog::reschedule(); check( Catalog::schedules( array() )['gn_fwi_interval']['interval'] === 5400, 'admin interval changes schedule duration' );
+update_option( Settings::OPTION, $s );
+$p = new Product(); $GLOBALS['products'][123] = $p;
+check( Catalog::eligible( $p, $s ), 'selected existing SKU is eligible' );
+$s2 = $s; $s2['skus'] = array(); check( ! Catalog::eligible( $p, $s2 ), 'blank product scope never means all products' );
+$s2['categories'] = array( 10 ); check( Catalog::eligible( $p, $s2 ), 'category selection includes descendants' );
+$payload = Catalog::product( $p, $s );
+check( $payload === array( 'sku' => 'SKU-001', 'price' => 19.99, 'active' => true ), 'current price payload omits quantity by default' );
+$p->status = 'outofstock'; $p->quantity = -2; $s2 = $s; $s2['send_quantity'] = true;
+check( Catalog::product( $p, $s2 ) === array( 'sku' => 'SKU-001', 'price' => 19.99, 'active' => false, 'quantity' => 0 ), 'out-of-stock and negative inventory deactivate with zero managed quantity' );
+$p->quantity = null; check( ! isset( Catalog::product( $p, $s2 )['quantity'] ), 'unmanaged stock never invents inventory' );
+$s2['price_mode'] = 'regular'; check( Catalog::product( $p, $s2 )['price'] === 24.99, 'regular price can be selected to avoid stacked sale discounts' );
+$p->price = ''; check( is_wp_error( Catalog::product( $p, $s ) ), 'missing prices are skipped' );
+$GLOBALS['http_queue'] = array( response( 200, array( 'access_token' => 'synthetic-token-1', 'token_type' => 'Bearer', 'expires_in' => 7200 ) ), response( 200, array( 'categories' => array() ) ), response( 401, array() ), response( 200, array( 'access_token' => 'synthetic-token-2', 'token_type' => 'Bearer', 'expires_in' => 7200 ) ), response( 200, array( 'categories' => array() ) ) );
+$api = new Api( $s );
+check( ! is_wp_error( $api->request( 'GET', $api->path( 'categories', 'store-a' ) ) ), 'OAuth client credentials and authenticated API request succeed' );
+check( $GLOBALS['http_calls'][0][1]['headers']['Content-Type'] === 'application/x-www-form-urlencoded' && str_contains( $GLOBALS['http_calls'][0][1]['body'], 'grant_type=client_credentials' ), 'token request uses the documented form encoding' );
+check( ! is_wp_error( $api->request( 'GET', $api->path( 'categories', 'store-a' ) ) ) && count( $GLOBALS['http_calls'] ) === 5, '401 refreshes token once and retries with renewed credentials' );
+$GLOBALS['http_queue'][] = response( 429, array(), array( 'retry-after' => '120' ) );
+$err = $api->request( 'GET', $api->path( 'categories', 'store-a' ) );
+check( is_wp_error( $err ) && $err->get_error_data()['retry_after'] === 120, '429 propagates bounded retry delay' );
+$calls = count( $GLOBALS['http_calls'] );
+check( is_wp_error( $api->report( 'https://127.0.0.1/secret' ) ) && count( $GLOBALS['http_calls'] ) === $calls, 'result URLs cannot bypass the explicit host allowlist' );
+$job = Jobs::create( 'catalog', 'PUT', $api->path( 'catalog', 'store-a' ), array( 'products' => array( array( 'sku' => 'SKU-001', 'active' => false ) ) ), 'store-a' );
+$GLOBALS['http_queue'][] = response( 202, array( 'job_id' => 'job-test-1', 'job_status' => 'QUEUED' ) );
+Jobs::work( $job );
+check( Jobs::data( $job )['state'] === 'accepted', 'HTTP202 records acceptance, not completion' );
+$body = json_encode( array( 'job_id' => 'job-test-1', 'status' => 'COMPLETED', 'platform_vendor_id' => 'store-a', 'download_url' => 'https://reports.example.test/report.csv' ) );
+check( is_wp_error( Jobs::webhook( new WP_REST_Request( $body, array( 'x-dh-signature' => str_repeat( '0', 64 ) ) ) ) ), 'forged webhook is rejected' );
+$headers = array( 'x-dh-signature' => hash_hmac( 'sha256', $body, 'synthetic-hook' ) );
+$received = Jobs::webhook( new WP_REST_Request( $body, $headers ) );
+check( $received->status === 200 && Jobs::data( $job )['state'] === 'report_ready', 'valid raw-body HMAC records report-ready status' );
+check( Jobs::webhook( new WP_REST_Request( $body, $headers ) )->status === 200, 'duplicate webhook is acknowledged idempotently' );
+$headers['content-encoding'] = 'gzip'; check( is_wp_error( Jobs::webhook( new WP_REST_Request( $body, $headers ) ) ), 'unsupported compressed callbacks are rejected rather than hashed incorrectly' );
+$campaign = array( 'vendors' => array( 'store-a' ), 'skus' => 'SKU-001', 'subtype' => 'PERCENTAGE', 'value' => '15.125', 'active' => true, 'item_active' => true, 'start' => '2027-01-01T10:00:00Z', 'end' => '2027-01-02T10:00:00Z', 'name' => 'Synthetic promotion', 'locale' => 'en_GB' );
+$promo = Promotions::payload( $campaign, $s );
+check( ! is_wp_error( $promo ) && $promo['discount'][0]['discount_value'] === 15.125 && $promo['type'] === 'STRIKETHROUGH', 'reviewable strikethrough campaign preserves three-decimal discount' );
+$campaign['vendors'] = array( '*' ); check( is_wp_error( Promotions::payload( $campaign, $s ) ), 'promotion wildcard and unconfigured vendors rejected' );
+$campaign['vendors'] = array( 'store-a' ); $campaign['value'] = '101'; check( is_wp_error( Promotions::payload( $campaign, $s ) ), 'invalid percentage rejected' );
+$campaign['value'] = '12.1234'; check( is_wp_error( Promotions::payload( $campaign, $s ) ), 'excess promotion precision rejected instead of silently truncated' );
+echo "\n$count behavior checks passed.\n";

@@ -27,9 +27,30 @@ real payloads, correspondence and credentials out of tracked files, GitHub
 issues, build artifacts and release assets. Use synthetic data for public tests.
 Do not force-add ignored files. Inspect staged changes before every push.
 
+Before Foody API design or implementation, read
+`private-docs/foody/integration-notes.md`: it indexes the received catalog/promo
+PDFs, the coordination email, endpoint scope and unresolved specification
+conflicts. Keep this vendor-derived reference local and ignored.
+
 Before modifying existing files or live systems, save and verify timestamped
 local backups under `.local-backups/`. Record absent paths for new files.
 Make no live merchant-site changes as a side effect of repository work.
+
+## Catalog synchronization schedule
+
+User decision: default automatic catalog sync interval is **60 minutes**. Expose
+the interval in minutes as an administrator-editable plugin setting, stored per
+site with the WordPress Options API. Reschedule the existing recurring job when
+the value changes, avoiding duplicate schedules. This requirement concerns
+catalog synchronization, not API-token expiry or background job/webhook handling.
+The interval is implemented in Settings/Catalog. Fresh installs are disabled;
+enabling sync creates the recurring event, and changing the interval replaces it.
+
+## Names and scope
+
+User chose catalog synchronization and promotions only, with no order import.
+Use PHP namespace `GN\FoodyWooCommerce`, `gn_fwi_` for WordPress hooks/options,
+and `GN_FWI_` for global constants. Keep third-party namespaces unchanged.
 
 ## Implementation direction
 
@@ -48,6 +69,11 @@ Follow `C:\Users\georg\.codex\RTK.md`: prefix shell commands with `rtk`; use
 
 ## Current state
 
-3 December 2026: public repository foundation only. Vendor API documents are
-awaiting placement in the ignored local folder. No plugin scaffold, dependency
-installation, release or production integration has been created yet.
+3 December 2026: version0.1.0 implements catalog sync, OAuth, private async jobs,
+authenticated callbacks, allowlisted reports and reviewed strikethrough promos.
+Initial product creation and same-item bundles remain excluded (upstream beta/WIP).
+The live reference was retrieved through HTTPS and parsed locally as OpenAPI
+v2.0.2; its private copy is in private-docs/foody/. Neither it nor supplied decks
+may be committed. No real API credentials are configured and no sandbox end-to-end
+API test is complete. User authorized installing on littletikescyprus.com with
+sync disabled and testing a patch-version GitHub main-branch upgrade after backup.
