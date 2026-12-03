@@ -114,3 +114,11 @@ upgrade verified 0.2.0 -> 0.2.1; top-level page registration and settings render
 passed, synchronization still disabled/60 minutes and settings unchanged.
 Verified local original plugin/state backup:
 `.local-backups/admin-menu-20261203T191550/`.
+
+0.2.2: added Settings, Catalog preview, Promotions, Jobs & reports and Diagnostic
+logs as sidebar submenus under Foody Integration. Shared tab labels/slugs and
+submenu_file highlighting preserve existing tab URLs. Native live upgrade and
+all five submenu registrations, administrator capability, rendered sections and
+active-submenu selections verified with WordPress admin screen helpers loaded.
+Sync remains disabled/60 minutes; settings unchanged. Verified backups/evidence:
+`.local-backups/admin-submenus-20261203T191918/`.
